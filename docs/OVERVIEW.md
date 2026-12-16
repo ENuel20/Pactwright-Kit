@@ -65,9 +65,11 @@ Run it yourself (it needs write access to the evidence store) with
 
 > [!NOTE]
 > Vercel Functions don't sleep the way Render's free tier did (cold starts of 42 s and 23 s there).
-> Deploys to testnet are manual, as prebuilt Vercel deployments:
+> Deploys to testnet are manual, as prebuilt Vercel deployments. From a laptop:
 > - Facilitator: `cd deploy/facilitator && npm ci && npm run build && vercel deploy --prebuilt --prod`
 > - Verifier: `cd services/verifier && pnpm run build:vercel && vercel deploy --prebuilt --prod`
+>
+> Or run the `deploy-testnet` workflow from `main` and pick the `service` input; it builds, deploys and then checks the health endpoint.
 
 
 ## Architecture (continued)
@@ -193,6 +195,7 @@ pull request:
 - [`e2e-testnet.yml`](../.github/workflows/e2e-testnet.yml) — the testnet run nightly, not per PR; it is
   a scheduled proof, not a merge gate.
 - [`scorecard.yml`](../.github/workflows/scorecard.yml) — OpenSSF Scorecard weekly and on `main`.
+- [`deploy-testnet.yml`](../.github/workflows/deploy-testnet.yml) — manual deploy from `main` of either hosted service (`verifier` or `facilitator`): builds the existing prebuilt bundle, deploys it with `vercel deploy --prebuilt --prod`, and fails unless `/health` or `/healthz` answers afterwards. It needs the `VERCEL_TOKEN` secret and the Vercel org/project IDs as repository variables; pinned action SHAs match the other workflows.
 
 Verified by hand rather than continuously: the testnet and KMS runs of 2026-10-29 recorded in
 [`e2e/testnet/results`](../e2e/testnet/results), the hosted-verifier run of the same date, the real-model

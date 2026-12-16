@@ -1,0 +1,71 @@
+name: deploy-testnet
+
+on:
+  workflow_dispatch:
+    inputs:
+      service:
+        description: Service to build and deploy
+        required: true
+        type: choice
+        options:
+          - verifier
+          - facilitator
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        if: inputs.service == 'verifier'
+      - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
+        if: inputs.service == 'verifier'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Build verifier bundle
+        if: inputs.service == 'verifier'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter @pactwright/verifier build:vercel
+      - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
+        if: inputs.service == 'facilitator'
+        with:
+          node-version-file: .nvmrc
+      - name: Build facilitator bundle
+        if: inputs.service == 'facilitator'
+        working-directory: deploy/facilitator
+        run: |
+          npm ci
+          npm run build
+      - name: Deploy prebuilt output to Vercel
+        env:
+          VERCEL_PROJECT_ID: ${{ inputs.service == 'verifier' && vars.VERCEL_VERIFIER_PROJECT_ID || vars.VERCEL_FACILITATOR_PROJECT_ID }}
+        run: npx --yes vercel@48.12.1 deploy --prebuilt --prod --token "$VERCEL_TOKEN" --cwd "${{ inputs.service == 'verifier' && 'services/verifier' || 'deploy/facilitator' }}"
+      - name: Check the deployed health endpoint
+        env:
+          HEALTH_URL: ${{ inputs.service == 'verifier' && (vars.VERIFIER_PUBLIC_URL || 'https://pactwright-verifier.vercel.app/health') || (vars.FACILITATOR_PUBLIC_URL || 'https://pactwright-facilitator.vercel.app/healthz') }}
+        run: |
+          base="${HEALTH_URL%/}"
+          case "$base" in
+            */health|*/healthz) url="$base" ;;
+            *) url="$base/health" ;;
+          esac
+          echo "Checking $url"
+          for i in $(seq 1 12); do
+            if curl --fail --silent --show-error --max-time 10 "$url"; then
+              echo
+              echo "Health check passed."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Health check failed: $url did not answer." >&2
+          exit 1

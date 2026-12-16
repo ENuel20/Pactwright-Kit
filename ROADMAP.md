@@ -8,8 +8,8 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-05 |
-| Progress | **67 / 74 tasks (91%)** |
+| Last updated | 2026-12-16 |
+| Progress | **71 / 78 tasks (91%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -19,7 +19,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 |---|---|---|---|
 | Foundations (this repo) | 7 | 7 | 100% |
 | Phase 3 — Kit | 30 | 27 | 90% |
-| Phase 4 — Verifier | 16 | 15 | 94% |
+| Phase 4 — Verifier | 20 | 19 | 95% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
 | Phase 9 — v2 | 7 | 7 | 100% |
@@ -91,6 +91,10 @@ Trustworthy, reproducible verdicts for one condition kind.
 - [x] **V-14** The verifier judges the pact on the chain, not the terms it is sent: condition hash and `pact_id` recomputed, escrow terms read with `get_pact`, delivery key bound to the seller account (ADR-019) — core · H · V-02, V-05 · ADR-019 (#176, 2026-11-08)
 - [x] **V-15** A non-delivery DENY needs an answer from the pact's own seller: no receipt and no trusted seller endpoint → no verdict, the `SELLER_WEBHOOK_URL` fallback removed (ADR-020, FR-V6) — core · H · V-07 · ADR-020 (#177, 2026-11-08)
 - [x] **V-16** Conditions decided without a model: `file.sha256`, `json.schema`, `http.ok` — core · M · V-04 · `feat/model-free-conditions` (2026-12-03) · Claim no more than the delivery receipt proves
+- [x] **V-32** Retry one 429 and one 5xx from the model provider inside the request deadline (#153, 2026-12-16)
+- [x] **V-33** Build the verifier Vercel bundle in CI and assert the unconfigured 503 names `VERIFIER_SECRET_KEY` (#151, 2026-12-16)
+- [x] **V-34** Build and boot the facilitator Vercel bundle in CI with throwaway keys (#150, 2026-12-16)
+- [x] **V-35** Manual `deploy-testnet.yml` workflow that builds, deploys and health-checks either hosted service from `main` (#148, 2026-12-16)
 
 ## Phase 7 — v1
 
@@ -132,6 +136,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-16 | `wave/kesh-oss-pactwright` | V-32..V-35 (new, `[x]`) | Model provider failures now retry once per 429 and per 5xx inside the deadline, honouring `Retry-After` up to 10 s; CI builds the verifier Vercel bundle and checks its unconfigured 503, and builds/boots the facilitator bundle against `/healthz`, `/supported` and an unauthenticated `/verify`; a manual `deploy-testnet.yml` builds, deploys and health-checks either service from `main`. |
 | 2026-12-05 | `fix/h02-pact-id-contract` | P8-03 (contracts; no Kit row), P8-07 (status unchanged) | Kit side of audit finding H-02, following contracts#126 (**ADR-027**). `pactId(contract, buyer, seller, nonce, conditionHash)` now commits to a contract address: the `pact` contract for escrow, the USDC SAC for exact-refund, chosen by the new `pactBindingContract`. Callers take it from sources the other side can't edit. The agent reads `extra.pactContract` or `asset` from the 402 it pays, and refuses a 402 naming a pact contract other than its configured one. The seller paywall uses its own `PACT_CONTRACT_ID` or the requirement's asset. The verifier uses its configured pact contract, or the token read once from that contract's `get_config`, so it needs no new env var. Vectors re-pinned to the contracts PR commit (only `pact_id.json` changed). New tests: an id derived for another deployment is refused, an M0 id bound to the wrong contract is refused, and the same nonce under another pact contract gives another id. 611 tests pass, lint clean. Wire break: testnet `pact` must be redeployed with the contracts#126 WASM before this ships in a release. Progress unchanged, 67/74. |
 | 2026-12-04 | `release/v0.2.0` | K-22 (status unchanged), K-17 note | `v0.1.0`'s tarballs predate #192 (an agent built from them gets every verdict denied), #198 and the `ai-tools` and `testing` packages. Kit moves to 0.2.0: the eleven package manifests, the CLI `VERSION`, the MCP server's reported version and `create-pactwright-seller`'s `VERSION` (which names the tarball URLs it writes). `test/versions.test.ts` fails if any of them is left behind; checked by reverting one. Packed locally against `file://` URLs and installed from an empty directory: `npx <create-pactwright-seller tarball> my-shop` scaffolds; the project installs; `npm start` serves `/health` and answers an unpaid `GET /translate` with an x402 v2 `402` (`exact`, `stellar:testnet`, 0.25 USDC, `extra.pactwright`); `npm i <cli tarball>` gives `pactwright --version` 0.2.0. README and CHANGELOG point at the `v0.2.0` release, which is tagged and published after this merges. 608 tests pass. |
 | 2026-12-04 | `chore/eslint-js-10` | XC-05 (status unchanged) | `@eslint/js` 9 → 10 (Dependabot #167, which failed lint). Its recommended set adds two rules, and the fixes are what they asked for: `preserve-caught-error` (six rethrown errors now carry `{ cause }`, so the original error and stack survive: Bazaar discovery, Pollar wallet, `pactwright demo`, two seller startup checks) and `no-useless-assignment` (initial values that every path overwrote: `agent-topup`, `demo`, `envelope`, the Hono challenge handler). No behaviour change. Lint, typecheck, 606 tests pass. |
