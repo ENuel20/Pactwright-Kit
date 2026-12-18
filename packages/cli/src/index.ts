@@ -9,6 +9,7 @@ import { agentCreate } from "./commands/agent-create.ts";
 import { agentTopup } from "./commands/agent-topup.ts";
 import { demo } from "./commands/demo.ts";
 import { canary } from "./commands/canary.ts";
+import { deadlines } from "./commands/deadlines.ts";
 
 export { verify, type VerifyCommandOptions } from "./commands/verify.ts";
 export { pact, type PactCommandOptions } from "./commands/pact.ts";
@@ -40,6 +41,17 @@ export {
   type DemoOffer,
 } from "./commands/demo.ts";
 
+export {
+  deadlines,
+  computeDeadlines,
+  parseWindow,
+  secondsToLedgers,
+  SECONDS_PER_LEDGER,
+  type DeadlinesCommandOptions,
+  type DeadlinesInput,
+  type DeadlinesResult,
+} from "./commands/deadlines.ts";
+
 export const VERSION = "0.2.0";
 
 const commands: Record<string, (args: string[]) => Promise<void>> = {
@@ -50,6 +62,7 @@ const commands: Record<string, (args: string[]) => Promise<void>> = {
   "agent-topup": agentTopup,
   demo,
   canary,
+  deadlines,
 };
 
 export function showHelp(): void {
@@ -63,9 +76,10 @@ Commands:
   agent-topup   Top up an existing agent keypair from a sponsor account
   demo          Buy once from a pact-protected seller on testnet and check the receipt
   canary        Buy, publish evidence, get a verdict and report it to Studio (scheduled)
+  deadlines     Convert durations to Stellar ledger deadlines
 
 Options:
-  --json         Print a single JSON object to stdout (pact, verify)
+  --json         Print a single JSON object to stdout (pact, verify, deadlines)
   --help, -h     Show help
   --version, -v  Show version number`);
 }
