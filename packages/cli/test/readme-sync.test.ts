@@ -48,7 +48,7 @@ describe("packages/cli README command reference", () => {
   });
 
   it("fails when a command is renamed without updating the README", () => {
-    const renamed = source.replace(/\n {2}canary,\n\};/, "\n  renamed-command,\n};");
+    const renamed = source.replace(/\n {2}deadlines,\n\};/, "\n  renamed-command,\n};");
     const block = renamed.match(/const commands: Record<string, [^\n]+ = \{([\s\S]*?)\n\};/)!;
     expect(block[1]).toContain("renamed-command");
     expect(readme).not.toContain("### `pactwright renamed-command");

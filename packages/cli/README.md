@@ -46,6 +46,21 @@ Buy once from a pact-protected seller on testnet and check the receipt.
 
 Buy, publish evidence, get a verdict and report it to Studio.
 
+### `pactwright deadlines`
+
+Convert human durations (for example `5m`, `1h`) into Stellar ledger deadline numbers (about 5 seconds per ledger) and check them against `max_pact_ledgers`.
+
+Flags:
+
+- `--current-ledger <n>` — current ledger number (required).
+- `--verdict-window <duration>` — duration until `verdict_deadline`; positive integer with `s`, `m`, `h` or `d` suffix (required).
+- `--settle-window <duration>` — duration until `settle_deadline`; must be longer than the verdict window (required).
+- `--max-pact-ledgers <n>` — maximum allowed ledger span for the pact (optional).
+- `--json` — print a single JSON object.
+- `--help`, `-h` — show help.
+
+Exit codes: `0` success, `2` invalid or missing input.
+
 ## Global options
 
 - `--help`, `-h` — show help.
@@ -73,5 +88,6 @@ Buy, publish evidence, get a verdict and report it to Studio.
 pactwright envelope "verdict-v1 sha256=<64 hex> uri=https://verifier.example/v1/envelopes/<64 hex>"
 pactwright verify envelope.json
 pactwright pact <pact-id>
+pactwright deadlines --current-ledger 1000 --verdict-window 5m --settle-window 1h --json
 pactwright --version
 ```
