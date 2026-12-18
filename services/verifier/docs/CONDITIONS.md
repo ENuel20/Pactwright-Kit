@@ -67,3 +67,5 @@ readings, and stay at or above 90% accuracy.
 - `web-scrape-completeness` — URL coverage, text length and block-page detection with pro-rata payment.
 - `sql-analytics-result` — SQL analytics results checked for required columns, row bounds, null ratios and freshness.
 - `media-asset-delivery` — media files checked by magic-byte format and header dimension and size bounds.
+- `api-sla-response` — deterministic HTTP payload and latency checks.
+- `summarization-quality` — summary length, language, citation, coverage and faithfulness checks.

@@ -5,6 +5,8 @@ import { jsonSchemaDelivery } from "./json-schema-delivery.ts";
 import { sqlAnalyticsResult } from "./sql-analytics-result.ts";
 import { webScrapeCompleteness } from "./web-scrape-completeness.ts";
 import { mediaAssetDelivery } from "./media-asset-delivery.ts";
+import { apiSlaResponse } from "./api-sla-response.ts";
+import { summarizationQuality } from "./summarization-quality.ts";
 import type { RuleSet } from "./types.ts";
 
 export const ruleSets: Record<string, RuleSet> = {
@@ -15,6 +17,8 @@ export const ruleSets: Record<string, RuleSet> = {
   [sqlAnalyticsResult.kind]: sqlAnalyticsResult,
   [webScrapeCompleteness.kind]: webScrapeCompleteness,
   [mediaAssetDelivery.kind]: mediaAssetDelivery,
+  [apiSlaResponse.kind]: apiSlaResponse,
+  [summarizationQuality.kind]: summarizationQuality,
 };
 
 export function getRuleSet(kind: string): RuleSet | undefined {
