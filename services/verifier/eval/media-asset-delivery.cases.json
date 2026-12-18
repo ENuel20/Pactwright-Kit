@@ -1,0 +1,1143 @@
+[
+  {
+    "id": "allow_png_0",
+    "description": "allow png 0",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 640,
+      "minHeight": 480
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgAAAAAAAAAAAA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_png_1",
+    "description": "allow png 1",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 620,
+      "minHeight": 480
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgAAAAAAAAAAAA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_png_2",
+    "description": "allow png 2",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 600,
+      "minHeight": 480
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgAAAAAAAAAAAA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_png_3",
+    "description": "allow png 3",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 640,
+      "minHeight": 480
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgAAAAAAAAAAAA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_png_4",
+    "description": "allow png 4",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 640,
+      "minHeight": 480
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgAAAAAAAAAAAA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_png_5",
+    "description": "allow png 5",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 640,
+      "minHeight": 480
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgAAAAAAAAAAAA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_jpeg_0",
+    "description": "allow jpeg 0",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "jpeg"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 800,
+      "minHeight": 600
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "/9j/wAARCAJYAyAAAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_jpeg_1",
+    "description": "allow jpeg 1",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "jpeg"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 780,
+      "minHeight": 600
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "/9j/wAARCAJYAyAAAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_jpeg_2",
+    "description": "allow jpeg 2",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "jpeg"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 760,
+      "minHeight": 600
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "/9j/wAARCAJYAyAAAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_jpeg_3",
+    "description": "allow jpeg 3",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "jpeg"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 800,
+      "minHeight": 600
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "/9j/wAARCAJYAyAAAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_jpeg_4",
+    "description": "allow jpeg 4",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "jpeg"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 800,
+      "minHeight": 600
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "/9j/wAARCAJYAyAAAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_jpeg_5",
+    "description": "allow jpeg 5",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "jpeg"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 800,
+      "minHeight": 600
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "/9j/wAARCAJYAyAAAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_webpX_0",
+    "description": "allow webpX 0",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "webp"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 1024,
+      "minHeight": 768
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4WAoAAAAAAAAA/wMA/wIA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_webpX_1",
+    "description": "allow webpX 1",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "webp"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 1004,
+      "minHeight": 768
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4WAoAAAAAAAAA/wMA/wIA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_webpX_2",
+    "description": "allow webpX 2",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "webp"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 984,
+      "minHeight": 768
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4WAoAAAAAAAAA/wMA/wIA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_webpX_3",
+    "description": "allow webpX 3",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "webp"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 1024,
+      "minHeight": 768
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4WAoAAAAAAAAA/wMA/wIA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_webpX_4",
+    "description": "allow webpX 4",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "webp"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 1024,
+      "minHeight": 768
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4WAoAAAAAAAAA/wMA/wIA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_webpX_5",
+    "description": "allow webpX 5",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "webp"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 1024,
+      "minHeight": 768
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4WAoAAAAAAAAA/wMA/wIA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_webpL_0",
+    "description": "allow webpL 0",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "webp"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 320,
+      "minHeight": 240
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4TAUAAAAvP8E7AA==",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_webpL_1",
+    "description": "allow webpL 1",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "webp"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 300,
+      "minHeight": 240
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4TAUAAAAvP8E7AA==",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_webpL_2",
+    "description": "allow webpL 2",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "webp"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 280,
+      "minHeight": 240
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4TAUAAAAvP8E7AA==",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_webpL_3",
+    "description": "allow webpL 3",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "webp"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 320,
+      "minHeight": 240
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4TAUAAAAvP8E7AA==",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_webpL_4",
+    "description": "allow webpL 4",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "webp"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 320,
+      "minHeight": 240
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4TAUAAAAvP8E7AA==",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_webpL_5",
+    "description": "allow webpL 5",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "webp"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000,
+      "minWidth": 320,
+      "minHeight": 240
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4TAUAAAAvP8E7AA==",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_wav_0",
+    "description": "allow wav 0",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "wav"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXQVZFAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_wav_1",
+    "description": "allow wav 1",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "wav"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXQVZFAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_wav_2",
+    "description": "allow wav 2",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "wav"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXQVZFAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_wav_3",
+    "description": "allow wav 3",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "wav"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXQVZFAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_wav_4",
+    "description": "allow wav 4",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "wav"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXQVZFAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_wav_5",
+    "description": "allow wav 5",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "wav"
+      ],
+      "minBytes": 1,
+      "maxBytes": 1000
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXQVZFAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "deny_png_width",
+    "description": "deny png width",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png",
+        "jpeg",
+        "webp"
+      ],
+      "minWidth": 650
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgAAAAAAAAAAAA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_png_height",
+    "description": "deny png height",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png",
+        "jpeg",
+        "webp"
+      ],
+      "minHeight": 490
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAoAAAAHgAAAAAAAAAAAA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_jpeg_width",
+    "description": "deny jpeg width",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png",
+        "jpeg",
+        "webp"
+      ],
+      "minWidth": 810
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "/9j/wAARCAJYAyAAAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_jpeg_height",
+    "description": "deny jpeg height",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png",
+        "jpeg",
+        "webp"
+      ],
+      "minHeight": 610
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "/9j/wAARCAJYAyAAAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_webpX_width",
+    "description": "deny webpX width",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png",
+        "jpeg",
+        "webp"
+      ],
+      "minWidth": 1034
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4WAoAAAAAAAAA/wMA/wIA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_webpX_height",
+    "description": "deny webpX height",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png",
+        "jpeg",
+        "webp"
+      ],
+      "minHeight": 778
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4WAoAAAAAAAAA/wMA/wIA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_webpL_width",
+    "description": "deny webpL width",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png",
+        "jpeg",
+        "webp"
+      ],
+      "minWidth": 330
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4TAUAAAAvP8E7AA==",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_webpL_height",
+    "description": "deny webpL height",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png",
+        "jpeg",
+        "webp"
+      ],
+      "minHeight": 250
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4TAUAAAAvP8E7AA==",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_png_disallowed",
+    "description": "deny png disallowed",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "jpeg"
+      ]
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAGQAAABkAAAAAAAAAAAA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_jpeg_disallowed",
+    "description": "deny jpeg disallowed",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png"
+      ]
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "/9j/wAARCABkAGQAAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_webp_disallowed",
+    "description": "deny webp disallowed",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png",
+        "jpeg"
+      ]
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXRUJQVlA4WAoAAAAAAAAAYwAAYwAA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_wav_disallowed",
+    "description": "deny wav disallowed",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "allowedFormats": [
+        "png"
+      ]
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRgAAAABXQVZFAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_too_small_bytes",
+    "description": "deny too small bytes",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "minBytes": 100
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAGQAAABkAAAAAAAAAAAA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_too_many_bytes",
+    "description": "deny too many bytes",
+    "condition": {
+      "kind": "media-asset-delivery",
+      "maxBytes": 10
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "/9j/wAARCABkAGQAAAAAAAAAAAA=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_unknown_or_truncated_0",
+    "description": "deny unknown or truncated 0",
+    "condition": {
+      "kind": "media-asset-delivery"
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_unknown_or_truncated_1",
+    "description": "deny unknown or truncated 1",
+    "condition": {
+      "kind": "media-asset-delivery"
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "bm90IGEgbWVkaWEgZmlsZQ==",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_unknown_or_truncated_2",
+    "description": "deny unknown or truncated 2",
+    "condition": {
+      "kind": "media-asset-delivery"
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "iVBORw0KGgoAAAAAAAAAAA==",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_unknown_or_truncated_3",
+    "description": "deny unknown or truncated 3",
+    "condition": {
+      "kind": "media-asset-delivery"
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "/9j/2gAA",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_unknown_or_truncated_4",
+    "description": "deny unknown or truncated 4",
+    "condition": {
+      "kind": "media-asset-delivery"
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRjEyMzRXRUJQeHh4eA==",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_unknown_or_truncated_5",
+    "description": "deny unknown or truncated 5",
+    "condition": {
+      "kind": "media-asset-delivery"
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "UklGRjEyMzRXQVY=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_bad_or_unknown_0",
+    "description": "deny bad or unknown 0",
+    "condition": {
+      "kind": "media-asset-delivery"
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "!!!notbase64!!!",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_bad_or_unknown_1",
+    "description": "deny bad or unknown 1",
+    "condition": {
+      "kind": "media-asset-delivery"
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "abc",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_bad_or_unknown_2",
+    "description": "deny bad or unknown 2",
+    "condition": {
+      "kind": "media-asset-delivery"
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "====",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_bad_or_unknown_3",
+    "description": "deny bad or unknown 3",
+    "condition": {
+      "kind": "media-asset-delivery"
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "aGVsbG8=",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_bad_or_unknown_4",
+    "description": "deny bad or unknown 4",
+    "condition": {
+      "kind": "media-asset-delivery"
+    },
+    "cap": "1.00",
+    "reading": {
+      "base64": "AA==",
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  }
+]

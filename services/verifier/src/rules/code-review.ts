@@ -36,27 +36,29 @@ export function decideCodeReview(
   capStroops: bigint,
 ): RuleDecision {
   const parsed = ConditionSchema.safeParse(rawCondition);
-  if (!parsed.success || capStroops <= 0n) {
-    const criteria = [criterion("condition", false, "CONDITION_MISMATCH", "condition is not a valid code.review condition")];
+  const parsedOutput = modelOutput.safeParse(output);
+  if (!parsed.success || !parsedOutput.success || capStroops <= 0n) {
+    const criteria = [criterion("condition", false, "CONDITION_MISMATCH", "condition or reading is not valid for code.review")];
     return { verdict: "DENY", amount: 0n, criteria, reasons: ["CONDITION_MISMATCH"], policyVersion: CODE_REVIEW_POLICY_VERSION };
   }
 
   const condition = parsed.data;
+  const reading = parsedOutput.data;
 
   const criteria: CriterionResult[] = [
-    criterion("syntax_valid", output.syntaxValid, "TASK_NOT_DONE", "code syntax is valid without compiler errors"),
-    criterion("tests_passing", output.testsPassing, "TASK_NOT_DONE", "all automated tests are passing"),
+    criterion("syntax_valid", reading.syntaxValid, "TASK_NOT_DONE", "code syntax is valid without compiler errors"),
+    criterion("tests_passing", reading.testsPassing, "TASK_NOT_DONE", "all automated tests are passing"),
     criterion(
       "critical_issues",
-      output.criticalIssues <= condition.maxCriticalIssues,
+      reading.criticalIssues <= condition.maxCriticalIssues,
       "TASK_NOT_DONE",
-      `${output.criticalIssues} critical issues detected, max allowed is ${condition.maxCriticalIssues}`,
+      `${reading.criticalIssues} critical issues detected, max allowed is ${condition.maxCriticalIssues}`,
     ),
     criterion(
       "test_coverage",
-      output.coveragePct >= condition.minCoveragePct,
+      reading.coveragePct >= condition.minCoveragePct,
       "ITEMS_MISMATCH",
-      `achieved ${output.coveragePct}% coverage of ${condition.minCoveragePct}% required`,
+      `achieved ${reading.coveragePct}% coverage of ${condition.minCoveragePct}% required`,
       false, // non-mandatory -> pro-rata payment
     ),
   ];
@@ -67,7 +69,7 @@ export function decideCodeReview(
   }
 
   // Calculate pro-rata payment if test coverage is below required
-  const coverageRatio = BigInt(Math.min(output.coveragePct, condition.minCoveragePct));
+  const coverageRatio = BigInt(Math.min(reading.coveragePct, condition.minCoveragePct));
   const prorated = (capStroops * coverageRatio) / BigInt(condition.minCoveragePct);
   const amount = prorated > 0n ? prorated : 1n;
   const reasons: ReasonCode[] = amount < capStroops ? ["ITEMS_MISMATCH"] : witness.reasons;

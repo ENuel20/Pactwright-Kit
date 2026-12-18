@@ -1,5 +1,6 @@
 export { pact, isPactTerminal, markPactTerminal, clearTerminalPacts } from "./express.ts";
 export { pactHono } from "./hono.ts";
+export { withPactwright, type NextRouteHandler } from "./nextjs.ts";
 export {
   answerChallenge,
   challengeHandler,
