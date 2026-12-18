@@ -42,6 +42,20 @@ Top up an existing agent keypair from a sponsor account.
 
 Buy once from a pact-protected seller on testnet and check the receipt.
 
+### `pactwright doctor`
+
+Check network config completeness, Soroban RPC `getHealth`, Verifier `GET /health`, and optional account USDC trustline readiness.
+
+Flags:
+
+- `--account <G...>` — optional Stellar public key to check for a USDC trustline.
+- `--verifier-url <url>` — override `VERIFIER_URL`.
+- `--horizon-url <url>` — override `STELLAR_HORIZON_URL`.
+- `--json` — print a single JSON report to stdout.
+- `--help`, `-h` — show help.
+
+Exit codes: `0` all required checks passed, `1` one or more checks failed, `2` usage error.
+
 ### `pactwright canary`
 
 Buy, publish evidence, get a verdict and report it to Studio.

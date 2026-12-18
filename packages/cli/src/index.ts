@@ -8,6 +8,7 @@ import { envelope } from "./commands/envelope.ts";
 import { agentCreate } from "./commands/agent-create.ts";
 import { agentTopup } from "./commands/agent-topup.ts";
 import { demo } from "./commands/demo.ts";
+import { doctor } from "./commands/doctor.ts";
 import { canary } from "./commands/canary.ts";
 
 export { verify, type VerifyCommandOptions } from "./commands/verify.ts";
@@ -32,6 +33,16 @@ export {
   type CanaryStage,
 } from "./commands/canary.ts";
 export {
+  doctor,
+  runDoctor,
+  type DoctorCheckName,
+  type DoctorCheckStatus,
+  type DoctorFailureKind,
+  type DoctorCheckResult,
+  type DoctorReport,
+  type DoctorCommandOptions,
+} from "./commands/doctor.ts";
+export {
   demo,
   readOffer,
   checkReceipt,
@@ -49,6 +60,7 @@ const commands: Record<string, (args: string[]) => Promise<void>> = {
   "agent-create": agentCreate,
   "agent-topup": agentTopup,
   demo,
+  doctor,
   canary,
 };
 
@@ -62,10 +74,11 @@ Commands:
   agent-create  Create and fund an agent keypair with testnet USDC
   agent-topup   Top up an existing agent keypair from a sponsor account
   demo          Buy once from a pact-protected seller on testnet and check the receipt
+  doctor        Check env config, Soroban RPC, verifier health, and USDC trustline
   canary        Buy, publish evidence, get a verdict and report it to Studio (scheduled)
 
 Options:
-  --json         Print a single JSON object to stdout (pact, verify)
+  --json         Print a single JSON object to stdout (pact, verify, doctor)
   --help, -h     Show help
   --version, -v  Show version number`);
 }

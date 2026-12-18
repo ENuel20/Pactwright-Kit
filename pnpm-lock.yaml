@@ -138,6 +138,25 @@ importers:
         specifier: ^4.13.23
         version: 4.13.23
 
+  examples/seller-multi-mode:
+    dependencies:
+      '@pactwright-kit/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@pactwright-kit/seller':
+        specifier: workspace:*
+        version: link:../../packages/seller
+      '@x402/core':
+        specifier: 2.28.0
+        version: 2.28.0
+      express:
+        specifier: ^5.0.0
+        version: 5.3.0
+    devDependencies:
+      '@types/express':
+        specifier: ^5.0.0
+        version: 5.0.6
+
   examples/seller-nextjs:
     dependencies:
       '@pactwright-kit/core':

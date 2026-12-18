@@ -1,0 +1,19 @@
+{
+  "name": "@pactwright-kit/example-seller-multi-mode",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.ts",
+    "test": "vitest run --root ../.. --dir ."
+  },
+  "dependencies": {
+    "@pactwright-kit/core": "workspace:*",
+    "@pactwright-kit/seller": "workspace:*",
+    "@x402/core": "2.28.0",
+    "express": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0"
+  }
+}
