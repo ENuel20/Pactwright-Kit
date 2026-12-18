@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { toStroops } from "@pactwright/core";
+import { toStroops } from "@pactwright-kit/core";
 import { ruleSets, type RuleSet } from "../../src/rules/index.ts";
 import type { RuleDecision } from "../../src/rules/types.ts";
 

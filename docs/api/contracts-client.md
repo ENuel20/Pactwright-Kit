@@ -1,4 +1,4 @@
-# `@pactwright/contracts-client` API
+# `@pactwright-kit/contracts-client` API
 
 Generated from `packages/contracts-client/src/index.ts` by `pnpm docs:api`. Internal modules are not included.
 

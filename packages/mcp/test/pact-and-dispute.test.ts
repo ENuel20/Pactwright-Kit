@@ -6,9 +6,9 @@ import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { createPactwright, type PactChainReader, type RawPact } from "@pactwright/agent";
-import { DiscoveryBazaar, GateManual, ReputationIdentity, VerifierWitness, WalletKeypair } from "@pactwright/adapters";
-import { Keypair, conditionHash, deliveryMessage, pactId as derivePactId, type PactTerms } from "@pactwright/core";
+import { createPactwright, type PactChainReader, type RawPact } from "@pactwright-kit/agent";
+import { DiscoveryBazaar, GateManual, ReputationIdentity, VerifierWitness, WalletKeypair } from "@pactwright-kit/adapters";
+import { Keypair, conditionHash, deliveryMessage, pactId as derivePactId, type PactTerms } from "@pactwright-kit/core";
 import { createApp, MemoryVerdictStore, runPipeline } from "../../../services/verifier/src/index.ts";
 import { createServer } from "../src/index.ts";
 

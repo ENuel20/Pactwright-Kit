@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import { createHash } from "node:crypto";
-import { Keypair } from "@pactwright/core";
+import { Keypair } from "@pactwright-kit/core";
 import { encodePaymentSignatureHeader } from "@x402/core/http";
 import type { FacilitatorClient } from "@x402/core/server";
 import type { PaymentPayload } from "@x402/core/types";
 import { createRoute, clearTerminalPacts } from "../src/route.ts";
-import { DELIVERY_HEADER, parseDeliveryHeader, SellerConfigError } from "@pactwright/seller";
+import { DELIVERY_HEADER, parseDeliveryHeader, SellerConfigError } from "@pactwright-kit/seller";
 
 const USDC = "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA";
 const seller = Keypair.random().publicKey();

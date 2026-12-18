@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { Keypair } from "@witness/core";
-import { conditionHash, pactId as derivePactId, toStroops, type PactTerms } from "@pactwright/core";
+import { Keypair } from "@pactwright-kit/witness-core";
+import { conditionHash, pactId as derivePactId, toStroops, type PactTerms } from "@pactwright-kit/core";
 import { checkTermsAgainstChain, deliveryKeyFromDataValue, type ChainReader, type OnChainPact } from "../src/chain-terms.ts";
 import { createApp } from "../src/server.ts";
 import { MemoryVerdictStore } from "../src/store.ts";

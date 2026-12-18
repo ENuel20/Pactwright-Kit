@@ -5,7 +5,7 @@
  * Condition: `{ kind: "code.review", minCoveragePct: number, maxCriticalIssues?: number }`.
  */
 import { z } from "zod";
-import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@witness/core";
+import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@pactwright-kit/witness-core";
 import type { RuleDecision, RuleSet } from "./types.ts";
 
 export const CODE_REVIEW_POLICY_VERSION = "pactwright/code.review@1";

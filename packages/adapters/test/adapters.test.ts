@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
-import { Keypair } from "@pactwright/core";
+import { Keypair } from "@pactwright-kit/core";
 import { Address, hash, xdr } from "@stellar/stellar-base";
-import { signEnvelope, type UnsignedEnvelope } from "@witness/core";
+import { signEnvelope, type UnsignedEnvelope } from "@pactwright-kit/witness-core";
 import {
   DiscoveryBazaar,
   ReputationIdentity,

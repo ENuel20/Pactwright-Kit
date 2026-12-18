@@ -7,9 +7,9 @@
  */
 import { createHash } from "node:crypto";
 import { Keypair } from "@stellar/stellar-base";
-import { createPactwright, type Pact } from "@pactwright/agent";
-import { GateManual, ReputationIdentity, VerifierWitness, WalletKeypair, DiscoveryBazaar } from "@pactwright/adapters";
-import { deliveryMessage, toStroops, fromStroops } from "@pactwright/core";
+import { createPactwright, type Pact } from "@pactwright-kit/agent";
+import { GateManual, ReputationIdentity, VerifierWitness, WalletKeypair, DiscoveryBazaar } from "@pactwright-kit/adapters";
+import { deliveryMessage, toStroops, fromStroops } from "@pactwright-kit/core";
 import { x402Client, x402HTTPClient } from "@x402/core/client";
 import type { PaymentRequirements } from "@x402/core/types";
 

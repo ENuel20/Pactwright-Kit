@@ -4,8 +4,8 @@
  *   E2E_VERIFIER_SECRET=S… pnpm e2e:testnet
  *
  * Every step is a real transaction on Stellar testnet against the deployed `pact` contract and
- * real testnet USDC. The Kit's own code does the work: `@pactwright/core` hashing, the
- * verifier's `document.translation` rules and `signVerdict`, `@pactwright/contracts-client`,
+ * real testnet USDC. The Kit's own code does the work: `@pactwright-kit/core` hashing, the
+ * verifier's `document.translation` rules and `signVerdict`, `@pactwright-kit/contracts-client`,
  * and the seller's refund and settle hooks.
  *
  * Not covered here: the model that reads a delivery. Each scenario supplies the reading the
@@ -38,8 +38,8 @@ import {
   receiptLeaf,
   toStroops,
   type PactTerms,
-} from "@pactwright/core";
-import { Client as PactClient, Silence, Verdict } from "@pactwright/contracts-client";
+} from "@pactwright-kit/core";
+import { Client as PactClient, Silence, Verdict } from "@pactwright-kit/contracts-client";
 import {
   createRefundSigner,
   handleAutoSettle,
@@ -49,10 +49,10 @@ import {
   invokeContract,
   scv,
   type ChainOptions,
-} from "@pactwright/seller";
-import { challengeNonDelivery, checkDeliveryReceipt, decideDocumentTranslation, signVerdict, submit as submitVerdict } from "@pactwright/verifier";
-import { createPactwright, walletSigner } from "@pactwright/agent";
-import { DiscoveryBazaar, GateManual, ReputationIdentity, VerifierWitness, WalletKeypair } from "@pactwright/adapters";
+} from "@pactwright-kit/seller";
+import { challengeNonDelivery, checkDeliveryReceipt, decideDocumentTranslation, signVerdict, submit as submitVerdict } from "@pactwright-kit/verifier";
+import { createPactwright, walletSigner } from "@pactwright-kit/agent";
+import { DiscoveryBazaar, GateManual, ReputationIdentity, VerifierWitness, WalletKeypair } from "@pactwright-kit/adapters";
 import express from "express";
 import type { AddressInfo } from "node:net";
 

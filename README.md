@@ -33,11 +33,11 @@
 > Product demo (80 s): [a real purchase through the hosted services](https://github.com/Pactwright/Pactwright-studio/releases/download/v0.1.0-rc.1/pactwright-product-flow.mp4). An escrow pact is opened on testnet, the Vercel-hosted verifier judges the delivered translation, `record_verdict` accepts its signature, the pact settles, and Studio shows the timeline. The terminal output is replayed from the run on 2026-11-03.
 
 > [!IMPORTANT]
-> **Testnet only, not published yet.** Every MVP scenario runs as real Stellar testnet transactions
+> **Testnet only.** Every MVP scenario runs as real Stellar testnet transactions
 > through the Kit's own code, including full x402 purchases through Accensa's hosted facilitator, and
 > a verdict from the hosted verifier has been accepted on-chain ([evidence](#testnet-evidence)).
-> Nothing is on npm yet (ROADMAP K-17). Every package installs from the [`v0.2.0` release](https://github.com/Pactwright/Pactwright-Kit/releases/tag/v0.2.0)
-> instead: `npm i <tarball url>`, with `SHA256SUMS` alongside. Start with
+> Public packages publish to npm under the [`@pactwright-kit`](https://www.npmjs.com/org/pactwright-kit)
+> scope with provenance, for example `npm install @pactwright-kit/core`. Start with
 > [Testnet evidence](#testnet-evidence), then
 > [What "Supported" means here](docs/OVERVIEW.md#what-supported-means-here) for what CI proves.
 
@@ -69,16 +69,16 @@ at [pactwright.github.io/docs](https://pactwright.github.io/docs/).
 
 | Who | What they get from the kit |
 |---|---|
-| Agent builders | `@pactwright/agent` and `@pactwright/mcp`: find a seller, open a pact, wait for the verdict and keep the certificate. Available as a library or as tools an LLM agent can call |
-| Sellers | `@pactwright/seller`: one middleware call turns an x402 route into a pact-protected route with terms, delivery receipts and settlement |
+| Agent builders | `@pactwright-kit/agent` and `@pactwright-kit/mcp`: find a seller, open a pact, wait for the verdict and keep the certificate. Available as a library or as tools an LLM agent can call |
+| Sellers | `@pactwright-kit/seller`: one middleware call turns an x402 route into a pact-protected route with terms, delivery receipts and settlement |
 | Verifier operators | `services/verifier`: a model reads the delivery, deterministic rules decide, and every verdict is a signed, re-checkable envelope |
-| Everyone | `@pactwright/core`: the schemas, hashing, amounts and Merkle code all of the above share |
+| Everyone | `@pactwright-kit/core`: the schemas, hashing, amounts and Merkle code all of the above share |
 
 The kit reuses the formats of six projects:
 
 | Project | What the kit uses | How |
 |---|---|---|
-| [Witness](https://github.com/fabian416/witness) | `verdict-v1` envelopes, criteria and reason codes, "model reads, code decides" | `@witness/core` vendored unmodified in [`vendor/witness-core`](vendor/witness-core) |
+| [Witness](https://github.com/fabian416/witness) | `verdict-v1` envelopes, criteria and reason codes, "model reads, code decides" | `@pactwright-kit/witness-core` vendored unmodified in [`vendor/witness-core`](vendor/witness-core) |
 | [Accensa](https://github.com/accensa) | `ReceiptAnchor` Merkle format, `RefundVault`, x402 facilitator | Merkle conformance vectors; M0 refunds and the facilitator `pact` scheme |
 | [Vespi](https://github.com/andresanemic/vespi) | Human approval of agent spending | Budget-gate adapter (v1) |
 | [BookerBob](https://github.com/hustle1hustle/bookerbob-hackmeridian-2026) | Proven-customer reputation | Reputation adapter (v2) |
@@ -90,8 +90,8 @@ The kit reuses the formats of six projects:
 ```mermaid
 sequenceDiagram
     autonumber
-    participant A as Agent<br/>(@pactwright/agent)
-    participant S as Seller<br/>(@pactwright/seller)
+    participant A as Agent<br/>(@pactwright-kit/agent)
+    participant S as Seller<br/>(@pactwright-kit/seller)
     participant V as Verifier<br/>(services/verifier)
     participant P as pact contract<br/>(Pactwright-contracts)
     participant St as Studio<br/>(Pactwright-studio)
@@ -206,7 +206,7 @@ Testnet only, pre-1.0, and not yet on npm. What "supported" means for this repo 
 | HashiCorp Vault transit (`KMS_KEY_ID=vault:…`) | Seller signing keys | Supported | `VAULT_ADDR` / `VAULT_TOKEN`; unit-tested and proven on testnet with a real refund (P7-08) |
 | HTTP remote signer (`KMS_ENDPOINT`) | Seller signing keys | Supported | The second transport in `packages/seller/src/kms.ts`, unit-tested; never exercised against a third-party signer on network |
 | AWS KMS, GCP KMS | Seller signing keys | Not implemented | The provider names sit in the type union and `AWS_KMS_KEY_ARN` is read as a key id, but there is no transport: a `KMS_KEY_ID` with no Vault address or endpoint throws instead of signing |
-| `@witness/core` (commit `1f9a8e2`) | Verdict format | Supported | Vendored unmodified, with its own tests in the suite |
+| `@pactwright-kit/witness-core` (commit `1f9a8e2`) | Verdict format | Supported | Vendored unmodified, with its own tests in the suite |
 | Vespi, Pollar APIs | Adapters | Untested | Fail closed against a real network today; needs partner access (F-08 / F-09, P7-12 / P7-13) |
 | npm publication | Distribution | Not implemented | K-17: the publish step in [`release.yml`](.github/workflows/release.yml) is commented out |
 
@@ -225,8 +225,9 @@ pnpm typecheck          # also builds the vendored Witness core and Accensa SDK
 pnpm build              # the publishable packages
 ```
 
-To use the packages from another project before they are on npm, install them from the repo or link
-the workspace packages; nothing is published to npm yet (K-17).
+To use the packages from another project, install them from npm (for example
+`npm install @pactwright-kit/core @pactwright-kit/seller`), or link the workspace packages while
+developing against a local checkout.
 
 ### 2. Configuration
 
@@ -265,7 +266,7 @@ pnpm e2e:hosted-verifier  # verdict from the hosted verifier, recorded and settl
 **Core library.**
 
 ```ts
-import { toStroops, fromStroops, buildTree, verifyProof, loadNetworkConfig } from "@pactwright/core";
+import { toStroops, fromStroops, buildTree, verifyProof, loadNetworkConfig } from "@pactwright-kit/core";
 
 toStroops("1.25");        // 12500000n  (USDC has 7 decimals)
 fromStroops(7500000n);    // "0.75"
@@ -282,16 +283,16 @@ x402 route into a pact-protected route. Runnable examples:
 [`examples/agent-node`](examples/agent-node),
 [`examples/metered-minutes`](examples/metered-minutes).
 
-**Agent and MCP.** `@pactwright/agent` exposes find, buy, await and certificate, plus metered sessions;
-`@pactwright/mcp` exposes the same as `find_sellers`, `buy`, `get_pact`, `dispute`,
-`get_certificate`; `@pactwright/cli` exposes `pactwright verify`, `envelope`, `pact`, `agent-create`,
+**Agent and MCP.** `@pactwright-kit/agent` exposes find, buy, await and certificate, plus metered sessions;
+`@pactwright-kit/mcp` exposes the same as `find_sellers`, `buy`, `get_pact`, `dispute`,
+`get_certificate`; `@pactwright-kit/cli` exposes `pactwright verify`, `envelope`, `pact`, `agent-create`,
 `agent-topup`, `demo`.
 
-**Agent frameworks.** `@pactwright/ai-tools` gives the same five tools to the Vercel AI SDK
+**Agent frameworks.** `@pactwright-kit/ai-tools` gives the same five tools to the Vercel AI SDK
 (`/vercel-ai`), LangChain.js (`/langchain`) and the OpenAI Agents SDK (`/openai-agents`), with an
 `approveSpend` hook before every purchase. See [`packages/ai-tools`](packages/ai-tools).
 
-**Testing your integration.** `@pactwright/testing` runs a whole network in memory: balances, a
+**Testing your integration.** `@pactwright-kit/testing` runs a whole network in memory: balances, a
 facilitator that checks every payment, a model of the escrow contract with a ledger clock, and the real
 verifier. `createTestNetwork()`, then `net.seller()`, `net.agent()`, `net.mount()`, `net.offer()` and
 `net.verdict()` take a test from 402 to signed verdict with no keys and no testnet. See
@@ -319,13 +320,12 @@ and returns the signed verdict. Both are `agent.pact()` and `agent.dispute()` un
 
 **Starting a seller.** `create-pactwright-seller <directory>` writes a small Express server with one
 pact-protected route, an `.env.example` and a README: `--mode exact-refund|escrow`, `--price`, `--route`.
-The `@pactwright/*` packages are not on npm (K-17). A scaffolded project installs them from the release
-tarballs on GitHub instead, by URL, so `npm install` works without a checkout of this repo. To work
-against a checkout you have built, pass `--kit <path>`:
+A scaffolded project installs the published `@pactwright-kit/*` packages from npm. `--packages <url>`
+selects a release-tarball mirror, and `--kit <path>` links a checkout you have built:
 
 ```bash
-# from the release, no checkout needed
-npx https://github.com/Pactwright/Pactwright-Kit/releases/download/v0.2.0/create-pactwright-seller-0.2.0.tgz my-shop
+# from npm, no checkout needed
+npx create-pactwright-seller my-shop
 
 # against a checkout you have built
 pnpm install && pnpm build
@@ -333,7 +333,7 @@ node packages/create-pactwright-seller/dist/index.js ../my-shop --kit .
 ```
 
 `pnpm pack:release` builds those tarballs into `release/`: the eleven packages (including the verifier, the testing kit and the agent-framework tools) plus the two vendored ones
-they depend on (`@witness/core`, `@accensa/sdk`), each with its own licence, with every `workspace:*`
+they depend on (`@pactwright-kit/witness-core`, `@pactwright-kit/accensa-sdk`), each with its own licence, with every `workspace:*`
 dependency rewritten to the URL of its sibling tarball.
 
 **Checking a verdict yourself.** `pactwright envelope <reference | https-url | file>` loads a verdict

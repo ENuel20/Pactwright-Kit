@@ -5,8 +5,8 @@
  */
 import { createHash } from "node:crypto";
 import { beforeEach, describe, expect, it } from "vitest";
-import { Keypair } from "@witness/core";
-import { conditionHash, deliveryMessage, pactId as derivePactId, type PactTerms } from "@pactwright/core";
+import { Keypair } from "@pactwright-kit/witness-core";
+import { conditionHash, deliveryMessage, pactId as derivePactId, type PactTerms } from "@pactwright-kit/core";
 import { createApp, MemoryVerdictStore, runPipeline } from "../../../services/verifier/src/index.ts";
 import { clearIssuedAttestations } from "../../../services/verifier/src/sign.ts";
 import { NoVerdictError, VerdictExistsError, VerdictRequestError, VerifierWitness } from "../src/index.ts";

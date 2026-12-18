@@ -1,6 +1,6 @@
 /** Witness-compatible verifier client (MVP). ROADMAP K-13. */
-import { verifyEnvelope as checkWitnessEnvelope, type VerificationEnvelope } from "@witness/core";
-import { fromStroops } from "@pactwright/core";
+import { verifyEnvelope as checkWitnessEnvelope, type VerificationEnvelope } from "@pactwright-kit/witness-core";
+import { fromStroops } from "@pactwright-kit/core";
 import type { Verifier, VerdictInput, VerdictOutput } from "../types.ts";
 
 /** The verifier answered, but signed nothing: the pact's silence policy decides. */

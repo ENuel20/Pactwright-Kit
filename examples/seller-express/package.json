@@ -1,5 +1,5 @@
 {
-  "name": "@pactwright/example-seller-express",
+  "name": "@pactwright-kit/example-seller-express",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -7,8 +7,8 @@
     "start": "node src/index.ts"
   },
   "dependencies": {
-    "@pactwright/core": "workspace:*",
-    "@pactwright/seller": "workspace:*",
+    "@pactwright-kit/core": "workspace:*",
+    "@pactwright-kit/seller": "workspace:*",
     "express": "^5.0.0",
     "@x402/core": "2.28.0"
   },

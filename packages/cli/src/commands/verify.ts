@@ -1,6 +1,6 @@
 /** Verify an envelope ref or certificate offline (FR-V9). ROADMAP K-12. */
 import { readFileSync, existsSync } from "node:fs";
-import { verifyEnvelope } from "@witness/core";
+import { verifyEnvelope } from "@pactwright-kit/witness-core";
 
 export interface VerifyCommandOptions {
   fetchImpl?: typeof fetch;

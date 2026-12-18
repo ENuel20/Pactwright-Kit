@@ -1,5 +1,5 @@
 /** Dispute -> RefundVault refund flow with Refunded receipts. ROADMAP P7-06. */
-import { receiptLeaf, toStroops } from "@pactwright/core";
+import { receiptLeaf, toStroops } from "@pactwright-kit/core";
 import { handleM0Refund, type RefundOptions } from "./refund.ts";
 
 export interface DisputeNotification {

@@ -4,7 +4,7 @@ import {
   toStroops,
   usageMessage,
   type UsageVoucher,
-} from "@pactwright/core";
+} from "@pactwright-kit/core";
 
 export interface SignedUsageVoucher {
   voucher: UsageVoucher;

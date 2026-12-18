@@ -6,7 +6,7 @@ Witness-compatible verifier: delivery receipt → evidence hash → model reads 
 ## Testnet deployment (ROADMAP V-10)
 
 Hosted on Vercel at **https://pactwright-verifier.vercel.app** (project `pactwright-verifier`), as one
-Vercel Function built by `pnpm --filter @pactwright/verifier build:vercel`.
+Vercel Function built by `pnpm --filter @pactwright-kit/verifier build:vercel`.
 A verdict it signed has been accepted on-chain by `record_verdict`: see
 [the hosted verifier](../../docs/OVERVIEW.md#the-hosted-verifier) in the Kit overview. Full setup guide:
 [Run a verifier](https://pactwright.github.io/docs/guides/verifier/).
@@ -149,7 +149,7 @@ Stellar ledgers close approximately every 5 seconds.
 - **`settleLedgers` = 720 ledgers (~60 minutes / 3600 seconds)**:
   Provides a 1-hour window for the buyer or seller to settle the pact on-chain before the automatic release/refund grace period takes effect.
 
-Default deadlines in `@pactwright/seller`:
+Default deadlines in `@pactwright-kit/seller`:
 ```ts
 export const DEFAULT_DEADLINES_BY_KIND = {
   "document.translation": { verdictLedgers: 120, settleLedgers: 720 },

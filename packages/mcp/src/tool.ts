@@ -1,6 +1,6 @@
 import type { z } from "zod";
-import type { Pactwright } from "@pactwright/agent";
-import type { PactTerms } from "@pactwright/core";
+import type { Pactwright } from "@pactwright-kit/agent";
+import type { PactTerms } from "@pactwright-kit/core";
 
 /** What this server learned when it bought a pact: enough to read and dispute it later by id. */
 export interface KnownPact {

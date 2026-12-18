@@ -1,6 +1,6 @@
 # Seller Middleware: Express & Hono Parity and Migration Guide
 
-This guide describes the API parity between the `@pactwright/seller` middleware implementations for Express and Hono, and explains how to migrate between them or run both side-by-side (ROADMAP P7-07, P9-08, FR-I3).
+This guide describes the API parity between the `@pactwright-kit/seller` middleware implementations for Express and Hono, and explains how to migrate between them or run both side-by-side (ROADMAP P7-07, P9-08, FR-I3).
 
 ## Feature Parity Matrix
 
@@ -18,7 +18,7 @@ This guide describes the API parity between the `@pactwright/seller` middleware 
 
 ```typescript
 import express from "express";
-import { pact } from "@pactwright/seller";
+import { pact } from "@pactwright-kit/seller";
 
 const app = express();
 
@@ -42,7 +42,7 @@ app.listen(3000);
 
 ```typescript
 import { Hono } from "hono";
-import { pactHono } from "@pactwright/seller";
+import { pactHono } from "@pactwright-kit/seller";
 
 const app = new Hono();
 
@@ -64,6 +64,6 @@ export default app;
 
 ## Migration Steps (Express → Hono)
 
-1. Replace `import { pact } from "@pactwright/seller"` with `import { pactHono } from "@pactwright/seller"`.
+1. Replace `import { pact } from "@pactwright-kit/seller"` with `import { pactHono } from "@pactwright-kit/seller"`.
 2. Replace Express route handlers `(req, res)` with Hono context handlers `(c)`.
 3. Route options (`PactRouteOptions`) and configuration (`SellerConfig`) parameters are identical and fully compatible across both runtimes.

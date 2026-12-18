@@ -6,8 +6,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { toStroops } from "@pactwright/core";
-import type { ReasonCode } from "@witness/core";
+import { toStroops } from "@pactwright-kit/core";
+import type { ReasonCode } from "@pactwright-kit/witness-core";
 import { getRuleSet } from "../src/rules/index.ts";
 
 const __filename = fileURLToPath(import.meta.url);

@@ -1,6 +1,6 @@
 /** `api-sla-response` rules: deterministic HTTP payload and latency checks. */
 import { z } from "zod";
-import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@witness/core";
+import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@pactwright-kit/witness-core";
 import type { RuleDecision, RuleSet } from "./types.ts";
 
 export const API_SLA_RESPONSE_POLICY_VERSION = "pactwright/api-sla-response@1";

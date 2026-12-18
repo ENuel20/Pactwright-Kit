@@ -1,4 +1,4 @@
-# `@pactwright/agent` API
+# `@pactwright-kit/agent` API
 
 Generated from `packages/agent/src/index.ts` by `pnpm docs:api`. Internal modules are not included.
 

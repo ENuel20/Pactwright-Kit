@@ -1,5 +1,5 @@
 /** Fetches a certificate (pending | anchored) and verifies it offline. ROADMAP K-08. */
-import { CertificateSchema, verifyProof, type Certificate } from "@pactwright/core";
+import { CertificateSchema, verifyProof, type Certificate } from "@pactwright-kit/core";
 import type { PactwrightConfig } from "./client.ts";
 
 /** The hosted testnet Studio, which serves `GET /api/certificates/<pact-id>`. */

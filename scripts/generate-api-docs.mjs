@@ -52,9 +52,9 @@ for (const pkg of packages) {
       : "value";
     rows.push(`### \`${sym.name}\`\n\n- Kind: ${kind}\n${signature ? `- Signature: \`${signature.replaceAll("|", "\\|")}\`\n` : ""}\n${doc || "_No doc comment._"}\n`);
   }
-  const md = `# \`@pactwright/${pkg}\` API\n\nGenerated from \`packages/${pkg}/src/index.ts\` by \`pnpm docs:api\`. Internal modules are not included.\n\n${rows.join("\n")}`;
+  const md = `# \`@pactwright-kit/${pkg}\` API\n\nGenerated from \`packages/${pkg}/src/index.ts\` by \`pnpm docs:api\`. Internal modules are not included.\n\n${rows.join("\n")}`;
   writeFileSync(join(outDir, `${pkg}.md`), md);
-  indexRows.push(`- [\`@pactwright/${pkg}\`](./${pkg}.md) — ${exports.length} exports`);
+  indexRows.push(`- [\`@pactwright-kit/${pkg}\`](./${pkg}.md) — ${exports.length} exports`);
   console.log(`docs/api/${pkg}.md: ${exports.length} exports`);
 }
 writeFileSync(join(outDir, "README.md"), `# API reference\n\n${indexRows.join("\n")}\n`);

@@ -1,8 +1,8 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { Keypair } from "@witness/core";
-import { conditionHash, deliveryMessage, toStroops, type PactTerms } from "@pactwright/core";
+import { Keypair } from "@pactwright-kit/witness-core";
+import { conditionHash, deliveryMessage, toStroops, type PactTerms } from "@pactwright-kit/core";
 import {
   runPipeline,
   signVerdict,

@@ -5,7 +5,7 @@
  * so content is never served for a payment that didn't land. The `pact_id` comes from the chain
  * or is derived from the payer the facilitator verified, never taken from the client.
  */
-import { conditionHash, pactBindingContract, pactId as derivePactId } from "@pactwright/core";
+import { conditionHash, pactBindingContract, pactId as derivePactId } from "@pactwright-kit/core";
 import {
   decodePaymentSignatureHeader,
   encodePaymentRequiredHeader,

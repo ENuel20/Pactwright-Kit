@@ -1,5 +1,5 @@
 /** Create an agent account with sponsored reserves + trustline. ROADMAP K-12. */
-import { createAgentAccount, type CreateAgentOptions } from "@pactwright/agent";
+import { createAgentAccount, type CreateAgentOptions } from "@pactwright-kit/agent";
 
 export interface AgentCreateCommandOptions extends CreateAgentOptions {
   log?: (msg: string) => void;

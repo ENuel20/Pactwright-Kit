@@ -1,12 +1,16 @@
-# @pactwright/testing
+# @pactwright-kit/testing
+
+```bash
+npm install @pactwright-kit/testing
+```
 
 Test your seller or your agent against a whole Pactwright network that lives in memory. There are no keys,
 no testnet and no waiting; each test gets its own network.
 
 ```ts
 import { Hono } from "hono";
-import { pactHono } from "@pactwright/seller";
-import { createTestNetwork } from "@pactwright/testing";
+import { pactHono } from "@pactwright-kit/seller";
+import { createTestNetwork } from "@pactwright-kit/testing";
 
 const net = createTestNetwork();
 
@@ -31,7 +35,7 @@ await net.verdict(bought);    // { verdict: "ALLOW", amount: "0.25", envelopeRef
 | Part | In the test network |
 |---|---|
 | Seller middleware, agent, verifier client | The real packages. |
-| Verifier | The real one (`@pactwright/verifier`): same app, same checks of the terms against the chain, same signer. Model-free conditions (`json.schema`, `file.sha256`, `http.ok`) are judged exactly as in production. |
+| Verifier | The real one (`@pactwright-kit/verifier`): same app, same checks of the terms against the chain, same signer. Model-free conditions (`json.schema`, `file.sha256`, `http.ok`) are judged exactly as in production. |
 | Facilitator | Checks every payment against the seller's own terms and the payer's balance before it settles. |
 | USDC | Balances in memory. `net.balance(address)` returns them as decimal strings. |
 | `pact` contract (escrow) | A model of its rules: open, `recordVerdict`, `settle`, `release`, strict deadlines, and a ledger clock you advance. The contract's own tests remain the authority. |

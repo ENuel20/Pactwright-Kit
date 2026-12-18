@@ -1,5 +1,5 @@
 /** Verifier configuration. Startup fails, listing every problem, if anything is missing. ROADMAP V-01. */
-import { Keypair } from "@witness/core";
+import { Keypair } from "@pactwright-kit/witness-core";
 
 export interface VerifierConfig {
   /** LLM provider used by models/llm.ts. Recorded in every envelope. */

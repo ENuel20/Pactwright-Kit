@@ -14,8 +14,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, it } from "vitest";
 import { Address, Asset, BASE_FEE, Keypair, Networks, Operation, TransactionBuilder, rpc, type xdr } from "@stellar/stellar-sdk";
-import { toStroops } from "@pactwright/core";
-import { handleM0Refund, invokeContract, resolveKmsSigner, scv, type ChainOptions } from "@pactwright/seller";
+import { toStroops } from "@pactwright-kit/core";
+import { handleM0Refund, invokeContract, resolveKmsSigner, scv, type ChainOptions } from "@pactwright-kit/seller";
 
 const RPC_URL = process.env.STELLAR_RPC_URL ?? "https://soroban-testnet.stellar.org";
 const USDC_SAC_ID = "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA";

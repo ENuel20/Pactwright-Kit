@@ -1,11 +1,11 @@
 /**
- * K-28: @pactwright/testing, used the way a developer would use it. Every test is a whole purchase with
+ * K-28: @pactwright-kit/testing, used the way a developer would use it. Every test is a whole purchase with
  * real middleware, a real agent and the real verifier; only the network is in memory.
  */
 import { afterEach, describe, expect, it } from "vitest";
 import { Hono } from "hono";
 import express from "express";
-import { pact, pactHono, clearTerminalPacts, type PactRouteOptions } from "@pactwright/seller";
+import { pact, pactHono, clearTerminalPacts, type PactRouteOptions } from "@pactwright-kit/seller";
 import { createTestNetwork, ESCROW_ACCOUNT, type TestNetwork } from "../src/index.ts";
 
 const schema = { kind: "json.schema", schema: { type: "object", required: ["answer"], properties: { answer: { type: "integer" } } } };

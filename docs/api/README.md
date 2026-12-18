@@ -1,7 +1,7 @@
 # API reference
 
-- [`@pactwright/agent`](./agent.md) — 40 exports
-- [`@pactwright/seller`](./seller.md) — 74 exports
-- [`@pactwright/core`](./core.md) — 63 exports
-- [`@pactwright/mcp`](./mcp.md) — 6 exports
-- [`@pactwright/contracts-client`](./contracts-client.md) — 14 exports
+- [`@pactwright-kit/agent`](./agent.md) — 40 exports
+- [`@pactwright-kit/seller`](./seller.md) — 135 exports
+- [`@pactwright-kit/core`](./core.md) — 63 exports
+- [`@pactwright-kit/mcp`](./mcp.md) — 6 exports
+- [`@pactwright-kit/contracts-client`](./contracts-client.md) — 14 exports

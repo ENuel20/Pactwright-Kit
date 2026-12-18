@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { Keypair, type VerificationEnvelope } from "@witness/core";
+import { Keypair, type VerificationEnvelope } from "@pactwright-kit/witness-core";
 import { createApp } from "../src/server.ts";
 import { MemoryVerdictStore } from "../src/store.ts";
 import type { PipelineResult } from "../src/pipeline.ts";

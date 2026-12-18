@@ -1,6 +1,6 @@
 /** `web-scrape-completeness` rules: URL coverage, text length, block-page detection and pro-rata pay. */
 import { z } from "zod";
-import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@witness/core";
+import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@pactwright-kit/witness-core";
 import type { RuleDecision, RuleSet } from "./types.ts";
 
 export const WEB_SCRAPE_COMPLETENESS_POLICY_VERSION = "pactwright/web-scrape-completeness@1";

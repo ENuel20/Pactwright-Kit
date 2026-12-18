@@ -7,7 +7,7 @@ import { describe, it, expect, vi, beforeEach, afterAll, beforeAll } from "vites
 import type { AddressInfo } from "node:net";
 import type { Server } from "node:http";
 import express from "express";
-import { conditionHash, Keypair, pactId } from "@pactwright/core";
+import { conditionHash, Keypair, pactId } from "@pactwright-kit/core";
 import { decodePaymentRequiredHeader, decodePaymentResponseHeader, encodePaymentSignatureHeader } from "@x402/core/http";
 import type { FacilitatorClient } from "@x402/core/server";
 import type { PaymentPayload, PaymentRequirements } from "@x402/core/types";
@@ -145,7 +145,7 @@ describe("paying", () => {
     const receipt = parseDeliveryHeader(res.headers.get(DELIVERY_HEADER.toLowerCase())!);
     const body = Buffer.from(await res.arrayBuffer());
     const kp = Keypair.fromRawEd25519Seed(Buffer.from(DELIVERY_SEED, "hex"));
-    const { deliveryMessage } = await import("@pactwright/core");
+    const { deliveryMessage } = await import("@pactwright-kit/core");
     expect(kp.verify(Buffer.from(deliveryMessage(expectedId, receipt!.bodySha256)), Buffer.from(receipt!.signature, "base64"))).toBe(true);
     expect(receipt!.bodySha256).toBe((await import("node:crypto")).createHash("sha256").update(body).digest("hex"));
   });

@@ -25,7 +25,7 @@ parameters.
 - `ALLOW` returns `0n < amount <= capStroops`.
 - A partial delivery computes its amount deterministically from the verified
   fraction of the delivery and never less than `1n` stroop.
-- Convert amounts to decimal strings only through `@pactwright/core`'s amounts
+- Convert amounts to decimal strings only through `@pactwright-kit/core`'s amounts
   helpers.
 
 ## Refusal semantics

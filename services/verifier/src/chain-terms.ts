@@ -6,8 +6,8 @@
  * delivery receipt signed by the pact's own seller. Terms that disagree with the chain are refused
  * before anything is signed.
  */
-import { conditionHash, pactId as derivePactId, toStroops, type PactTerms } from "@pactwright/core";
-import { Client, Keypair, StrKey, rpc, xdr } from "@pactwright/contracts-client";
+import { conditionHash, pactId as derivePactId, toStroops, type PactTerms } from "@pactwright-kit/core";
+import { Client, Keypair, StrKey, rpc, xdr } from "@pactwright-kit/contracts-client";
 import { CHALLENGE_URL_DATA_NAME, challengeUrlFromDataValue } from "./non-delivery.ts";
 
 /** The Stellar account data entry where a seller publishes a delivery key other than its account key. */

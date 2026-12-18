@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { Keypair } from "@witness/core";
-import { conditionHash, deliveryMessage, type PactTerms } from "@pactwright/core";
+import { Keypair } from "@pactwright-kit/witness-core";
+import { conditionHash, deliveryMessage, type PactTerms } from "@pactwright-kit/core";
 import { challengeNonDelivery } from "../src/non-delivery.ts";
 import { runPipeline } from "../src/pipeline.ts";
 import { clearIssuedAttestations } from "../src/sign.ts";

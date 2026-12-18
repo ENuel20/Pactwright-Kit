@@ -1,4 +1,4 @@
-# `@pactwright/core` API
+# `@pactwright-kit/core` API
 
 Generated from `packages/core/src/index.ts` by `pnpm docs:api`. Internal modules are not included.
 

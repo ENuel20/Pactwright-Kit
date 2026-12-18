@@ -8,7 +8,7 @@
  * extra keys are DENY. A declared `recordArray` with fewer than `minItems` entries pays pro rata.
  */
 import { z } from "zod";
-import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@witness/core";
+import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@pactwright-kit/witness-core";
 import type { RuleDecision, RuleSet } from "./types.ts";
 
 export const JSON_SCHEMA_DELIVERY_POLICY_VERSION = "pactwright/json-schema-delivery@1";

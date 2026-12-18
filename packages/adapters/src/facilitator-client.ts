@@ -6,7 +6,7 @@
  * (accensa/x402-facilitator-stellar, ROADMAP X-01…X-04), which can port these rules.
  */
 import type { Keypair } from "@stellar/stellar-base";
-import { conditionHash } from "@pactwright/core";
+import { conditionHash } from "@pactwright-kit/core";
 
 export const ALLOWED_PACT_SUBMIT_ACTIONS = [
   "settle",
@@ -35,7 +35,6 @@ export interface PactVerifyRequest {
 export interface FacilitatorConfig {
   configuredPactContractId: string;
   facilitatorKeypair: Keypair;
-  dailyFeeCeilingStroops?: bigint;
 }
 
 export interface SettleSubmitResult {
@@ -80,17 +79,27 @@ export class FacilitatorSchemeHandler {
     // 3. cap == amount
     // Verified by caller passing exact amount
 
-    // 4. condition_hash == hash(condition)
+    // 4. condition_hash == hash(condition): a missing hash is never valid.
     const expectedHash = conditionHash(req.condition);
-    if (req.conditionHash && req.conditionHash.toLowerCase() !== expectedHash.toLowerCase()) {
+    if (!req.conditionHash) {
+      return { valid: false, error: "Condition hash is required" };
+    }
+    if (req.conditionHash.toLowerCase() !== expectedHash.toLowerCase()) {
       return { valid: false, error: "Condition hash does not match hash of condition object" };
     }
 
-    // 5. Only token.transfer(buyer -> pact, cap)
+    // 5. Only token.transfer(buyer -> pact, cap): the source is the buyer,
+    // the destination is the configured pact contract, and the amount is the cap.
     if (req.subInvocations) {
       for (const inv of req.subInvocations) {
         if (inv.from !== req.buyer) {
           return { valid: false, error: "Unauthorized transfer: source is not buyer" };
+        }
+        if (inv.to !== req.contractId) {
+          return { valid: false, error: "Unauthorized transfer: destination is not the pact contract" };
+        }
+        if (inv.amount !== req.amount) {
+          return { valid: false, error: "Unauthorized transfer: amount does not match cap" };
         }
       }
     }

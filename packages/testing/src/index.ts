@@ -1,4 +1,4 @@
-/** @pactwright/testing: an in-memory Pactwright network for tests (ROADMAP K-28). */
+/** @pactwright-kit/testing: an in-memory Pactwright network for tests (ROADMAP K-28). */
 export {
   createTestNetwork,
   TestNetwork,

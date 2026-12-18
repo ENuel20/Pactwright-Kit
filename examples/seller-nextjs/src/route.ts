@@ -9,7 +9,7 @@ import {
   resolveSellerConfig,
   signDelivery,
   type SellerConfig,
-} from "@pactwright/seller";
+} from "@pactwright-kit/seller";
 
 export interface NextRouteOptions {
   config?: Partial<SellerConfig>;

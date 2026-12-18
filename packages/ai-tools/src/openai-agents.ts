@@ -1,7 +1,7 @@
 /** The OpenAI Agents SDK: `new Agent({ tools: pactwrightTools(agent), ... })`. */
 import { tool, type FunctionTool } from "@openai/agents";
 import { z } from "zod";
-import type { Pactwright } from "@pactwright/agent";
+import type { Pactwright } from "@pactwright-kit/agent";
 import { portableTools, runAsText, type PactwrightToolOptions } from "./core.ts";
 
 export function pactwrightTools(agent: Pactwright, options: PactwrightToolOptions = {}): FunctionTool[] {

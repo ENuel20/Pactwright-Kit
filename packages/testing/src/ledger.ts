@@ -1,11 +1,11 @@
 /**
  * The network's money and the `pact` contract, modelled in memory. A model of the contract's rules (state
  * machine, strict deadlines, who gets paid), not the contract: the Soroban tests in pactwright-contracts
- * are the authority, and `releaseNow` in @pactwright/agent is pinned to the same rule.
+ * are the authority, and `releaseNow` in @pactwright-kit/agent is pinned to the same rule.
  */
 import { randomBytes } from "node:crypto";
-import { fromStroops, toStroops } from "@pactwright/core";
-import { releaseNow, type RawPact } from "@pactwright/agent";
+import { fromStroops, toStroops } from "@pactwright-kit/core";
+import { releaseNow, type RawPact } from "@pactwright-kit/agent";
 
 export const ESCROW_ACCOUNT = "pact-contract";
 

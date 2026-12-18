@@ -3,7 +3,7 @@
  * once a pact is terminal. ROADMAP K-06. Core-team-only path.
  */
 import { createHash } from "node:crypto";
-import { Keypair, deliveryMessage } from "@pactwright/core";
+import { Keypair, deliveryMessage } from "@pactwright-kit/core";
 
 export const DELIVERY_HEADER = "X-Pactwright-Delivery";
 

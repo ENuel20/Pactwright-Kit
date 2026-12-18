@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { Keypair } from "@witness/core";
-import { conditionHash, pactId, toStroops, type PactTerms } from "@pactwright/core";
+import { Keypair } from "@pactwright-kit/witness-core";
+import { conditionHash, pactId, toStroops, type PactTerms } from "@pactwright-kit/core";
 import {
   checkTermsAgainstChain,
   deliveryKeyFromDataValue,

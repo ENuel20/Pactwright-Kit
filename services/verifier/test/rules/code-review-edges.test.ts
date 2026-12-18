@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { decideCodeReview } from "../../src/rules/code-review.ts";
-import { buildPaymentRequired } from "@pactwright/seller";
-import { resolveSellerConfig } from "@pactwright/seller";
-import { Keypair } from "@pactwright/core";
+import { buildPaymentRequired } from "@pactwright-kit/seller";
+import { resolveSellerConfig } from "@pactwright-kit/seller";
+import { Keypair } from "@pactwright-kit/core";
 
 const cap = 1_000_000n;
 const condition = { kind: "code.review", minCoveragePct: 80, maxCriticalIssues: 0 };

@@ -1,6 +1,6 @@
 /**
  * Multi-route pricing and per-route condition registry helper.
- * Validates all route patterns, decimal USDC amounts (via `@pactwright/core`),
+ * Validates all route patterns, decimal USDC amounts (via `@pactwright-kit/core`),
  * mode-specific required fields (M0 exact-refund vs M2 escrow), and route overlaps
  * up front at server startup.
  */
@@ -12,7 +12,7 @@ import {
   toStroops,
   type Mode,
   type Silence,
-} from "@pactwright/core";
+} from "@pactwright-kit/core";
 import type { PactRouteOptions } from "./pact.ts";
 
 export const ROUTE_HTTP_METHODS = [

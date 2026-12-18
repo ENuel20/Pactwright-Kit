@@ -1,6 +1,6 @@
 # seller-nextjs example
 
-Runnable Next.js-style Route Handler example using `@pactwright/seller` (ROADMAP K-15 / issue #232).
+Runnable Next.js-style Route Handler example using `@pactwright-kit/seller` (ROADMAP K-15 / issue #232).
 It shows 402 negotiation (`accepts[].extra.pactwright`), verifies the payment through the facilitator,
 serves a translated payload, and attaches an `X-Pactwright-Delivery` receipt signed over the exact
 response body bytes.
@@ -38,5 +38,5 @@ re-exported as `GET` from a Next.js App Router `route.ts`.
 ## Tests
 
 ```bash
-pnpm --filter @pactwright/example-seller-nextjs test
+pnpm --filter @pactwright-kit/example-seller-nextjs test
 ```

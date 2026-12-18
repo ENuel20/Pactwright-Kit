@@ -1,4 +1,4 @@
-# `@pactwright/mcp` API
+# `@pactwright-kit/mcp` API
 
 Generated from `packages/mcp/src/index.ts` by `pnpm docs:api`. Internal modules are not included.
 

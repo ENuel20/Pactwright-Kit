@@ -38,22 +38,22 @@ importers:
 
   e2e/testnet:
     dependencies:
-      '@pactwright/adapters':
+      '@pactwright-kit/adapters':
         specifier: workspace:*
         version: link:../../packages/adapters
-      '@pactwright/agent':
+      '@pactwright-kit/agent':
         specifier: workspace:*
         version: link:../../packages/agent
-      '@pactwright/contracts-client':
+      '@pactwright-kit/contracts-client':
         specifier: workspace:*
         version: link:../../packages/contracts-client
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../../packages/seller
-      '@pactwright/verifier':
+      '@pactwright-kit/verifier':
         specifier: workspace:*
         version: link:../../services/verifier
       '@stellar/stellar-sdk':
@@ -69,13 +69,13 @@ importers:
 
   examples/agent-node:
     dependencies:
-      '@pactwright/adapters':
+      '@pactwright-kit/adapters':
         specifier: workspace:*
         version: link:../../packages/adapters
-      '@pactwright/agent':
+      '@pactwright-kit/agent':
         specifier: workspace:*
         version: link:../../packages/agent
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
       '@x402/core':
@@ -84,13 +84,13 @@ importers:
 
   examples/metered-minutes:
     dependencies:
-      '@pactwright/agent':
+      '@pactwright-kit/agent':
         specifier: workspace:*
         version: link:../../packages/agent
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../../packages/seller
       '@stellar/stellar-base':
@@ -106,10 +106,10 @@ importers:
 
   examples/seller-express:
     dependencies:
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../../packages/seller
       '@x402/core':
@@ -125,10 +125,10 @@ importers:
 
   examples/seller-hono:
     dependencies:
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../../packages/seller
       '@x402/core':
@@ -140,10 +140,10 @@ importers:
 
   examples/seller-nextjs:
     dependencies:
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../../packages/seller
       '@x402/core':
@@ -152,25 +152,25 @@ importers:
 
   packages/adapters:
     dependencies:
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../core
+      '@pactwright-kit/witness-core':
+        specifier: workspace:*
+        version: link:../../vendor/witness-core
       '@stellar/stellar-base':
         specifier: ^15.0.0
         version: 15.0.0
-      '@witness/core':
-        specifier: workspace:*
-        version: link:../../vendor/witness-core
 
   packages/agent:
     dependencies:
-      '@pactwright/adapters':
+      '@pactwright-kit/adapters':
         specifier: workspace:*
         version: link:../adapters
-      '@pactwright/contracts-client':
+      '@pactwright-kit/contracts-client':
         specifier: workspace:*
         version: link:../contracts-client
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../core
       '@stellar/stellar-base':
@@ -188,10 +188,10 @@ importers:
 
   packages/ai-tools:
     dependencies:
-      '@pactwright/agent':
+      '@pactwright-kit/agent':
         specifier: workspace:*
         version: link:../agent
-      '@pactwright/mcp':
+      '@pactwright-kit/mcp':
         specifier: workspace:*
         version: link:../mcp
       zod:
@@ -204,10 +204,10 @@ importers:
       '@openai/agents':
         specifier: 0.23.1
         version: 0.23.1(ws@8.23.1)(zod@4.6.7)
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../seller
-      '@pactwright/testing':
+      '@pactwright-kit/testing':
         specifier: workspace:*
         version: link:../testing
       ai:
@@ -219,32 +219,32 @@ importers:
 
   packages/cli:
     dependencies:
-      '@pactwright/adapters':
+      '@pactwright-kit/adapters':
         specifier: workspace:*
         version: link:../adapters
-      '@pactwright/agent':
+      '@pactwright-kit/agent':
         specifier: workspace:*
         version: link:../agent
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../core
+      '@pactwright-kit/witness-core':
+        specifier: workspace:*
+        version: link:../../vendor/witness-core
       '@stellar/stellar-base':
         specifier: ^15.0.0
         version: 15.0.0
       '@stellar/stellar-sdk':
         specifier: ^16.4.1
         version: 16.4.1
-      '@witness/core':
-        specifier: workspace:*
-        version: link:../../vendor/witness-core
       '@x402/core':
         specifier: 2.28.0
         version: 2.28.0
     devDependencies:
-      '@pactwright/demo-seller':
+      '@pactwright-kit/demo-seller':
         specifier: workspace:*
         version: link:../../services/demo-seller
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../seller
 
@@ -268,10 +268,10 @@ importers:
 
   packages/create-pactwright-seller:
     devDependencies:
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../core
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../seller
       '@types/express':
@@ -289,13 +289,13 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.2
         version: 1.32.2(@cfworker/json-schema@4.1.7)(zod@4.6.7)
-      '@pactwright/adapters':
+      '@pactwright-kit/adapters':
         specifier: workspace:*
         version: link:../adapters
-      '@pactwright/agent':
+      '@pactwright-kit/agent':
         specifier: workspace:*
         version: link:../agent
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../core
       zod:
@@ -304,13 +304,13 @@ importers:
 
   packages/seller:
     dependencies:
-      '@accensa/sdk':
+      '@pactwright-kit/accensa-sdk':
         specifier: workspace:*
         version: link:../../vendor/accensa-sdk
-      '@pactwright/contracts-client':
+      '@pactwright-kit/contracts-client':
         specifier: workspace:*
         version: link:../contracts-client
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../core
       '@stellar/stellar-base':
@@ -335,19 +335,19 @@ importers:
 
   packages/testing:
     dependencies:
-      '@pactwright/adapters':
+      '@pactwright-kit/adapters':
         specifier: workspace:*
         version: link:../adapters
-      '@pactwright/agent':
+      '@pactwright-kit/agent':
         specifier: workspace:*
         version: link:../agent
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../core
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../seller
-      '@pactwright/verifier':
+      '@pactwright-kit/verifier':
         specifier: workspace:*
         version: link:../../services/verifier
       '@x402/core':
@@ -369,10 +369,10 @@ importers:
       '@hono/node-server':
         specifier: ^2.1.5
         version: 2.1.5(hono@4.13.23)
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../../packages/seller
       '@x402/core':
@@ -394,18 +394,18 @@ importers:
       '@hono/node-server':
         specifier: ^2.1.5
         version: 2.1.5(hono@4.13.23)
-      '@pactwright/contracts-client':
+      '@pactwright-kit/contracts-client':
         specifier: workspace:*
         version: link:../../packages/contracts-client
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@pactwright-kit/witness-core':
+        specifier: workspace:*
+        version: link:../../vendor/witness-core
       '@stellar/stellar-base':
         specifier: ^15.0.0
         version: 15.0.0
-      '@witness/core':
-        specifier: workspace:*
-        version: link:../../vendor/witness-core
       hono:
         specifier: ^4.13.23
         version: 4.13.23

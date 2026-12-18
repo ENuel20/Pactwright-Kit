@@ -4,7 +4,7 @@
  * - USDC balances, and a facilitator that checks every payment against the seller's own terms and the
  *   payer's balance before it settles, and can be told to refuse or fail.
  * - A model of the `pact` contract for escrow, with a ledger clock you advance.
- * - The real verifier (`@pactwright/verifier`): same app, same request schema, same checks of the terms
+ * - The real verifier (`@pactwright-kit/verifier`): same app, same request schema, same checks of the terms
  *   against the chain, same signer. Model-free conditions are judged as in production; a condition that
  *   needs a model needs one passed in.
  * - Funded agents wired to all of it, and `mount()` to serve your seller app (Hono, Express, or a fetch
@@ -19,8 +19,8 @@ import { x402Client, x402HTTPClient } from "@x402/core/client";
 import { encodePaymentSignatureHeader } from "@x402/core/http";
 import type { FacilitatorClient } from "@x402/core/server";
 import type { PaymentPayload, PaymentRequirements } from "@x402/core/types";
-import { Keypair, conditionHash, fromStroops, toStroops, pactId as derivePactId, type PactTerms } from "@pactwright/core";
-import { createPactwright, type Pact, type PactChainReader, type Pactwright, type PaymentProvider } from "@pactwright/agent";
+import { Keypair, conditionHash, fromStroops, toStroops, pactId as derivePactId, type PactTerms } from "@pactwright-kit/core";
+import { createPactwright, type Pact, type PactChainReader, type Pactwright, type PaymentProvider } from "@pactwright-kit/agent";
 import {
   DiscoveryBazaar,
   GateManual,
@@ -29,9 +29,9 @@ import {
   WalletKeypair,
   type RankedListing,
   type VerdictOutput,
-} from "@pactwright/adapters";
-import type { SellerConfig } from "@pactwright/seller";
-import { checkTermsAgainstChain, createApp, MemoryVerdictStore, runPipeline, type ChainReader, type ModelAdapter } from "@pactwright/verifier";
+} from "@pactwright-kit/adapters";
+import type { SellerConfig } from "@pactwright-kit/seller";
+import { checkTermsAgainstChain, createApp, MemoryVerdictStore, runPipeline, type ChainReader, type ModelAdapter } from "@pactwright-kit/verifier";
 import { PactChain, randomTx, UsdcLedger, type ChainPact } from "./ledger.ts";
 
 /** Fixed identifiers of the test network. None of them exists on a real network. */

@@ -1,6 +1,6 @@
 /** `security-audit-report` rules: required sections, findings, critical issues and commit binding. */
 import { z } from "zod";
-import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@witness/core";
+import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@pactwright-kit/witness-core";
 import type { RuleDecision, RuleSet } from "./types.ts";
 
 export const SECURITY_AUDIT_REPORT_POLICY_VERSION = "pactwright/security-audit-report@1";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Keypair } from "@witness/core";
+import { Keypair } from "@pactwright-kit/witness-core";
 import { loadVerifierConfig, VerifierConfigError, type VerifierConfig } from "../src/config.ts";
 
 const key = Keypair.random();

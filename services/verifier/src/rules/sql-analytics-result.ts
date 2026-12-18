@@ -1,6 +1,6 @@
 /** `sql-analytics-result` rules: required columns, row bounds, null ratios and freshness bounds. */
 import { z } from "zod";
-import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@witness/core";
+import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@pactwright-kit/witness-core";
 import type { RuleDecision, RuleSet } from "./types.ts";
 
 export const SQL_ANALYTICS_RESULT_POLICY_VERSION = "pactwright/sql-analytics-result@1";

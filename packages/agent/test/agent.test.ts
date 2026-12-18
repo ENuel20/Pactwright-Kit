@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { Keypair } from "@stellar/stellar-base";
-import { buildTree, type NetworkConfig, type PactTerms } from "@pactwright/core";
+import { buildTree, type NetworkConfig, type PactTerms } from "@pactwright-kit/core";
 import { encodePaymentRequiredHeader, encodePaymentResponseHeader } from "@x402/core/http";
 import {
   DiscoveryBazaar,
@@ -8,7 +8,7 @@ import {
   ReputationIdentity,
   VerifierWitness,
   WalletKeypair,
-} from "@pactwright/adapters";
+} from "@pactwright-kit/adapters";
 import {
   createPactwright,
   createAgentAccount,

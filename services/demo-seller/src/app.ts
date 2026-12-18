@@ -17,7 +17,7 @@ import {
   type DeliveryLedger,
   type PactRouteOptions,
   type SellerConfig,
-} from "@pactwright/seller";
+} from "@pactwright-kit/seller";
 
 export const DEMO_PRICE = "0.01";
 export const DEMO_PATH = "/fortune";

@@ -1,6 +1,6 @@
 /** `data-extraction` rules: structured field extraction with proportional partial payment. */
 import { z } from "zod";
-import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@witness/core";
+import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@pactwright-kit/witness-core";
 import type { RuleDecision, RuleSet } from "./types.ts";
 
 export const DATA_EXTRACTION_POLICY_VERSION = "pactwright/data-extraction@1";

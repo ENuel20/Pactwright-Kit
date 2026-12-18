@@ -1,8 +1,8 @@
 # API reference
 
 `pnpm docs:api` generates Markdown reference pages for the public entry points of
-`@pactwright/agent`, `@pactwright/seller`, `@pactwright/core`, `@pactwright/mcp` and
-`@pactwright/contracts-client` into `docs/api/`.
+`@pactwright-kit/agent`, `@pactwright-kit/seller`, `@pactwright-kit/core`, `@pactwright-kit/mcp` and
+`@pactwright-kit/contracts-client` into `docs/api/`.
 
 The command follows each package's `src/index.ts` exports with the repository's own TypeScript
 compiler API, so no new dependency is needed and internal modules are not documented. It prints any

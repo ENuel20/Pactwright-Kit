@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { toStroops } from "@pactwright/core";
+import { toStroops } from "@pactwright-kit/core";
 import { decideSqlAnalyticsResult } from "../../src/rules/sql-analytics-result.ts";
 
 interface EvalCase {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { Client } from "../src/index.ts";
 
-describe("@pactwright/contracts-client (ROADMAP K-05)", () => {
+describe("@pactwright-kit/contracts-client (ROADMAP K-05)", () => {
   it("exports a typed pact Client with contract methods", () => {
     expect(Client).toBeDefined();
     expect(typeof Client.deploy).toBe("function");

@@ -8,7 +8,7 @@ import {
   pactHono,
   resolveSellerConfig,
   type SellerConfig,
-} from "@pactwright/seller";
+} from "@pactwright-kit/seller";
 
 // Accensa settlement reporting is optional: it runs only when both variables are set.
 const indexerUrl = process.env.ACCENSA_INDEXER_URL;

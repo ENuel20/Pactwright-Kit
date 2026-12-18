@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { toStroops } from "@pactwright/core";
+import { toStroops } from "@pactwright-kit/core";
 import { getRuleSet } from "../src/rules/index.ts";
 
 export const MIN_CASES = 50;

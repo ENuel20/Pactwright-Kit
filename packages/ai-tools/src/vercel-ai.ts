@@ -2,7 +2,7 @@
  * The Vercel AI SDK: `generateText({ model, tools: pactwrightTools(agent), ... })`.
  * Returns plain AI SDK tool objects; `ai` itself is not imported.
  */
-import type { Pactwright } from "@pactwright/agent";
+import type { Pactwright } from "@pactwright-kit/agent";
 import { portableTools, type PactwrightToolOptions } from "./core.ts";
 
 export interface VercelAiTool {

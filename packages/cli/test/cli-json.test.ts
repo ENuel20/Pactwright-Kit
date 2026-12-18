@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { Keypair } from "@stellar/stellar-base";
-import { signEnvelope, type UnsignedEnvelope } from "@witness/core";
+import { signEnvelope, type UnsignedEnvelope } from "@pactwright-kit/witness-core";
 import { pact, verify } from "../src/index.ts";
 
 describe("Pactwright CLI --json output (kit#143)", () => {

@@ -1,5 +1,5 @@
 {
-  "name": "@pactwright/agent",
+  "name": "@pactwright-kit/agent",
   "version": "0.2.0",
   "type": "module",
   "license": "Apache-2.0",
@@ -15,9 +15,9 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@pactwright/adapters": "workspace:*",
-    "@pactwright/contracts-client": "workspace:*",
-    "@pactwright/core": "workspace:*",
+    "@pactwright-kit/adapters": "workspace:*",
+    "@pactwright-kit/contracts-client": "workspace:*",
+    "@pactwright-kit/core": "workspace:*",
     "@stellar/stellar-base": "^15.0.0",
     "@stellar/stellar-sdk": "^16.4.1",
     "@x402/core": "2.28.0",
@@ -25,5 +25,9 @@
   },
   "files": [
     "dist"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }

@@ -1,7 +1,6 @@
 {
-  "name": "@accensa/sdk",
+  "name": "@pactwright-kit/accensa-sdk",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "license": "MIT",
   "exports": {
@@ -13,5 +12,9 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

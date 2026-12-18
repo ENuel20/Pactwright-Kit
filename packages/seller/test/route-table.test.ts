@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { toStroops } from "@pactwright/core";
+import { toStroops } from "@pactwright-kit/core";
 import { createRoutePricingTable, RouteTableError, type RoutePricingEntry } from "../src/route-table.ts";
 
 const VALID_REFUND_VAULT = "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABSC4";

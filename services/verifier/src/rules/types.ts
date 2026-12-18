@@ -1,6 +1,6 @@
 /** A deterministic rule set per condition kind. The model only reads; rules decide (FR-V5). */
 import type { z } from "zod";
-import type { ReasonCode } from "@witness/core";
+import type { ReasonCode } from "@pactwright-kit/witness-core";
 import type { CriterionResult } from "../types.ts";
 
 export interface RuleDecision {

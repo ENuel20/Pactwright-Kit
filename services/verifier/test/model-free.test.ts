@@ -5,8 +5,8 @@
  */
 import { createHash } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { Keypair } from "@witness/core";
-import { conditionHash, deliveryMessage, type PactTerms } from "@pactwright/core";
+import { Keypair } from "@pactwright-kit/witness-core";
+import { conditionHash, deliveryMessage, type PactTerms } from "@pactwright-kit/core";
 import { runPipeline } from "../src/index.ts";
 import { clearIssuedAttestations } from "../src/sign.ts";
 import { checkSchema, fileSha256, getModelFreeRuleSet, httpOk, jsonSchema, validate } from "../src/rules/model-free.ts";

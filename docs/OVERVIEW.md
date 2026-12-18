@@ -74,25 +74,25 @@ Run it yourself (it needs write access to the evidence store) with
 
 The components, and what each one actually does:
 
-1. **[`@pactwright/core`](../packages/core)** — schemas, hashing, Merkle, amounts, network config.
+1. **[`@pactwright-kit/core`](../packages/core)** — schemas, hashing, Merkle, amounts, network config.
    - Hashing (`pactId`, condition hash, signed messages) matches the contract; the testnet run checks the Kit's `pact_id` against the contract's on every `open`.
    - Amounts are decimal strings in TypeScript and `i128` stroops on-chain, converted in only one place, `amounts.ts`, so a rounding bug cannot hide elsewhere.
    - `loadNetworkConfig` throws and lists every problem at once when the network configuration is incomplete.
-2. **[`@pactwright/contracts-client`](../packages/contracts-client)** — typed client for the `pact` contract.
+2. **[`@pactwright-kit/contracts-client`](../packages/contracts-client)** — typed client for the `pact` contract.
    - Generated from the contract's release bindings ([`scripts/fetch-bindings.sh`](../scripts/fetch-bindings.sh), [`scripts/check-bindings.sh`](../scripts/check-bindings.sh)).
    - Used by the testnet run for `open`, `record_verdict` and `release`, and by the verifier's submit path through the facilitator's `/pact/submit`.
-3. **[`@pactwright/seller`](../packages/seller)** — the `pact(options)` middleware for x402 sellers, in Express and Hono forms.
+3. **[`@pactwright-kit/seller`](../packages/seller)** — the `pact(options)` middleware for x402 sellers, in Express and Hono forms.
    - Builds a valid x402 v2 `402` with the pact terms, verifies and settles the payment through the facilitator before serving anything, derives `pact_id` from the verified payer, signs `X-Pactwright-Delivery`, and serves one pact once.
    - Refund and settle hooks: `RefundVault.refund` (M0, disputes) and `settle` (M2), sent as real transactions; the signing key comes from a KMS (`KMS_KEY_ID`) or, for development only, `SELLER_SECRET_KEY`.
    - No default payee, delivery key or verifier: it refuses to start rather than guess one.
-4. **[`@pactwright/agent`](../packages/agent)** — the buyer runtime: find, buy, await, certificate, plus metered sessions.
+4. **[`@pactwright-kit/agent`](../packages/agent)** — the buyer runtime: find, buy, await, certificate, plus metered sessions.
    - `buy` reads the `402`, refuses terms that differ from the listing or the frozen condition, and pays with `exact` (M0) or `pact` (M2), signing only auth entries.
    - `accounts.ts` creates sponsored agent accounts (CAP-33 reserves plus a USDC trustline) and tops them up through RPC, and never returns the hash of an unsent transaction.
-5. **[`@pactwright/mcp`](../packages/mcp) and [`@pactwright/cli`](../packages/cli)** — the same runtime exposed to an LLM and to an operator.
+5. **[`@pactwright-kit/mcp`](../packages/mcp) and [`@pactwright-kit/cli`](../packages/cli)** — the same runtime exposed to an LLM and to an operator.
    - MCP tools: `find_sellers`, `buy`, `get_pact`, `dispute`, `get_certificate`.
    - Every tool states the four MCP behaviour hints (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) that a host warns users from, and `ToolDefinition` requires them, so a tool cannot be added without them.
    - CLI commands: `pactwright verify`, `pact`, `agent-create`, `agent-topup`.
-6. **[`@pactwright/adapters`](../packages/adapters)** — pluggable discovery, reputation, spending gate, wallet and verifier.
+6. **[`@pactwright-kit/adapters`](../packages/adapters)** — pluggable discovery, reputation, spending gate, wallet and verifier.
    - The Vespi gate and the Pollar wallet fail closed when their APIs are unreachable; neither has been exercised against the partner's real API (ROADMAP F-08 / F-09).
 7. **[`services/verifier`](../services/verifier)** — the Witness-compatible verifier service, and the trust boundary of the whole protocol.
    - A provider-neutral model adapter, deterministic rule functions, and a Hono HTTP service backed by a Postgres envelope store.
@@ -131,19 +131,19 @@ kind.
 
 | Piece | Status | What's there |
 |---|---|---|
-| `@pactwright/core` | Working | Schemas, exact amounts, Merkle proofs matching `ReceiptAnchor`, network config, and hashing that matches the contract. The testnet run checks the Kit's `pact_id` against the contract's on every `open` |
-| `@pactwright/contracts-client` | Working | Generated from the contract's bindings; used by the testnet run for `open`, `record_verdict` and `release` |
+| `@pactwright-kit/core` | Working | Schemas, exact amounts, Merkle proofs matching `ReceiptAnchor`, network config, and hashing that matches the contract. The testnet run checks the Kit's `pact_id` against the contract's on every `open` |
+| `@pactwright-kit/contracts-client` | Working | Generated from the contract's bindings; used by the testnet run for `open`, `record_verdict` and `release` |
 | `services/verifier` rules and signing | Working | `document.translation` and `code.review` rules, verdict-v1 envelopes, one attestation per pact. The contract accepts its signatures on testnet |
 | `services/verifier` receipt checks | Working | Verifies the seller's ed25519 signature over the pact and body hash, and that the body is in the evidence |
 | `services/verifier` model reading | Real model | Provider-neutral adapter (OpenAI-compatible API), with timeouts and bounded retries. Fails closed: with no provider, model and key configured, it refuses rather than inventing a reading. **Real-model accuracy: 29/29 (100%)** on the labelled `document.translation` set with Google `gemini-3.5-flash-lite`, 2026-10-29 ([run](https://github.com/Pactwright/Pactwright-Kit/actions/runs/40897633766)) |
 | `services/verifier` HTTP service | Working | `/health`, `/v1/verdicts`, `/v1/envelopes/:sha256`; one verdict per pact and milestone. Envelopes are kept in Postgres, so their links, which point at the service itself, keep resolving after a restart |
 | Hosted verifier | Testnet | [`pactwright-verifier.vercel.app`](https://pactwright-verifier.vercel.app/health). A verdict it signed with the real model was accepted by `record_verdict` and settled ([evidence](#the-hosted-verifier)) |
-| `@pactwright/seller` refund and settle hooks | Working | `RefundVault.refund` (M0, disputes) and `settle` (M2) sent as real transactions. A refund has been signed by a HashiCorp Vault transit key, so the seller key never leaves the KMS (`pnpm e2e:kms`) |
-| `@pactwright/seller` middleware | Testnet | x402 v2 paywall: a valid 402, payments verified and settled by the facilitator before anything is served, `pact_id` derived from the verified payer, signed `X-Pactwright-Delivery`, one serve per pact (Express and Hono). No default payee, delivery key or verifier |
-| `@pactwright/agent` accounts | Tested offline | Sponsored agent accounts and top-ups, submitted through RPC; never returns the hash of an unsent transaction |
-| `@pactwright/agent` buy | Testnet | x402: reads the 402, refuses terms that differ from the listing or the frozen condition, pays with `exact` (M0) or `pact` (M2), signing only auth entries |
+| `@pactwright-kit/seller` refund and settle hooks | Working | `RefundVault.refund` (M0, disputes) and `settle` (M2) sent as real transactions. A refund has been signed by a HashiCorp Vault transit key, so the seller key never leaves the KMS (`pnpm e2e:kms`) |
+| `@pactwright-kit/seller` middleware | Testnet | x402 v2 paywall: a valid 402, payments verified and settled by the facilitator before anything is served, `pact_id` derived from the verified payer, signed `X-Pactwright-Delivery`, one serve per pact (Express and Hono). No default payee, delivery key or verifier |
+| `@pactwright-kit/agent` accounts | Tested offline | Sponsored agent accounts and top-ups, submitted through RPC; never returns the hash of an unsent transaction |
+| `@pactwright-kit/agent` buy | Testnet | x402: reads the 402, refuses terms that differ from the listing or the frozen condition, pays with `exact` (M0) or `pact` (M2), signing only auth entries |
 | Facilitator `pact` scheme | Testnet | Merged in Accensa's facilitator ([#651](https://github.com/accensa/x402-facilitator-stellar/pull/651)) and hosted on testnet; the testnet run's x402 rows go through it |
-| `@pactwright/mcp`, `@pactwright/cli` | Tested offline | MCP tools and CLI commands; `buy` and `agent-*` inherit the status of the agent rows above |
+| `@pactwright-kit/mcp`, `@pactwright-kit/cli` | Tested offline | MCP tools and CLI commands; `buy` and `agent-*` inherit the status of the agent rows above |
 | Adapters | Partner APIs | Vespi gate and Pollar wallet fail closed when their APIs are unreachable. Partner access is F-08 / F-09 |
 
 **Repository layout.**
@@ -152,7 +152,7 @@ kind.
 |---|---|
 | [`packages/`](../packages) | The publishable libraries listed above |
 | [`services/verifier`](../services/verifier) | The verifier service: `server.ts`, `rules/`, `models/`, `pipeline.ts` |
-| [`vendor/witness-core`](../vendor/witness-core) | `@witness/core`, vendored unmodified (see [UPSTREAM.md](../vendor/witness-core/UPSTREAM.md)) |
+| [`vendor/witness-core`](../vendor/witness-core) | `@pactwright-kit/witness-core`, vendored unmodified (see [UPSTREAM.md](../vendor/witness-core/UPSTREAM.md)) |
 | [`packages/core/test/vectors`](../packages/core/test/vectors) | Conformance vectors: Pactwright's own and Accensa's Merkle vectors |
 | [`e2e/testnet`](../e2e/testnet) | The real testnet run of every MVP scenario, and its reports |
 | [`examples/`](../examples) | `agent-node`, `seller-express`, `metered-minutes` |
@@ -172,7 +172,7 @@ intent; the lockfile only records a resolution.
 | [`.nvmrc`](../.nvmrc) | `24` |
 | [`pnpm-workspace.yaml`](../pnpm-workspace.yaml) | `packages/*`, `services/*`, `examples/*`, `vendor/*`, `e2e/*` |
 | `packages/*/package.json` | all seven packages at version `0.1.0`, `license` Apache-2.0, `@stellar/stellar-base` `^15.0.0`, `@stellar/stellar-sdk` `^16.4.1`, `@x402/core` and `@x402/stellar` `2.28.0` (exact), `zod` `^4.1.0`, `@modelcontextprotocol/sdk` `^1.32.2`, seller peers `express` `^5.0.0` and `hono` `^4.0.0` (both optional) |
-| [`services/verifier/package.json`](../services/verifier/package.json) | `@pactwright/verifier` `0.0.0`, private, `hono` `^4.10.0`, `@hono/node-server` `^1.19.0`, `pg` `^8.23.1` |
+| [`services/verifier/package.json`](../services/verifier/package.json) | `@pactwright-kit/verifier` `0.0.0`, private, `hono` `^4.10.0`, `@hono/node-server` `^1.19.0`, `pg` `^8.23.1` |
 | [`pnpm-lock.yaml`](../pnpm-lock.yaml) | resolved: TypeScript `5.9.3`, Vitest `4.1.12`, `@stellar/stellar-sdk` `16.4.1`, `@stellar/stellar-base` `15.0.0`, `@x402/core` `2.28.0`, `zod` `4.6.7`, `hono` `4.13.14`, `pg` `8.23.1`, `express` `5.3.0` |
 
 ### What "Supported" means here
@@ -258,9 +258,9 @@ is MIT.
 
 | Component | How it is used | License |
 |---|---|---|
-| [`@witness/core`](https://github.com/fabian416/witness) (commit `1f9a8e2`) | Vendored unmodified in `vendor/witness-core`. It has its own LICENSE and NOTICE, and [UPSTREAM.md](../vendor/witness-core/UPSTREAM.md) records the exact source | Apache-2.0 |
+| [`@pactwright-kit/witness-core`](https://github.com/fabian416/witness) (commit `1f9a8e2`) | Vendored unmodified in `vendor/witness-core`. It has its own LICENSE and NOTICE, and [UPSTREAM.md](../vendor/witness-core/UPSTREAM.md) records the exact source | Apache-2.0 |
 | Accensa Merkle conformance vectors | Test data in `packages/core/test/vectors/accensa` | MIT |
-| `@accensa/sdk` | Vendored in `vendor/accensa-sdk`; the seller's settle hook | MIT |
+| `@pactwright-kit/accensa-sdk` | Vendored in `vendor/accensa-sdk`; the seller's settle hook | MIT |
 | Accensa `refund_vault.wasm` v0.2.0 | Test fixture in [`e2e/testnet/fixtures`](../e2e/testnet/fixtures), hash-checked; deployed fresh by each testnet run | MIT |
 | [zod](https://www.npmjs.com/package/zod) 4 | Schemas and validation | MIT |
 | [hono](https://www.npmjs.com/package/hono), [@hono/node-server](https://www.npmjs.com/package/@hono/node-server) | The verifier's HTTP server | MIT |

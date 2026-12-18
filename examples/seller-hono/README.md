@@ -1,6 +1,6 @@
 # seller-hono example
 
-Runnable Hono seller example using `@pactwright/seller` (issue #238). It shows the 402 payment
+Runnable Hono seller example using `@pactwright-kit/seller` (issue #238). It shows the 402 payment
 negotiation, payment settling before content is served, signed `X-Pactwright-Delivery` receipts,
 the verifier non-delivery challenge webhook, and settlement hook wiring with `createSettleHook()`.
 
@@ -32,7 +32,7 @@ FACILITATOR_URL=https://facilitator.pactwright.dev
 ## Tests
 
 ```bash
-pnpm --filter @pactwright/example-seller-hono test
+pnpm --filter @pactwright-kit/example-seller-hono test
 ```
 
 Set `ACCENSA_INDEXER_URL` and `ACCENSA_PRIVATE_KEY_HEX` to report settlements to Accensa; without them the `/webhooks/settle` route still settles but reports nothing.

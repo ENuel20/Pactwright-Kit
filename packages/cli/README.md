@@ -1,4 +1,4 @@
-# @pactwright/cli
+# @pactwright-kit/cli
 
 Command-line client for Pactwright. Every command works offline unless it explicitly reads the chain or a URL.
 

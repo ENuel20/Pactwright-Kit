@@ -17,9 +17,9 @@ import { expect, it } from "vitest";
 import { Asset, BASE_FEE, Keypair, Networks, Operation, TransactionBuilder, rpc, type xdr } from "@stellar/stellar-sdk";
 import { basicNodeSigner, type AssembledTransaction } from "@stellar/stellar-sdk/contract";
 import type { contract } from "@stellar/stellar-sdk";
-import { Client as PactClient, Silence, Verdict } from "@pactwright/contracts-client";
-import { conditionHash, deliveryMessage, fromStroops, nonceFromIdempotencyKey, pactId as computePactId, toStroops, type PactTerms } from "@pactwright/core";
-import { handleAutoSettle, type ChainOptions } from "@pactwright/seller";
+import { Client as PactClient, Silence, Verdict } from "@pactwright-kit/contracts-client";
+import { conditionHash, deliveryMessage, fromStroops, nonceFromIdempotencyKey, pactId as computePactId, toStroops, type PactTerms } from "@pactwright-kit/core";
+import { handleAutoSettle, type ChainOptions } from "@pactwright-kit/seller";
 import { SOURCE_EN, TRANSLATIONS, render } from "../../services/verifier/eval/real/corpus.ts";
 
 const RPC_URL = process.env.STELLAR_RPC_URL ?? "https://soroban-testnet.stellar.org";

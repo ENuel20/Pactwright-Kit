@@ -20,7 +20,7 @@ Pactwright makes purchases by AI agents on Stellar accountable. A purchase becom
 moves only according to the verdict, and every outcome gets a receipt anyone can verify.
 
 **The MVP is built on three things:** Accensa (x402 facilitator, `RefundVault`,
-`ReceiptAnchor`, `@accensa/sdk`), Tollcraft (cost lint + budget assertions) and the Witness
+`ReceiptAnchor`, `@pactwright-kit/accensa-sdk`), Tollcraft (cost lint + budget assertions) and the Witness
 verdict format. **Add-ons** from the HackMeridian 2026 ecosystem come after the core works:
 
 | Stage | MVP | Add-on (later) |
@@ -164,7 +164,7 @@ Priority: **P0** = MVP · **P1** = v1 · **P2** = later.
 ### 6.8 Interfaces
 | ID | Requirement | P |
 |---|---|---|
-| FR-I1 | TypeScript SDK (`@pactwright/agent`, `@pactwright/seller`). | P0 |
+| FR-I1 | TypeScript SDK (`@pactwright-kit/agent`, `@pactwright-kit/seller`). | P0 |
 | FR-I2 | MCP tools: find sellers, buy, get pact, dispute, get certificate. | P0 |
 | FR-I3 | Express middleware (P0); Hono middleware (P1). | P0/P1 |
 | FR-I4 | Studio: public pact timeline and certificate viewer. | P0 |
@@ -224,7 +224,7 @@ Priority: **P0** = MVP · **P1** = v1 · **P2** = later.
 |---|---|---|---|
 | Accensa `x402-facilitator-stellar` | Apache-2.0 | `exact` + new `pact` scheme, `/pact/submit`, Bazaar | MVP |
 | Accensa `accensa-contracts` | MIT | `RefundVault`, `ReceiptAnchor` (pinned WASM) | MVP |
-| Accensa `accensa-app` | MIT | `@accensa/sdk` (`verifyReceipt`, `createSettleHook`) | MVP |
+| Accensa `accensa-app` | MIT | `@pactwright-kit/accensa-sdk` (`verifyReceipt`, `createSettleHook`) | MVP |
 | Tollcraft `soroban-cost-linter` | Apache-2.0 | CI Action | MVP |
 | Tollcraft `soroban-budget-assert` | MIT | Budget macros, `cargo budget-report` | MVP |
 | Witness | Apache-2.0 | verdict-v1 format, verify-cli (vendored) | MVP |
@@ -251,7 +251,7 @@ Priority: **P0** = MVP · **P1** = v1 · **P2** = later.
    **Answered (P7-13):** Yes. Pollar principal wallets coordinate funding and Soroban authorizations via session-based delegation (`WalletPollar` adapter). The principal authorizes a budget allowance that the agent consumes, eliminating seed storage on the agent device.
 2. ~~Can BookerBob group admin be a contract, or must the seller hold the key? (P2)~~
    **Answered (P9-01):** BookerBob group admin can be either a contract or an automated seller service. The proof-of-purchase hook (`proof-of-purchase.ts`) batches, delays, and shuffles buyer commitments before submitting to the BookerBob membership tree, providing provable anonymity regardless of the admin key structure.
-3. Will Witness publish `@witness/core`, or do we keep vendoring it?
+3. Will Witness publish `@pactwright-kit/witness-core`, or do we keep vendoring it?
 4. ~~Who operates mainnet verifiers?~~
    **Answered (P8-05):** In v1.1, the Pactwright Foundation operates primary multi-region verifier clusters with ed25519 signing keys held in HSM/KMS. Independent verifiers are federated via public registry and identified in `terms.verifier`. Key rotation occurs quarterly with a 90-day cycle and on-chain contract snapshots.
 5. ~~Does `RefundVault` support a refund-only key role, or do sellers need KMS for the merchant key?~~
@@ -266,7 +266,7 @@ Priority: **P0** = MVP · **P1** = v1 · **P2** = later.
    **Answered (V-11):** Based on eval set latency measurements across 52 test cases (deterministic rules p95 = 0.044ms, end-to-end model inference p95 ~2.5s), default deadlines for `document.translation` are:
    - `verdictLedgers`: **120 ledgers** (~10 minutes at 5s/ledger), providing >100× cushion for LLM latency, retries, and seller non-delivery webhook challenges.
    - `settleLedgers`: **720 ledgers** (~60 minutes at 5s/ledger), providing a 1-hour window for buyer settlement or dispute review before automatic release.
-   Defaults are set in `@pactwright/seller` (`DEFAULT_DEADLINES_BY_KIND`).
+   Defaults are set in `@pactwright-kit/seller` (`DEFAULT_DEADLINES_BY_KIND`).
 
 ## 13. Design review outcome (2026-10-28)
 

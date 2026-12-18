@@ -3,7 +3,7 @@
  * Checks the seller's RefundVault USDC balance against `minFloatUsdc` (via `core/amounts.ts`)
  * and triggers a configurable alert callback before DENY refunds fail from insufficient float.
  */
-import { fromStroops, StellarAddress, toStroops } from "@pactwright/core";
+import { fromStroops, StellarAddress, toStroops } from "@pactwright-kit/core";
 
 export interface LowFloatAlert {
   readonly vaultId: string;

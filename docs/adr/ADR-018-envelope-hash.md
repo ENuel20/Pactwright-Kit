@@ -32,7 +32,7 @@ The contract is not affected. It stores and hashes whatever 32 bytes the attesta
 
 1. The envelope hash is `sha256(canonicalize(envelope))`, where `envelope` is the full signed
    verdict-v1 envelope (including `proofHash` and `signature`) and `canonicalize` is the RFC 8785
-   canonicalization already vendored in `@witness/core`. `proofHash` keeps its Witness meaning and
+   canonicalization already vendored in `@pactwright-kit/witness-core`. `proofHash` keeps its Witness meaning and
    stays inside the envelope.
 2. `signVerdict` computes the hash after signing and uses it for the reference, the attestation's
    `envelopeHash` and the store key. Nothing else changes in the attestation or the contract.

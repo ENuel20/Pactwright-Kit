@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { Keypair } from "@witness/core";
+import { Keypair } from "@pactwright-kit/witness-core";
 import { createApp } from "../src/server.ts";
 import { MemoryVerdictStore } from "../src/store.ts";
 import { emitOpenApiYaml, VERIFIER_OPENAPI } from "../src/openapi.ts";

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { Keypair } from "@witness/core";
+import { Keypair } from "@pactwright-kit/witness-core";
 import { createApp } from "../src/server.ts";
 import { MemoryVerdictStore } from "../src/store.ts";
 import { maxBodyBytes } from "../src/request-id.ts";

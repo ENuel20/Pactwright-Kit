@@ -1,5 +1,5 @@
 /** Fails fast: USDC trustline present, network config complete, keys loadable. ROADMAP K-06. */
-import { loadNetworkConfig, StellarAddress } from "@pactwright/core";
+import { loadNetworkConfig, StellarAddress } from "@pactwright-kit/core";
 
 export interface StartupCheckOptions {
   env?: NodeJS.ProcessEnv;

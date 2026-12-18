@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from "vitest";
-import { Keypair, type VerificationEnvelope } from "@witness/core";
-import { NotImplementedError } from "@pactwright/core";
+import { Keypair, type VerificationEnvelope } from "@pactwright-kit/witness-core";
+import { NotImplementedError } from "@pactwright-kit/core";
 import { createApp, currentLedger } from "../src/server.ts";
 import { DuplicateVerdictError, MemoryVerdictStore, PostgresVerdictStore, type VerdictStore } from "../src/store.ts";
 import { loadVerifierConfig, type VerifierConfigError } from "../src/config.ts";

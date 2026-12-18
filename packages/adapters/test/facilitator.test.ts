@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { Keypair } from "@stellar/stellar-base";
-import { conditionHash } from "@pactwright/core";
+import { conditionHash } from "@pactwright-kit/core";
 import { FacilitatorSchemeHandler } from "../src/facilitator-client.ts";
 
 describe("FacilitatorSchemeHandler (X-02, X-03, X-04, X-05, X-08)", () => {
@@ -72,6 +72,68 @@ describe("FacilitatorSchemeHandler (X-02, X-03, X-04, X-05, X-08)", () => {
     const res = handler.validatePactVerify({ ...baseRequest, hasSellerTrustline: false });
     expect(res.valid).toBe(false);
     expect(res.error).toContain("trustline");
+  });
+
+  it("rejects a missing conditionHash instead of skipping rule 4", () => {
+    const { conditionHash: _omitted, ...withoutHash } = baseRequest;
+    const res = handler.validatePactVerify(withoutHash);
+    expect(res.valid).toBe(false);
+    expect(res.error).toContain("Condition hash is required");
+  });
+
+  it("accepts the single authorized token.transfer(buyer -> pact, cap)", () => {
+    const res = handler.validatePactVerify({
+      ...baseRequest,
+      subInvocations: [
+        { from: baseRequest.buyer, to: configuredContract, amount: baseRequest.amount },
+      ],
+    });
+    expect(res.valid).toBe(true);
+  });
+
+  it("rejects a sub-invocation whose source is not the buyer", () => {
+    const res = handler.validatePactVerify({
+      ...baseRequest,
+      subInvocations: [
+        { from: Keypair.random().publicKey(), to: configuredContract, amount: baseRequest.amount },
+      ],
+    });
+    expect(res.valid).toBe(false);
+    expect(res.error).toContain("source is not buyer");
+  });
+
+  it("rejects a sub-invocation whose destination is not the pact contract", () => {
+    const res = handler.validatePactVerify({
+      ...baseRequest,
+      subInvocations: [
+        { from: baseRequest.buyer, to: sellerKey.publicKey(), amount: baseRequest.amount },
+      ],
+    });
+    expect(res.valid).toBe(false);
+    expect(res.error).toContain("destination is not the pact contract");
+  });
+
+  it("rejects a sub-invocation whose amount does not match the cap", () => {
+    const res = handler.validatePactVerify({
+      ...baseRequest,
+      subInvocations: [
+        { from: baseRequest.buyer, to: configuredContract, amount: "2.00" },
+      ],
+    });
+    expect(res.valid).toBe(false);
+    expect(res.error).toContain("amount does not match cap");
+  });
+
+  it("rejects any unauthorized transfer among multiple sub-invocations", () => {
+    const res = handler.validatePactVerify({
+      ...baseRequest,
+      subInvocations: [
+        { from: baseRequest.buyer, to: configuredContract, amount: baseRequest.amount },
+        { from: baseRequest.buyer, to: sellerKey.publicKey(), amount: baseRequest.amount },
+      ],
+    });
+    expect(res.valid).toBe(false);
+    expect(res.error).toContain("destination is not the pact contract");
   });
 
   it("submits /settle with fee sponsorship and rejects duplicate pact_id", async () => {

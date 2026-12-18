@@ -1,6 +1,6 @@
 /** `summarization-quality` rules: length, language, citation, coverage and faithfulness checks. */
 import { z } from "zod";
-import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@witness/core";
+import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@pactwright-kit/witness-core";
 import type { RuleDecision, RuleSet } from "./types.ts";
 
 export const SUMMARIZATION_QUALITY_POLICY_VERSION = "pactwright/summarization-quality@1";

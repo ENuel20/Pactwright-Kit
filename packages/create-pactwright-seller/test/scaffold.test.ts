@@ -8,9 +8,9 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Keypair } from "@pactwright/core";
+import { Keypair } from "@pactwright-kit/core";
 import type { FacilitatorClient } from "@x402/core/server";
-import { main, parseArgs, problemWith, RELEASE_BASE, scaffold, type ScaffoldOptions } from "../src/index.ts";
+import { main, parseArgs, problemWith, scaffold, type ScaffoldOptions } from "../src/index.ts";
 import { createApp } from "../template/src/index.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -50,9 +50,9 @@ describe("scaffold", () => {
 
     const pkg = JSON.parse(readFileSync(join(o.directory, "package.json"), "utf8"));
     expect(pkg.name).toBe("my-shop");
-    // Not on npm: the default is the release tarball, by URL.
-    expect(pkg.dependencies["@pactwright/seller"]).toBe(`${RELEASE_BASE}/pactwright-seller-0.2.0.tgz`);
-    expect(pkg.dependencies["@pactwright/core"]).toBe(`${RELEASE_BASE}/pactwright-core-0.2.0.tgz`);
+    // Published packages install from npm by default.
+    expect(pkg.dependencies["@pactwright-kit/seller"]).toBe("^0.2.0");
+    expect(pkg.dependencies["@pactwright-kit/core"]).toBe("^0.2.0");
     expect(readFileSync(join(o.directory, ".gitignore"), "utf8")).toContain(".env");
   });
 
@@ -62,7 +62,7 @@ describe("scaffold", () => {
     const readme = readFileSync(join(o.directory, "README.md"), "utf8");
     expect(readme).toContain("# my-shop");
     expect(readme).toContain("`GET /summarize`");
-    expect(readme).toContain("release tarballs on GitHub");
+    expect(readme).toContain("installed from npm");
     expect(readme).toContain("npm install");
     expect(readme).toContain("Escrow mode");
     expect(readme).not.toMatch(/\{\{\w+\}\}/);
@@ -77,7 +77,7 @@ describe("scaffold", () => {
     const result = scaffold(o);
     expect(result).toMatchObject({ ok: true, linked: true });
     const pkg = JSON.parse(readFileSync(join(o.directory, "package.json"), "utf8"));
-    expect(pkg.dependencies["@pactwright/seller"]).toMatch(/^link:.*packages\/seller$/);
+    expect(pkg.dependencies["@pactwright-kit/seller"]).toMatch(/^link:.*packages\/seller$/);
     expect(readFileSync(join(o.directory, "README.md"), "utf8")).toContain("pnpm install");
   });
 
@@ -85,7 +85,7 @@ describe("scaffold", () => {
     const o = opts({ packages: "file:///tmp/mirror/" });
     expect(scaffold(o).ok).toBe(true);
     const pkg = JSON.parse(readFileSync(join(o.directory, "package.json"), "utf8"));
-    expect(pkg.dependencies["@pactwright/seller"]).toBe("file:///tmp/mirror/pactwright-seller-0.2.0.tgz");
+    expect(pkg.dependencies["@pactwright-kit/seller"]).toBe("file:///tmp/mirror/pactwright-kit-seller-0.2.0.tgz");
 
     expect(problemWith(opts({ packages: "../somewhere" }))).toContain("--packages must be");
     expect(problemWith(opts({ packages: "http://insecure.example" }))).toContain("--packages must be");

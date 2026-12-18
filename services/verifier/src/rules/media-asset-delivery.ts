@@ -1,6 +1,6 @@
 /** `media-asset-delivery` rules: magic-byte format checks and header dimension/size bounds. */
 import { z } from "zod";
-import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@witness/core";
+import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@pactwright-kit/witness-core";
 import type { RuleDecision, RuleSet } from "./types.ts";
 
 export const MEDIA_ASSET_DELIVERY_POLICY_VERSION = "pactwright/media-asset-delivery@1";

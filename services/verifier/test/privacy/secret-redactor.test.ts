@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Keypair } from "@witness/core";
+import { Keypair } from "@pactwright-kit/witness-core";
 import { redactSecrets } from "../../src/privacy/secret-redactor.ts";
 
 const secret = Keypair.random().secret();

@@ -1,5 +1,5 @@
 {
-  "name": "@pactwright/cli",
+  "name": "@pactwright-kit/cli",
   "version": "0.2.0",
   "type": "module",
   "license": "Apache-2.0",
@@ -16,11 +16,11 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@pactwright/core": "workspace:*",
-    "@pactwright/agent": "workspace:*",
-    "@witness/core": "workspace:*",
+    "@pactwright-kit/core": "workspace:*",
+    "@pactwright-kit/agent": "workspace:*",
+    "@pactwright-kit/witness-core": "workspace:*",
     "@stellar/stellar-base": "^15.0.0",
-    "@pactwright/adapters": "workspace:*",
+    "@pactwright-kit/adapters": "workspace:*",
     "@x402/core": "2.28.0",
     "@stellar/stellar-sdk": "^16.4.1"
   },
@@ -31,7 +31,11 @@
     "dist"
   ],
   "devDependencies": {
-    "@pactwright/seller": "workspace:*",
-    "@pactwright/demo-seller": "workspace:*"
+    "@pactwright-kit/seller": "workspace:*",
+    "@pactwright-kit/demo-seller": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

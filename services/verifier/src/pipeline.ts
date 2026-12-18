@@ -6,7 +6,7 @@
  * silence policy rather than guessing.
  */
 import { createHash } from "node:crypto";
-import { deliveryMessage, toStroops, type PactTerms } from "@pactwright/core";
+import { deliveryMessage, toStroops, type PactTerms } from "@pactwright-kit/core";
 import { Keypair, StrKey } from "@stellar/stellar-base";
 import type { EvidenceItem, VerdictEnvelope } from "./types.ts";
 import { getRuleSet } from "./rules/index.ts";

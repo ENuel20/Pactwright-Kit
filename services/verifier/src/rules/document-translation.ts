@@ -11,7 +11,7 @@
  * Witness's `decide()` makes the decision; REVIEW becomes DENY (no human review in the MVP).
  */
 import { z } from "zod";
-import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@witness/core";
+import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@pactwright-kit/witness-core";
 import type { RuleDecision, RuleSet } from "./types.ts";
 
 export const POLICY_VERSION = "pactwright/document.translation@1";

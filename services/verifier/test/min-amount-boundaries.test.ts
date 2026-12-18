@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
-import { Keypair } from "@witness/core";
-import { conditionHash, deliveryMessage, toStroops, PactTermsSchema, type PactTerms } from "@pactwright/core";
+import { Keypair } from "@pactwright-kit/witness-core";
+import { conditionHash, deliveryMessage, toStroops, PactTermsSchema, type PactTerms } from "@pactwright-kit/core";
 import { runPipeline } from "../src/pipeline.ts";
 import { VerdictRequestSchema } from "../src/server.ts";
 

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { toStroops } from "@pactwright/core";
+import { toStroops } from "@pactwright-kit/core";
 import {
   checkVaultFloat,
   createVaultMonitor,
