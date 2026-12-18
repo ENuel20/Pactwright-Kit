@@ -1,0 +1,14 @@
+{
+  "name": "@pactwright/example-seller-nextjs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --root ../.. --dir ."
+  },
+  "dependencies": {
+    "@pactwright/core": "workspace:*",
+    "@pactwright/seller": "workspace:*",
+    "@x402/core": "2.28.0"
+  }
+}

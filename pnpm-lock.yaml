@@ -123,6 +123,18 @@ importers:
         specifier: ^5.0.0
         version: 5.0.6
 
+  examples/seller-nextjs:
+    dependencies:
+      '@pactwright/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@pactwright/seller':
+        specifier: workspace:*
+        version: link:../../packages/seller
+      '@x402/core':
+        specifier: 2.28.0
+        version: 2.28.0
+
   packages/adapters:
     dependencies:
       '@pactwright/core':

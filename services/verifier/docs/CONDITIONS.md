@@ -69,3 +69,4 @@ readings, and stay at or above 90% accuracy.
 - `media-asset-delivery` — media files checked by magic-byte format and header dimension and size bounds.
 - `api-sla-response` — deterministic HTTP payload and latency checks.
 - `summarization-quality` — summary length, language, citation, coverage and faithfulness checks.
+- `security-audit-report` — Required sections, findings, critical issues and commit binding.

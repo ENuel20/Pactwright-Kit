@@ -3,6 +3,7 @@ export { pactHono } from "./hono.ts";
 export { withPactwright, type NextRouteHandler } from "./nextjs.ts";
 export { createNodeHttpPactwrightHandler, type NodeHttpRouteHandler } from "./node-http.ts";
 export { createWorkerPactwrightHandler, type WorkerRouteHandler } from "./worker.ts";
+export { createKoaPactwrightMiddleware, type KoaContextLike, type KoaNext, type KoaRequestLike } from "./koa.ts";
 export {
   answerChallenge,
   challengeHandler,

@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Last updated | 2026-12-17 |
-| Progress | **92 / 99 tasks (93%)** |
+| Progress | **96 / 103 tasks (93%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -93,6 +93,10 @@ Trustworthy, reproducible verdicts for one condition kind.
 - [x] **V-14** The verifier judges the pact on the chain, not the terms it is sent: condition hash and `pact_id` recomputed, escrow terms read with `get_pact`, delivery key bound to the seller account (ADR-019) — core · H · V-02, V-05 · ADR-019 (#176, 2026-11-08)
 - [x] **V-15** A non-delivery DENY needs an answer from the pact's own seller: no receipt and no trusted seller endpoint → no verdict, the `SELLER_WEBHOOK_URL` fallback removed (ADR-020, FR-V6) — core · H · V-07 · ADR-020 (#177, 2026-11-08)
 - [x] **V-16** Conditions decided without a model: `file.sha256`, `json.schema`, `http.ok` — core · M · V-04 · `feat/model-free-conditions` (2026-12-03) · Claim no more than the delivery receipt proves
+- [x] **K-23** Koa middleware adapter with structural Context/Next types and exact-body delivery signing (#233, 2026-12-16)
+- [x] **K-24** Runnable Next.js-style Fetch route example with 402 negotiation and signed delivery (#232, 2026-12-16)
+- [x] **V-37** `summarization-quality` rule engine with length, language, citation, coverage and redundancy checks (#221, 2026-12-16)
+- [x] **V-38** `security-audit-report` rule engine and 70-case labelled offline eval dataset (#220, 2026-12-16)
 - [x] **K-25** Node.js built-in `http` adapter with buffered exact-body delivery signing (#235, 2026-12-16)
 - [x] **K-26** Cloudflare Workers Fetch handler adapter (#234, 2026-12-16)
 - [x] **V-39** `api-sla-response` rule engine with content-type, payload and latency checks (#223, 2026-12-16)
@@ -162,6 +166,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 | 2026-12-17 | `chore/kit-coverage-floors-and-facilitator-sync` | — | #147: `pnpm test:coverage` runs the suite under `@vitest/coverage-v8` 5.0.5, pinned to the installed vitest (`^5.0.5` resolves to 5.1.2 and the provider must match). 127 source files, workspace 83.27% lines / 81.25% statements / 79.11% functions / 74.12% branches; `vitest.config.ts` carries a floor per package at today's number rounded down (`packages/core` 98/97/93/93, `services/verifier` 87/85/81/86, the whole table in the job summary). CI's `node` job runs it in place of `pnpm test` and writes the per-package table to the summary; three runs agree on 16 of 17 packages, and `packages/agent/src/await.ts` moves one statement and one branch in one run of the three, so each floor is the lowest measured value and all three runs clear every floor. Teeth proven by raising `packages/core` lines to 99: `ERROR: Coverage for lines (98.35%) does not meet "packages/core/**" threshold (99%)`, exit 1. README Contributing says how to run it and that a floor goes up, not down. |
 | 2026-12-17 | `chore/kit-coverage-floors-and-facilitator-sync` | L-08 (status unchanged) | #149: `.github/workflows/facilitator-upstream-sync.yml` runs weekly and on dispatch, reads the pinned commit out of `deploy/facilitator/build.mjs` instead of a second copy of it, and asks `accensa/x402-facilitator-stellar` what `main` is. When they differ it pushes `chore/facilitator-pin-<sha>` and opens one PR listing the commits between them, and does nothing when such a PR is already open. No secret beyond `GITHUB_TOKEN`; `contents: write` and `pull-requests: write` only on that job. Rehearsed against the live repositories: pin `2aafe8d` against upstream `main` `2ab9c27`, `ahead` by 137 commits, body rendered with the 50 newest; the open-PR filter is non-vacuous (it counts 2 for `dependabot/`, 0 for its own prefix). |
 | 2026-12-17 | `muiz/verifier-cors-coverage-facilitator-sync` | V-01 (status unchanged) | #146: a page can now check a verdict for itself instead of trusting one. `createApp` puts Hono's `cors()` on `GET /health` and `GET /v1/envelopes/*` with `allowMethods: ["GET", "HEAD"]`, so both answer `Access-Control-Allow-Origin: *` on every outcome (200, 400 for a malformed hash, 404 for an unknown one) and answer an `OPTIONS` preflight with 204 and no route. `POST /v1/verdicts` sends no CORS header at all: servers call it, and an open write endpoint would let any page spend the verifier's model budget. 4 new tests, both directions checked: removing the two `app.use` lines reddens the three read tests, widening the middleware to the whole app reddens the write test. Progress unchanged, 67/74. |
+| 2026-12-16 | `wave/simplex001-pactwright` | K-23..K-24, V-37..V-38 (new, `[x]`) | Added the Koa middleware and a runnable Next.js example; added the summarization-quality rule and the security-audit-report rule with a 70-case eval dataset. |
 | 2026-12-16 | `wave/achiever2110-pactwright` | K-25..K-26, V-39..V-40 (new, `[x]`) | Added Node http and Cloudflare Workers seller adapters; added the api-sla-response rule and the summarization-quality eval dataset. |
 | 2026-12-16 | `wave/Ayomikun2005-pactwright` | K-27, V-41..V-43 (new, `[x]`) | Added the Next.js `withPactwright` wrapper, the media-asset-delivery rule and 55-case eval, and code-review edge tests; code-review now validates readings fail-closed. |
 | 2026-12-16 | `wave/anitahhhh-pactwright` | V-48..V-51 (new, `[x]`) | Added the sql-analytics-result rule and eval, the web-scrape-completeness eval, and the unified eval-summary script with tests. |
