@@ -13,7 +13,7 @@ import { Keypair } from "@stellar/stellar-base";
 import { encodePaymentSignatureHeader } from "@x402/core/http";
 import type { FacilitatorClient } from "@x402/core/server";
 import type { PaymentPayload } from "@x402/core/types";
-import { deliveryMessage } from "@pactwright/core";
+import { deliveryMessage } from "@pactwright-kit/core";
 import { pact, clearTerminalPacts } from "../src/express.ts";
 import { pactHono } from "../src/hono.ts";
 import { DELIVERY_HEADER, parseDeliveryHeader } from "../src/delivery.ts";

@@ -11,8 +11,8 @@
 import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { Keypair, type EvidenceItem } from "@witness/core";
-import { conditionHash, deliveryMessage, type PactTerms } from "@pactwright/core";
+import { Keypair, type EvidenceItem } from "@pactwright-kit/witness-core";
+import { conditionHash, deliveryMessage, type PactTerms } from "@pactwright-kit/core";
 import { runPipeline } from "../../src/pipeline.ts";
 import { ProviderNeutralLLMAdapter } from "../../src/models/llm.ts";
 import type { ModelAdapter } from "../../src/models/types.ts";

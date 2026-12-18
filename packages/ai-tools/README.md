@@ -1,7 +1,11 @@
-# @pactwright/ai-tools
+# @pactwright-kit/ai-tools
+
+```bash
+npm install @pactwright-kit/ai-tools
+```
 
 Pactwright's five buyer tools for the agent framework you already use. They are the same tools the
-MCP server (`@pactwright/mcp`) serves, so they behave the same everywhere:
+MCP server (`@pactwright-kit/mcp`) serves, so they behave the same everywhere:
 
 | Tool | Does |
 |---|---|
@@ -17,7 +21,7 @@ Install the package and the framework you use; the frameworks are optional peer 
 
 ```ts
 import { generateText } from "ai";
-import { pactwrightTools } from "@pactwright/ai-tools/vercel-ai";
+import { pactwrightTools } from "@pactwright-kit/ai-tools/vercel-ai";
 
 const result = await generateText({ model, tools: pactwrightTools(agent), prompt: "Buy a Spanish translation of …" });
 ```
@@ -25,7 +29,7 @@ const result = await generateText({ model, tools: pactwrightTools(agent), prompt
 ## LangChain.js
 
 ```ts
-import { pactwrightTools } from "@pactwright/ai-tools/langchain";
+import { pactwrightTools } from "@pactwright-kit/ai-tools/langchain";
 
 const tools = pactwrightTools(agent); // StructuredTool[]; each answers JSON text
 ```
@@ -34,12 +38,12 @@ const tools = pactwrightTools(agent); // StructuredTool[]; each answers JSON tex
 
 ```ts
 import { Agent } from "@openai/agents";
-import { pactwrightTools } from "@pactwright/ai-tools/openai-agents";
+import { pactwrightTools } from "@pactwright-kit/ai-tools/openai-agents";
 
 const shopper = new Agent({ name: "shopper", instructions: "…", tools: pactwrightTools(agent) });
 ```
 
-`agent` is a `Pactwright` from `@pactwright/agent` (`createPactwright(...)`).
+`agent` is a `Pactwright` from `@pactwright-kit/agent` (`createPactwright(...)`).
 
 ## Controlling spend
 
@@ -60,5 +64,5 @@ error), never as an invented result.
 
 ## Testing
 
-`@pactwright/testing` gives you a seller, a funded agent and the real verifier in memory. This package's
+`@pactwright-kit/testing` gives you a seller, a funded agent and the real verifier in memory. This package's
 own tests drive each framework through it.

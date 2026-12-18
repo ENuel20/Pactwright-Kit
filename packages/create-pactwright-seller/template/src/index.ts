@@ -10,7 +10,7 @@
  */
 import express, { type Request, type Response } from "express";
 import type { FacilitatorClient } from "@x402/core/server";
-import { pact, resolveSellerConfig, runStartupChecks, type SellerConfig } from "@pactwright/seller";
+import { pact, resolveSellerConfig, runStartupChecks, type SellerConfig } from "@pactwright-kit/seller";
 import { settings } from "./settings.ts";
 
 /** What "delivered correctly" means for one request. Frozen into the pact before the buyer pays. */

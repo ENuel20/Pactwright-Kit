@@ -11,7 +11,7 @@
  * Witness's `decide()` makes the decision; REVIEW becomes DENY (no human review in the MVP).
  */
 import { z } from "zod";
-import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@witness/core";
+import { decide as witnessDecide, type CriterionResult, type ReasonCode } from "@pactwright-kit/witness-core";
 import type { RuleDecision, RuleSet } from "./types.ts";
 
 export const POLICY_VERSION = "pactwright/document.translation@1";
@@ -23,6 +23,7 @@ const modelOutput = z.object({
   isTranslationOfSource: z.boolean(),
   untranslatedSegments: z.number().int().nonnegative(),
   notes: z.string(),
+  refusal: z.boolean().default(false),
 });
 export type DocumentTranslationReading = z.infer<typeof modelOutput>;
 
@@ -48,29 +49,35 @@ export function decideDocumentTranslation(
   capStroops: bigint,
 ): RuleDecision {
   const parsed = ConditionSchema.safeParse(rawCondition);
-  if (!parsed.success || capStroops <= 0n) {
-    const criteria = [criterion("condition", false, "CONDITION_MISMATCH", "condition is not a valid document.translation condition")];
+  const parsedOutput = modelOutput.safeParse(output);
+  if (!parsed.success || !parsedOutput.success || capStroops <= 0n) {
+    const criteria = [criterion("condition", false, "CONDITION_MISMATCH", "condition or reading is not valid for document.translation")];
     return { verdict: "DENY", amount: 0n, criteria, reasons: ["CONDITION_MISMATCH"], policyVersion: POLICY_VERSION };
   }
   const condition = parsed.data;
-  const lang = baseLanguage(output.detectedLanguage);
+  const reading = parsedOutput.data;
+  if (reading.refusal) {
+    const criteria = [criterion("refusal", false, "TASK_NOT_DONE", "model refused to read the evidence")];
+    return { verdict: "DENY", amount: 0n, criteria, reasons: ["TASK_NOT_DONE"], policyVersion: POLICY_VERSION };
+  }
+  const lang = baseLanguage(reading.detectedLanguage);
   const target = condition.lang.toLowerCase();
 
   const criteria: CriterionResult[] = [
     criterion("language", lang === target, "CONDITION_MISMATCH", `detected "${lang}", required "${target}"`),
-    criterion("is_translation", output.isTranslationOfSource, "TASK_NOT_DONE", "delivered document is a translation of the source"),
+    criterion("is_translation", reading.isTranslationOfSource, "TASK_NOT_DONE", "delivered document is a translation of the source"),
     criterion(
       "completeness",
-      output.untranslatedSegments <= condition.maxUntranslatedSegments,
+      reading.untranslatedSegments <= condition.maxUntranslatedSegments,
       "TASK_NOT_DONE",
-      `${output.untranslatedSegments} untranslated segments, at most ${condition.maxUntranslatedSegments} allowed`,
+      `${reading.untranslatedSegments} untranslated segments, at most ${condition.maxUntranslatedSegments} allowed`,
     ),
-    criterion("has_pages", output.pageCount > 0, "TASK_NOT_VISIBLE", `${output.pageCount} pages delivered`),
+    criterion("has_pages", reading.pageCount > 0, "TASK_NOT_VISIBLE", `${reading.pageCount} pages delivered`),
     criterion(
       "page_count",
-      output.pageCount >= condition.minPages,
+      reading.pageCount >= condition.minPages,
       "ITEMS_MISMATCH",
-      `${output.pageCount} of ${condition.minPages} required pages`,
+      `${reading.pageCount} of ${condition.minPages} required pages`,
       false,
     ),
   ];
@@ -80,7 +87,7 @@ export function decideDocumentTranslation(
     return { verdict: "DENY", amount: 0n, criteria, reasons: witness.reasons, policyVersion: POLICY_VERSION };
   }
 
-  const pages = BigInt(Math.min(output.pageCount, condition.minPages));
+  const pages = BigInt(Math.min(reading.pageCount, condition.minPages));
   const prorated = (capStroops * pages) / BigInt(condition.minPages);
   const amount = prorated > 0n ? prorated : 1n;
   const reasons: ReasonCode[] = amount < capStroops ? ["ITEMS_MISMATCH"] : witness.reasons;

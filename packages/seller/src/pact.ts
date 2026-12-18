@@ -1,6 +1,6 @@
 /** Route options → behavior. ARCHITECTURE §6.3. */
 import { defaultDeliveryLedger, type DeliveryLedger } from "./challenge.ts";
-import { Keypair, type Mode, type Silence } from "@pactwright/core";
+import { Keypair, type Mode, type Silence } from "@pactwright-kit/core";
 
 export interface PactRouteOptions<Req = unknown> {
   mode: Mode;

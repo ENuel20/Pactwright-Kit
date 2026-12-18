@@ -1,5 +1,5 @@
 /** Agent keypair wallet (MVP). ROADMAP K-13. */
-import { Keypair } from "@pactwright/core";
+import { Keypair } from "@pactwright-kit/core";
 import { hash, xdr } from "@stellar/stellar-base";
 import type { AuthEntry, Wallet } from "../types.ts";
 

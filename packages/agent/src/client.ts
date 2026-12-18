@@ -1,6 +1,6 @@
 /** createPactwright(): the buyer-side entry point. ARCHITECTURE §6.1. */
-import type { Certificate, NetworkConfig, PactState } from "@pactwright/core";
-import type { Discovery, Gate, RankedListing, Reputation, SearchQuery, Verifier, Wallet } from "@pactwright/adapters";
+import type { Certificate, NetworkConfig, PactState } from "@pactwright-kit/core";
+import type { Discovery, Gate, RankedListing, Reputation, SearchQuery, Verifier, Wallet } from "@pactwright-kit/adapters";
 import { buy, type BuyOptions, type Pact, type PaymentProvider } from "./buy.ts";
 import { awaitPact, type AwaitOptions } from "./await.ts";
 import { getCertificate } from "./certificate.ts";

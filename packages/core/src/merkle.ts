@@ -1,6 +1,6 @@
 /**
  * Sorted-pair SHA-256 Merkle tree, identical to Accensa `ReceiptAnchor.verify_receipt` and
- * `@accensa/sdk` `buildBatch` (ARCHITECTURE §4.3):
+ * `@pactwright-kit/accensa-sdk` `buildBatch` (ARCHITECTURE §4.3):
  *
  * - a node is `sha256(min(a, b) ‖ max(a, b))`, bytewise, so proofs carry no position flags;
  * - an unpaired node at the end of a level is promoted unchanged (not duplicated);

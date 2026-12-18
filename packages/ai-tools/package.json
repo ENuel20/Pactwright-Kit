@@ -1,5 +1,5 @@
 {
-  "name": "@pactwright/ai-tools",
+  "name": "@pactwright-kit/ai-tools",
   "version": "0.2.0",
   "type": "module",
   "license": "Apache-2.0",
@@ -31,8 +31,8 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@pactwright/agent": "workspace:*",
-    "@pactwright/mcp": "workspace:*",
+    "@pactwright-kit/agent": "workspace:*",
+    "@pactwright-kit/mcp": "workspace:*",
     "zod": "^4.1.0"
   },
   "files": [
@@ -41,8 +41,8 @@
   "devDependencies": {
     "@langchain/core": "1.5.1",
     "@openai/agents": "0.23.1",
-    "@pactwright/seller": "workspace:*",
-    "@pactwright/testing": "workspace:*",
+    "@pactwright-kit/seller": "workspace:*",
+    "@pactwright-kit/testing": "workspace:*",
     "ai": "7.0.188",
     "hono": "^4.13.23"
   },
@@ -61,5 +61,9 @@
     "@openai/agents": {
       "optional": true
     }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

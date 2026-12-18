@@ -107,7 +107,7 @@ it("classifies by status and body, not by message", () => {
 
 describe("ADR-026: an exact-refund settlement names its pact", () => {
   it("sends the pact id, nonce and condition hash to settle, and verifies against the route's own terms", async () => {
-    const { conditionHash, pactId } = await import("@pactwright/core");
+    const { conditionHash, pactId } = await import("@pactwright-kit/core");
     const verify = vi.fn(ok.verify);
     const settle = vi.fn(ok.settle);
     const app = new Hono();

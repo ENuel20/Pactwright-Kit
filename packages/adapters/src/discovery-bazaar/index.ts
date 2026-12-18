@@ -1,5 +1,5 @@
 /** Accensa Bazaar search (MVP). ROADMAP K-13. */
-import { toStroops } from "@pactwright/core";
+import { toStroops } from "@pactwright-kit/core";
 import type { Discovery, SearchQuery, SellerListing } from "../types.ts";
 
 export interface DiscoveryBazaarOptions {

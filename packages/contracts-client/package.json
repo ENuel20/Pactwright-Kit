@@ -1,5 +1,5 @@
 {
-  "name": "@pactwright/contracts-client",
+  "name": "@pactwright-kit/contracts-client",
   "version": "0.2.0",
   "type": "module",
   "license": "Apache-2.0",
@@ -25,5 +25,9 @@
   "dependencies": {
     "@stellar/stellar-sdk": "^16.4.1",
     "buffer": "6.0.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

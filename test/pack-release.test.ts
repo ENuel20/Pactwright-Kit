@@ -40,19 +40,19 @@ describe("release tarballs", () => {
 
   it("packs the eleven packages and the two vendored ones they depend on", () => {
     expect(tarballs()).toEqual([
-      "accensa-sdk-0.1.0.tgz",
       "create-pactwright-seller-0.2.0.tgz",
-      "pactwright-adapters-0.2.0.tgz",
-      "pactwright-agent-0.2.0.tgz",
-      "pactwright-ai-tools-0.2.0.tgz",
-      "pactwright-cli-0.2.0.tgz",
-      "pactwright-contracts-client-0.2.0.tgz",
-      "pactwright-core-0.2.0.tgz",
-      "pactwright-mcp-0.2.0.tgz",
-      "pactwright-seller-0.2.0.tgz",
-      "pactwright-testing-0.2.0.tgz",
-      "pactwright-verifier-0.2.0.tgz",
-      "witness-core-0.0.1.tgz",
+      "pactwright-kit-accensa-sdk-0.1.0.tgz",
+      "pactwright-kit-adapters-0.2.0.tgz",
+      "pactwright-kit-agent-0.2.0.tgz",
+      "pactwright-kit-ai-tools-0.2.0.tgz",
+      "pactwright-kit-cli-0.2.0.tgz",
+      "pactwright-kit-contracts-client-0.2.0.tgz",
+      "pactwright-kit-core-0.2.0.tgz",
+      "pactwright-kit-mcp-0.2.0.tgz",
+      "pactwright-kit-seller-0.2.0.tgz",
+      "pactwright-kit-testing-0.2.0.tgz",
+      "pactwright-kit-verifier-0.2.0.tgz",
+      "pactwright-kit-witness-core-0.0.1.tgz",
     ]);
   });
 
@@ -66,8 +66,8 @@ describe("release tarballs", () => {
         if (range.startsWith(BASE)) expect(files.has(range.slice(BASE.length + 1)), `${pkg.name} -> ${range}`).toBe(true);
       }
     }
-    expect(manifest("pactwright-seller-0.2.0.tgz").dependencies!["@accensa/sdk"]).toBe(`${BASE}/accensa-sdk-0.1.0.tgz`);
-    expect(manifest("pactwright-cli-0.2.0.tgz").dependencies!["@witness/core"]).toBe(`${BASE}/witness-core-0.0.1.tgz`);
+    expect(manifest("pactwright-kit-seller-0.2.0.tgz").dependencies!["@pactwright-kit/accensa-sdk"]).toBe(`${BASE}/pactwright-kit-accensa-sdk-0.1.0.tgz`);
+    expect(manifest("pactwright-kit-cli-0.2.0.tgz").dependencies!["@pactwright-kit/witness-core"]).toBe(`${BASE}/pactwright-kit-witness-core-0.0.1.tgz`);
   });
 
   it("ships compiled JavaScript that every export and bin points at, and no TypeScript source", () => {
@@ -85,12 +85,12 @@ describe("release tarballs", () => {
   });
 
   it("keeps each vendored package's own licence, and gives ours the repo's", () => {
-    for (const file of ["witness-core-0.0.1.tgz", "accensa-sdk-0.1.0.tgz"]) {
+    for (const file of ["pactwright-kit-witness-core-0.0.1.tgz", "pactwright-kit-accensa-sdk-0.1.0.tgz"]) {
       const files = listing(file);
       expect(files).toContain("package/LICENSE");
       expect(files).toContain("package/NOTICE");
     }
-    const witness = execFileSync("tar", ["-xzOf", join(out, "witness-core-0.0.1.tgz"), "package/LICENSE"], { encoding: "utf8" });
+    const witness = execFileSync("tar", ["-xzOf", join(out, "pactwright-kit-witness-core-0.0.1.tgz"), "package/LICENSE"], { encoding: "utf8" });
     expect(witness).toBe(readFileSync(join(ROOT, "vendor/witness-core/LICENSE"), "utf8"));
     for (const file of tarballs().filter((f) => f.startsWith("pactwright-") || f.startsWith("create-"))) {
       expect(listing(file), file).toContain("package/LICENSE");

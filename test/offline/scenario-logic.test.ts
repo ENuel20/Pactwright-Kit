@@ -7,7 +7,7 @@
  * - Dispute -> Refund
  */
 import { describe, it, expect, beforeEach } from "vitest";
-import { Keypair, receiptLeaf } from "@pactwright/core";
+import { Keypair, receiptLeaf } from "@pactwright-kit/core";
 import { handleM0Refund, clearRefundedRefs } from "../../packages/seller/src/hooks/refund.ts";
 import { handleAutoSettle } from "../../packages/seller/src/hooks/settle.ts";
 import { handleDisputeRefund } from "../../packages/seller/src/hooks/dispute.ts";

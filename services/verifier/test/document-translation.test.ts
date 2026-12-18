@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CriterionResultSchema } from "@witness/core";
+import { CriterionResultSchema } from "@pactwright-kit/witness-core";
 import {
   POLICY_VERSION,
   decideDocumentTranslation,

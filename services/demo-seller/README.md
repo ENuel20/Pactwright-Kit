@@ -28,7 +28,7 @@ charged.
 
 ## Running it
 
-Locally: set the variables below, then `PORT=4100 pnpm --filter @pactwright/demo-seller start`.
+Locally: set the variables below, then `PORT=4100 pnpm --filter @pactwright-kit/demo-seller start`.
 
 On Vercel, from this directory: `vercel link`, `pnpm run build:vercel`, `vercel deploy --prebuilt --prod`.
 

@@ -1,5 +1,5 @@
 {
-  "name": "@pactwright/example-metered-minutes",
+  "name": "@pactwright-kit/example-metered-minutes",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -7,9 +7,9 @@
     "start": "node src/index.ts"
   },
   "dependencies": {
-    "@pactwright/core": "workspace:*",
-    "@pactwright/seller": "workspace:*",
-    "@pactwright/agent": "workspace:*",
+    "@pactwright-kit/core": "workspace:*",
+    "@pactwright-kit/seller": "workspace:*",
+    "@pactwright-kit/agent": "workspace:*",
     "@stellar/stellar-base": "^15.0.0",
     "express": "^5.0.0"
   },

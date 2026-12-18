@@ -1,5 +1,5 @@
 /** Top up an agent's budget. ROADMAP K-12. */
-import { topUp, type TopUpOptions } from "@pactwright/agent";
+import { topUp, type TopUpOptions } from "@pactwright-kit/agent";
 
 export interface AgentTopupCommandOptions extends TopUpOptions {
   log?: (msg: string) => void;

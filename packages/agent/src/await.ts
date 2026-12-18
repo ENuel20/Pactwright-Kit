@@ -1,5 +1,5 @@
 /** Evidence → verdict → terminal state. ROADMAP K-08. */
-import type { PactState } from "@pactwright/core";
+import type { PactState } from "@pactwright-kit/core";
 import { readPact, rpcPactReader } from "./pact-read.ts";
 import type { Pact } from "./buy.ts";
 import type { PactwrightConfig } from "./client.ts";

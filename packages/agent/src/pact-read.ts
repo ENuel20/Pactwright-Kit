@@ -5,8 +5,8 @@
  * read that fails throws. Exact-refund (M0) pacts are a plain USDC transfer with no contract state, so
  * they are always `found: false` here; their record is the payment transaction and the certificate.
  */
-import { Client, rpc } from "@pactwright/contracts-client";
-import { fromStroops } from "@pactwright/core";
+import { Client, rpc } from "@pactwright-kit/contracts-client";
+import { fromStroops } from "@pactwright-kit/core";
 import type { PactwrightConfig } from "./client.ts";
 
 /** The contract's `Pact`, reduced to what a buyer needs. Amounts in stroops. */

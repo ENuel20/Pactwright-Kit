@@ -1,5 +1,5 @@
 {
-  "name": "@pactwright/mcp",
+  "name": "@pactwright-kit/mcp",
   "version": "0.2.0",
   "type": "module",
   "license": "Apache-2.0",
@@ -16,12 +16,16 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "@pactwright/adapters": "workspace:*",
-    "@pactwright/agent": "workspace:*",
-    "@pactwright/core": "workspace:*",
+    "@pactwright-kit/adapters": "workspace:*",
+    "@pactwright-kit/agent": "workspace:*",
+    "@pactwright-kit/core": "workspace:*",
     "zod": "^4.1.0"
   },
   "files": [
     "dist"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }

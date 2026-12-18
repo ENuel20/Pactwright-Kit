@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import type { Pactwright } from "@pactwright/agent";
+import type { Pactwright } from "@pactwright-kit/agent";
 import { createServer, tools } from "../src/index.ts";
 
 describe("Pactwright MCP Server", () => {

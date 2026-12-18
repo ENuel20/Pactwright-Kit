@@ -1,8 +1,8 @@
-/** Route attribution via @accensa/sdk createSettleHook(); M2 auto-settle on ALLOW. ROADMAP K-07. */
-import { createSettleHook } from "@accensa/sdk";
-import { toStroops } from "@pactwright/core";
+/** Route attribution via @pactwright-kit/accensa-sdk createSettleHook(); M2 auto-settle on ALLOW. ROADMAP K-07. */
+import { createSettleHook } from "@pactwright-kit/accensa-sdk";
+import { toStroops } from "@pactwright-kit/core";
 import { invokeContract, scv, type ChainOptions } from "../chain.ts";
-import { submitPactCall, type PactSubmitOptions } from "@pactwright/contracts-client/submit";
+import { submitPactCall, type PactSubmitOptions } from "@pactwright-kit/contracts-client/submit";
 
 export { createSettleHook };
 

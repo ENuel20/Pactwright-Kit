@@ -1,5 +1,13 @@
 export { pact, isPactTerminal, markPactTerminal, clearTerminalPacts } from "./express.ts";
 export { pactHono } from "./hono.ts";
+export { withPactwright, type NextRouteHandler } from "./nextjs.ts";
+export { createNodeHttpPactwrightHandler, type NodeHttpRouteHandler } from "./node-http.ts";
+export { createWorkerPactwrightHandler, type WorkerRouteHandler } from "./worker.ts";
+export { createKoaPactwrightMiddleware, type KoaContextLike, type KoaNext, type KoaRequestLike } from "./koa.ts";
+export { MemoryReceiptStore, FileReceiptStore, type DeliveryReceiptStore, type StoredDeliveryReceipt, type MemoryReceiptStoreOptions, type FileReceiptStoreOptions } from "./receipt-store.ts";
+export { createChallengeWebhookHandler, type ChallengeWebhookOptions } from "./hooks/challenge-webhook.ts";
+export { createLambdaPactwrightHandler, type LambdaHttpEvent, type LambdaHttpResult, type LambdaRouteHandler } from "./lambda.ts";
+export { PactwrightGuard, PactwrightDeliveryInterceptor, PactwrightHttpException, nestResultBytes, type PactwrightGuardOptions, type NestExecutionContextLike, type NestRequestLike, type NestResponseLike, type NestCallHandlerLike } from "./nestjs.ts";
 export {
   answerChallenge,
   challengeHandler,
@@ -65,3 +73,41 @@ export {
   type StoredMeterVoucher,
   type CloseMeterResult,
 } from "./hooks/meter.ts";
+export {
+  createRoutePricingTable,
+  RouteTableError,
+  ROUTE_HTTP_METHODS,
+  type RouteHttpMethod,
+  type RoutePricingEntry,
+  type ResolvedRoutePricing,
+  type RoutePricingMatch,
+  type RoutePricingTable,
+} from "./route-table.ts";
+export {
+  checkKmsSigner,
+  assertKmsSignerHealthy,
+  validateKmsPublicKey,
+  DEFAULT_KMS_HEALTH_TIMEOUT_MS,
+  type KmsHealthFailureCode,
+  type KmsKeyValidationResult,
+  type KmsHealthCheckOptions,
+  type KmsHealthResult,
+} from "./kms-health.ts";
+export {
+  IdempotencyCache,
+  IdempotencyCacheError,
+  createIdempotencyCache,
+  type TerminalPactState,
+  type CachedPaidResponse,
+  type IdempotencyCacheOptions,
+  type IdempotencyExecutionResult,
+} from "./idempotency-cache.ts";
+export {
+  checkVaultFloat,
+  createVaultMonitor,
+  VaultMonitorError,
+  type LowFloatAlert,
+  type VaultMonitorCheckResult,
+  type VaultMonitorOptions,
+  type VaultMonitor,
+} from "./hooks/vault-monitor.ts";

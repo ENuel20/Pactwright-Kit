@@ -17,6 +17,9 @@ importers:
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.2
+      '@vitest/coverage-v8':
+        specifier: 5.0.5
+        version: 5.0.5(vitest@5.0.5)
       eslint:
         specifier: ^10.13.0
         version: 10.14.0
@@ -31,26 +34,26 @@ importers:
         version: 8.72.1(eslint@10.14.0)(typescript@6.0.3)
       vitest:
         specifier: ^5.0.5
-        version: 5.0.5(@types/node@24.19.2)(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(yaml@2.9.1))
+        version: 5.0.5(@types/node@24.19.2)(@vitest/coverage-v8@5.0.5)(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(yaml@2.9.1))
 
   e2e/testnet:
     dependencies:
-      '@pactwright/adapters':
+      '@pactwright-kit/adapters':
         specifier: workspace:*
         version: link:../../packages/adapters
-      '@pactwright/agent':
+      '@pactwright-kit/agent':
         specifier: workspace:*
         version: link:../../packages/agent
-      '@pactwright/contracts-client':
+      '@pactwright-kit/contracts-client':
         specifier: workspace:*
         version: link:../../packages/contracts-client
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../../packages/seller
-      '@pactwright/verifier':
+      '@pactwright-kit/verifier':
         specifier: workspace:*
         version: link:../../services/verifier
       '@stellar/stellar-sdk':
@@ -66,13 +69,13 @@ importers:
 
   examples/agent-node:
     dependencies:
-      '@pactwright/adapters':
+      '@pactwright-kit/adapters':
         specifier: workspace:*
         version: link:../../packages/adapters
-      '@pactwright/agent':
+      '@pactwright-kit/agent':
         specifier: workspace:*
         version: link:../../packages/agent
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
       '@x402/core':
@@ -81,13 +84,13 @@ importers:
 
   examples/metered-minutes:
     dependencies:
-      '@pactwright/agent':
+      '@pactwright-kit/agent':
         specifier: workspace:*
         version: link:../../packages/agent
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../../packages/seller
       '@stellar/stellar-base':
@@ -103,10 +106,10 @@ importers:
 
   examples/seller-express:
     dependencies:
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../../packages/seller
       '@x402/core':
@@ -120,27 +123,54 @@ importers:
         specifier: ^5.0.0
         version: 5.0.6
 
+  examples/seller-hono:
+    dependencies:
+      '@pactwright-kit/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@pactwright-kit/seller':
+        specifier: workspace:*
+        version: link:../../packages/seller
+      '@x402/core':
+        specifier: 2.28.0
+        version: 2.28.0
+      hono:
+        specifier: ^4.13.23
+        version: 4.13.23
+
+  examples/seller-nextjs:
+    dependencies:
+      '@pactwright-kit/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@pactwright-kit/seller':
+        specifier: workspace:*
+        version: link:../../packages/seller
+      '@x402/core':
+        specifier: 2.28.0
+        version: 2.28.0
+
   packages/adapters:
     dependencies:
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../core
+      '@pactwright-kit/witness-core':
+        specifier: workspace:*
+        version: link:../../vendor/witness-core
       '@stellar/stellar-base':
         specifier: ^15.0.0
         version: 15.0.0
-      '@witness/core':
-        specifier: workspace:*
-        version: link:../../vendor/witness-core
 
   packages/agent:
     dependencies:
-      '@pactwright/adapters':
+      '@pactwright-kit/adapters':
         specifier: workspace:*
         version: link:../adapters
-      '@pactwright/contracts-client':
+      '@pactwright-kit/contracts-client':
         specifier: workspace:*
         version: link:../contracts-client
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../core
       '@stellar/stellar-base':
@@ -158,10 +188,10 @@ importers:
 
   packages/ai-tools:
     dependencies:
-      '@pactwright/agent':
+      '@pactwright-kit/agent':
         specifier: workspace:*
         version: link:../agent
-      '@pactwright/mcp':
+      '@pactwright-kit/mcp':
         specifier: workspace:*
         version: link:../mcp
       zod:
@@ -174,10 +204,10 @@ importers:
       '@openai/agents':
         specifier: 0.23.1
         version: 0.23.1(ws@8.23.1)(zod@4.6.7)
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../seller
-      '@pactwright/testing':
+      '@pactwright-kit/testing':
         specifier: workspace:*
         version: link:../testing
       ai:
@@ -189,32 +219,32 @@ importers:
 
   packages/cli:
     dependencies:
-      '@pactwright/adapters':
+      '@pactwright-kit/adapters':
         specifier: workspace:*
         version: link:../adapters
-      '@pactwright/agent':
+      '@pactwright-kit/agent':
         specifier: workspace:*
         version: link:../agent
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../core
+      '@pactwright-kit/witness-core':
+        specifier: workspace:*
+        version: link:../../vendor/witness-core
       '@stellar/stellar-base':
         specifier: ^15.0.0
         version: 15.0.0
       '@stellar/stellar-sdk':
         specifier: ^16.4.1
         version: 16.4.1
-      '@witness/core':
-        specifier: workspace:*
-        version: link:../../vendor/witness-core
       '@x402/core':
         specifier: 2.28.0
         version: 2.28.0
     devDependencies:
-      '@pactwright/demo-seller':
+      '@pactwright-kit/demo-seller':
         specifier: workspace:*
         version: link:../../services/demo-seller
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../seller
 
@@ -238,10 +268,10 @@ importers:
 
   packages/create-pactwright-seller:
     devDependencies:
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../core
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../seller
       '@types/express':
@@ -259,13 +289,13 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.2
         version: 1.32.2(@cfworker/json-schema@4.1.7)(zod@4.6.7)
-      '@pactwright/adapters':
+      '@pactwright-kit/adapters':
         specifier: workspace:*
         version: link:../adapters
-      '@pactwright/agent':
+      '@pactwright-kit/agent':
         specifier: workspace:*
         version: link:../agent
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../core
       zod:
@@ -274,13 +304,13 @@ importers:
 
   packages/seller:
     dependencies:
-      '@accensa/sdk':
+      '@pactwright-kit/accensa-sdk':
         specifier: workspace:*
         version: link:../../vendor/accensa-sdk
-      '@pactwright/contracts-client':
+      '@pactwright-kit/contracts-client':
         specifier: workspace:*
         version: link:../contracts-client
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../core
       '@stellar/stellar-base':
@@ -305,19 +335,19 @@ importers:
 
   packages/testing:
     dependencies:
-      '@pactwright/adapters':
+      '@pactwright-kit/adapters':
         specifier: workspace:*
         version: link:../adapters
-      '@pactwright/agent':
+      '@pactwright-kit/agent':
         specifier: workspace:*
         version: link:../agent
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../core
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../seller
-      '@pactwright/verifier':
+      '@pactwright-kit/verifier':
         specifier: workspace:*
         version: link:../../services/verifier
       '@x402/core':
@@ -339,10 +369,10 @@ importers:
       '@hono/node-server':
         specifier: ^2.1.5
         version: 2.1.5(hono@4.13.23)
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@pactwright/seller':
+      '@pactwright-kit/seller':
         specifier: workspace:*
         version: link:../../packages/seller
       '@x402/core':
@@ -364,18 +394,18 @@ importers:
       '@hono/node-server':
         specifier: ^2.1.5
         version: 2.1.5(hono@4.13.23)
-      '@pactwright/contracts-client':
+      '@pactwright-kit/contracts-client':
         specifier: workspace:*
         version: link:../../packages/contracts-client
-      '@pactwright/core':
+      '@pactwright-kit/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@pactwright-kit/witness-core':
+        specifier: workspace:*
+        version: link:../../vendor/witness-core
       '@stellar/stellar-base':
         specifier: ^15.0.0
         version: 15.0.0
-      '@witness/core':
-        specifier: workspace:*
-        version: link:../../vendor/witness-core
       hono:
         specifier: ^4.13.23
         version: 4.13.23
@@ -421,6 +451,27 @@ packages:
   '@ai-sdk/provider@4.0.40':
     resolution: {integrity: sha512-NtOF+ZFG6L1LIADoPAWy3yKMJgUOMlnB26eF/Qo9G5rMT6QkorqjJ03jX+i0t0Qm8fpC6ZkL7cInn92r6cmngA==}
     engines: {node: '>=22'}
+
+  '@babel/helper-string-parser@7.29.20':
+    resolution: {integrity: sha512-sPRQqeKNPZPktD7DhGmytVyH0Ay2SSAMww5db18ElaHSYjeQAJU6sDteBQSNRK9lJyOMPReVD5AzsFDAE2vhew==}
+    engines: {node: '>=6.9.0'}
+
+  '@babel/helper-validator-identifier@7.29.20':
+    resolution: {integrity: sha512-k1kpe/n+l8pQW3pgxjRZQbnesfk1DSQpVV7pQ98VEe0EtK4LD79cFg576z6epzA/5WsKv5Gm866TD2tkH2+kvA==}
+    engines: {node: '>=6.9.0'}
+
+  '@babel/parser@7.29.20':
+    resolution: {integrity: sha512-hp/uLQa2Si2A8J2gOh0q6rWHuJq3krhqPS9NiTUKj4VNZrnvNd+Dicy+Ot0uJTVKc63XLZnny0Rg9KdUZLvHKQ==}
+    engines: {node: '>=6.0.0'}
+    hasBin: true
+
+  '@babel/types@7.29.20':
+    resolution: {integrity: sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg==}
+    engines: {node: '>=6.9.0'}
+
+  '@bcoe/v8-coverage@1.0.2':
+    resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
+    engines: {node: '>=18'}
 
   '@cacheable/memory@2.2.0':
     resolution: {integrity: sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==}
@@ -1083,6 +1134,23 @@ packages:
     resolution: {integrity: sha512-UycprH3T6n3jH0k44NHMa7pnFHGu/N05MjojYr+Mc6I7obkoLIJujSWwin1pCvdy/eOxrI/l3uDLQsmcrOb4ug==}
     engines: {node: '>= 20'}
 
+  '@vitest/coverage-v8@5.0.5':
+    resolution: {integrity: sha512-4KpkGdIrSqBihx/JyP/e+S+IKB98etg1XDQiLAxksLfcShnwi1VReGeOT9NI43hLHbknosKp/1CCLn9Zgcs8mg==}
+    peerDependencies:
+      '@vitest/browser': 5.0.5
+      vitest: 5.0.5
+    peerDependenciesMeta:
+      '@vitest/browser':
+        optional: true
+
+  '@vitest/istanbul-lib-coverage@1.0.2':
+    resolution: {integrity: sha512-9J/JMwOf9AoJhAywhrn7ScKTL38hsWQP/qPG60OtaAFcQ5OXPwKsxZFlbnuCKmZ61m8/lGgHYnFpdyQZUvG/iA==}
+    engines: {node: '>=22'}
+
+  '@vitest/istanbul-lib-report@1.0.2':
+    resolution: {integrity: sha512-gUsfXZJbzPamoIY5TvHFiMMoXESBrUMo+xqaj+rYrWI69+EnvRlYBlP96ZnHPY4vX8kyUpgAnFUCg5wZG/HkDQ==}
+    engines: {node: '>=22'}
+
   '@vitest/mocker@5.0.5':
     resolution: {integrity: sha512-xLL3lkDegJZw+MGoGaCCsFayDZthGgpAtr3Vziyfc4p7xH89K7KRPcRBBh/kEYm0Aqkt5DtTmkYpBtRV/FrHZg==}
     peerDependencies:
@@ -1148,6 +1216,9 @@ packages:
   assertion-error@2.0.1:
     resolution: {integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==}
     engines: {node: '>=12'}
+
+  ast-v8-to-istanbul@1.1.1:
+    resolution: {integrity: sha512-QmzOa8xpnVjk2botMMjRTxzL7EpsIvZ7sViopWNNJRDrBD5M+ayjPn7zkqwlY5YF7Wrn1nBHZIhZh2AaeEPeXg==}
 
   asynckit@0.4.0:
     resolution: {integrity: sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==}
@@ -1613,6 +1684,9 @@ packages:
   js-tiktoken@1.0.21:
     resolution: {integrity: sha512-biOj/6M5qdgx5TKjDnFT1ymSpM5tbd3ylwDtrQvFQSu0Z7bBYko2dF+W/aUkXUPuk6IVpRxk/3Q2sHOzGlS36g==}
 
+  js-tokens@10.0.3:
+    resolution: {integrity: sha512-hnxC4JqFGFv1VxK/R5b7j+0IrrwQlaGkMk/QDe6Ft3J58/5EPrsIMuvjwoxGwtemG98IKH0XtgE1nBOxfImggA==}
+
   json-schema-traverse@0.4.1:
     resolution: {integrity: sha512-xbbCH5dCYU5T8LcEhhuh7HJ88HXuW3qsI3Y0zOZFKfZEHcpWiHU/Jxzk629Brsab/mMiHQti9wMP+845RPe3Vg==}
 
@@ -1744,6 +1818,9 @@ packages:
 
   magic-string@1.4.5:
     resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
+
+  magicast@0.5.5:
+    resolution: {integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==}
 
   math-intrinsics@1.1.0:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
@@ -2108,6 +2185,10 @@ packages:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
 
+  tinyrainbow@3.2.1:
+    resolution: {integrity: sha512-r3yUlyWK2Y942xGPwo7OOb0Qsb6/XtFfcyZxbCbvHjhg5BsyjbWwaWIrubnOprzT22aJQo5JgC4ChRlg6AscgA==}
+    engines: {node: '>=14.0.0'}
+
   to-buffer@1.2.2:
     resolution: {integrity: sha512-db0E3UJjcFhpDhAF4tLo03oli3pwl3dbnzXOUIlRKrp+ldk/VUxzpWYZENsw2SZiuBjHAk7DfB0VU7NKdpb6sw==}
     engines: {node: '>= 0.4'}
@@ -2332,6 +2413,21 @@ snapshots:
   '@ai-sdk/provider@4.0.40':
     dependencies:
       json-schema: 0.4.0
+
+  '@babel/helper-string-parser@7.29.20': {}
+
+  '@babel/helper-validator-identifier@7.29.20': {}
+
+  '@babel/parser@7.29.20':
+    dependencies:
+      '@babel/types': 7.29.20
+
+  '@babel/types@7.29.20':
+    dependencies:
+      '@babel/helper-string-parser': 7.29.20
+      '@babel/helper-validator-identifier': 7.29.20
+
+  '@bcoe/v8-coverage@1.0.2': {}
 
   '@cacheable/memory@2.2.0':
     dependencies:
@@ -3043,6 +3139,24 @@ snapshots:
 
   '@vercel/oidc@3.2.0': {}
 
+  '@vitest/coverage-v8@5.0.5(vitest@5.0.5)':
+    dependencies:
+      '@bcoe/v8-coverage': 1.0.2
+      '@vitest/istanbul-lib-coverage': 1.0.2
+      '@vitest/istanbul-lib-report': 1.0.2
+      ast-v8-to-istanbul: 1.1.1
+      magicast: 0.5.5
+      obug: 3.0.0
+      std-env: 4.3.0
+      tinyrainbow: 3.2.1
+      vitest: 5.0.5(@types/node@24.19.2)(@vitest/coverage-v8@5.0.5)(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(yaml@2.9.1))
+
+  '@vitest/istanbul-lib-coverage@1.0.2': {}
+
+  '@vitest/istanbul-lib-report@1.0.2':
+    dependencies:
+      '@vitest/istanbul-lib-coverage': 1.0.2
+
   '@vitest/mocker@5.0.5(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
@@ -3111,6 +3225,12 @@ snapshots:
       require-from-string: 2.0.2
 
   assertion-error@2.0.1: {}
+
+  ast-v8-to-istanbul@1.1.1:
+    dependencies:
+      '@jridgewell/trace-mapping': 0.3.31
+      estree-walker: 3.0.3
+      js-tokens: 10.0.3
 
   asynckit@0.4.0: {}
 
@@ -3614,6 +3734,8 @@ snapshots:
     dependencies:
       base64-js: 1.5.1
 
+  js-tokens@10.0.3: {}
+
   json-schema-traverse@0.4.1: {}
 
   json-schema-traverse@1.0.0: {}
@@ -3704,6 +3826,12 @@ snapshots:
   magic-string@1.4.5:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
+
+  magicast@0.5.5:
+    dependencies:
+      '@babel/parser': 7.29.20
+      '@babel/types': 7.29.20
+      source-map-js: 1.3.0
 
   math-intrinsics@1.1.0: {}
 
@@ -4039,6 +4167,8 @@ snapshots:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
 
+  tinyrainbow@3.2.1: {}
+
   to-buffer@1.2.2:
     dependencies:
       isarray: 2.0.5
@@ -4108,7 +4238,7 @@ snapshots:
       fsevents: 2.3.3
       yaml: 2.9.1
 
-  vitest@5.0.5(@types/node@24.19.2)(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(yaml@2.9.1)):
+  vitest@5.0.5(@types/node@24.19.2)(@vitest/coverage-v8@5.0.5)(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.0.5(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(yaml@2.9.1))
@@ -4126,6 +4256,7 @@ snapshots:
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 24.19.2
+      '@vitest/coverage-v8': 5.0.5(vitest@5.0.5)
     transitivePeerDependencies:
       - msw
 

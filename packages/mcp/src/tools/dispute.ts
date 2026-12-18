@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PactTermsSchema } from "@pactwright/core";
+import { PactTermsSchema } from "@pactwright-kit/core";
 import type { ToolDefinition } from "../tool.ts";
 
 const evidence = z.object({

@@ -1,6 +1,6 @@
 /** v1: keep the latest usage voucher; call close_meter. ROADMAP P7-03. */
 import { Keypair } from "@stellar/stellar-base";
-import { usageMessage, type UsageVoucher } from "@pactwright/core";
+import { usageMessage, type UsageVoucher } from "@pactwright-kit/core";
 
 export interface StoredMeterVoucher {
   pactId: string;

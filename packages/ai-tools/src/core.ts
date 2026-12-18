@@ -1,10 +1,10 @@
 /**
  * Pactwright's buyer tools for agent frameworks (ROADMAP K-29). Each adapter wraps the same definitions
- * the MCP server serves (`@pactwright/mcp`), so a tool behaves the same in Claude Desktop, the Vercel AI
+ * the MCP server serves (`@pactwright-kit/mcp`), so a tool behaves the same in Claude Desktop, the Vercel AI
  * SDK, LangChain.js and the OpenAI Agents SDK, and a fix lands in all of them at once.
  */
-import type { Pactwright } from "@pactwright/agent";
-import { tools as mcpTools, type ToolContext, type ToolDefinition } from "@pactwright/mcp";
+import type { Pactwright } from "@pactwright-kit/agent";
+import { tools as mcpTools, type ToolContext, type ToolDefinition } from "@pactwright-kit/mcp";
 
 export type PactwrightToolName = "pactwright_find_sellers" | "pactwright_buy" | "pactwright_get_pact" | "pactwright_dispute" | "pactwright_get_certificate";
 

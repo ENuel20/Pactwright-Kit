@@ -1,5 +1,5 @@
 {
-  "name": "@pactwright/adapters",
+  "name": "@pactwright-kit/adapters",
   "version": "0.2.0",
   "type": "module",
   "license": "Apache-2.0",
@@ -15,11 +15,15 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@pactwright/core": "workspace:*",
+    "@pactwright-kit/core": "workspace:*",
     "@stellar/stellar-base": "^15.0.0",
-    "@witness/core": "workspace:*"
+    "@pactwright-kit/witness-core": "workspace:*"
   },
   "files": [
     "dist"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }

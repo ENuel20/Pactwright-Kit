@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { runAgentBuyer } from "../src/index.ts";
-import { Keypair } from "@pactwright/core";
+import { Keypair } from "@pactwright-kit/core";
 import { encodePaymentRequiredHeader } from "@x402/core/http";
 
 describe("examples/agent-node", () => {

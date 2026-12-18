@@ -1,6 +1,6 @@
 # agent-node example
 
-Smallest working autonomous buyer using `@pactwright/agent` (ROADMAP K-15).
+Smallest working autonomous buyer using `@pactwright-kit/agent` (ROADMAP K-15).
 
 Initiates an automated pact purchase against a seller endpoint, generates deterministic nonces and `pact_id`, sends payment credentials, verifies the returned `X-Pactwright-Delivery` receipt, and tracks the pact lifecycle.
 
@@ -9,7 +9,7 @@ Initiates an automated pact purchase against a seller endpoint, generates determ
 1. An agent account funded with testnet USDC.
    - You can create and fund an agent account using the CLI:
      ```bash
-     pnpm --filter @pactwright/cli run pactwright agent-create --sponsor-secret <sponsor-secret>
+     pnpm --filter @pactwright-kit/cli run pactwright agent-create --sponsor-secret <sponsor-secret>
      ```
 
 ## Configuration
@@ -29,7 +29,7 @@ FACILITATOR_URL=https://testnet.facilitator.stellar.org
 2. Run the agent:
 
 ```bash
-pnpm --filter @pactwright/example-agent-node run start
+pnpm --filter @pactwright-kit/example-agent-node run start
 ```
 
 Or directly:

@@ -1,5 +1,5 @@
 {
-  "name": "@pactwright/seller",
+  "name": "@pactwright-kit/seller",
   "version": "0.2.0",
   "type": "module",
   "license": "Apache-2.0",
@@ -15,9 +15,9 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@accensa/sdk": "workspace:*",
-    "@pactwright/contracts-client": "workspace:*",
-    "@pactwright/core": "workspace:*",
+    "@pactwright-kit/accensa-sdk": "workspace:*",
+    "@pactwright-kit/contracts-client": "workspace:*",
+    "@pactwright-kit/core": "workspace:*",
     "@stellar/stellar-base": "^15.0.0",
     "@stellar/stellar-sdk": "^16.4.1",
     "@x402/core": "2.28.0"
@@ -41,5 +41,9 @@
   },
   "files": [
     "dist"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }

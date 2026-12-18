@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { Keypair } from "@stellar/stellar-base";
-import { usageMessage } from "@pactwright/core";
+import { usageMessage } from "@pactwright-kit/core";
 import { createMeterHook } from "../src/hooks/meter.ts";
 
 describe("MeterHook (P7-03)", () => {

@@ -1,7 +1,7 @@
 /**
  * Generic fetch retry wrapper with exponential backoff (#123).
  *
- * `@accensa/sdk` reports settlements to the merchant's indexer over HTTP, and
+ * `@pactwright-kit/accensa-sdk` reports settlements to the merchant's indexer over HTTP, and
  * the same shape of problem — a transient 5xx or a dropped connection should
  * not be treated the same as a request that is simply wrong — applies to any
  * Horizon or Soroban RPC call a consumer of this SDK makes. This is exported

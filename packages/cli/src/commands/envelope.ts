@@ -19,7 +19,7 @@ import {
   sha256Hex,
   signingPayload,
   type VerificationEnvelope,
-} from "@witness/core";
+} from "@pactwright-kit/witness-core";
 
 export interface EnvelopeCommandOptions {
   fetchImpl?: typeof fetch;

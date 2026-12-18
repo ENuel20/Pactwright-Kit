@@ -1,5 +1,5 @@
 import type { Keypair } from "@stellar/stellar-base";
-import { startMeterLoop, type MeterLoop, type SignedUsageVoucher } from "@pactwright/agent";
+import { startMeterLoop, type MeterLoop, type SignedUsageVoucher } from "@pactwright-kit/agent";
 
 export interface MeteredClientSession {
   loop: MeterLoop;

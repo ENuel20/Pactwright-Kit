@@ -12,11 +12,33 @@ import { canary } from "./commands/canary.ts";
 
 export { verify, type VerifyCommandOptions } from "./commands/verify.ts";
 export { pact, type PactCommandOptions } from "./commands/pact.ts";
-export { envelope, checkEnvelope, verifierAddress, type EnvelopeCommandOptions, type EnvelopeCheckLine } from "./commands/envelope.ts";
+export {
+  envelope,
+  checkEnvelope,
+  verifierAddress,
+  type EnvelopeCommandOptions,
+  type EnvelopeCheckLine,
+} from "./commands/envelope.ts";
 export { agentCreate, type AgentCreateCommandOptions } from "./commands/agent-create.ts";
 export { agentTopup, type AgentTopupCommandOptions } from "./commands/agent-topup.ts";
-export { canary, runCanary, canaryEnv, reportToStudio, CANARY_STAGES, type CanaryResult, type CanaryDeps, type CanaryStage } from "./commands/canary.ts";
-export { demo, readOffer, checkReceipt, DEFAULT_DEMO_SELLER, type DemoCommandOptions, type DemoOffer } from "./commands/demo.ts";
+export {
+  canary,
+  runCanary,
+  canaryEnv,
+  reportToStudio,
+  CANARY_STAGES,
+  type CanaryResult,
+  type CanaryDeps,
+  type CanaryStage,
+} from "./commands/canary.ts";
+export {
+  demo,
+  readOffer,
+  checkReceipt,
+  DEFAULT_DEMO_SELLER,
+  type DemoCommandOptions,
+  type DemoOffer,
+} from "./commands/demo.ts";
 
 export const VERSION = "0.2.0";
 
@@ -43,6 +65,7 @@ Commands:
   canary        Buy, publish evidence, get a verdict and report it to Studio (scheduled)
 
 Options:
+  --json         Print a single JSON object to stdout (pact, verify)
   --help, -h     Show help
   --version, -v  Show version number`);
 }
@@ -57,7 +80,11 @@ function isDirectExecution(): boolean {
     const realEntry = realpathSync(process.argv[1]);
     const realUrl = pathToFileURL(realEntry).href;
     const currentUrl = import.meta.url;
-    return currentUrl === realUrl || currentUrl.replace(/\.ts$/, ".js") === realUrl || realUrl.replace(/\.ts$/, ".js") === currentUrl;
+    return (
+      currentUrl === realUrl ||
+      currentUrl.replace(/\.ts$/, ".js") === realUrl ||
+      realUrl.replace(/\.ts$/, ".js") === currentUrl
+    );
   } catch {
     return import.meta.url === `file://${process.argv[1]}`;
   }
@@ -87,7 +114,11 @@ if (isDirectExecution()) {
     await command(cmdArgs);
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
-    console.error(msg);
+    if (cmdArgs.includes("--json")) {
+      console.log(JSON.stringify({ error: msg }));
+    } else {
+      console.error(msg);
+    }
     process.exit(1);
   }
 }

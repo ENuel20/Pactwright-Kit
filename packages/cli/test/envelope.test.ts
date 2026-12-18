@@ -10,7 +10,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Keypair } from "@stellar/stellar-base";
-import { envelopeBytes, sha256Hex, signEnvelope, type UnsignedEnvelope, type VerificationEnvelope } from "@witness/core";
+import { envelopeBytes, sha256Hex, signEnvelope, type UnsignedEnvelope, type VerificationEnvelope } from "@pactwright-kit/witness-core";
 import { checkEnvelope, envelope, verifierAddress } from "../src/index.ts";
 
 const FIXTURE = join(dirname(fileURLToPath(import.meta.url)), "fixtures", "envelope-testnet-2026-11-03.json");

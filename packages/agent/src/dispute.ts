@@ -4,8 +4,8 @@
  * can load from its evidence bucket. It answers with a signed envelope, never an on-chain attestation;
  * the seller's refund hook acts on it inside the refund window.
  */
-import { VerdictExistsError, type VerdictEvidence, type VerdictOutput } from "@pactwright/adapters";
-import type { PactTerms } from "@pactwright/core";
+import { VerdictExistsError, type VerdictEvidence, type VerdictOutput } from "@pactwright-kit/adapters";
+import type { PactTerms } from "@pactwright-kit/core";
 import type { PactwrightConfig } from "./client.ts";
 
 export interface DisputeInput {

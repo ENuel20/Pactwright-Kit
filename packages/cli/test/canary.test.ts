@@ -8,10 +8,10 @@ import { Keypair } from "@stellar/stellar-base";
 import { encodePaymentSignatureHeader } from "@x402/core/http";
 import type { FacilitatorClient } from "@x402/core/server";
 import type { PaymentPayload } from "@x402/core/types";
-import { createPactwright } from "@pactwright/agent";
-import { DiscoveryBazaar, GateManual, ReputationIdentity, VerifierWitness, WalletKeypair } from "@pactwright/adapters";
-import { Keypair as WKeypair } from "@pactwright/core";
-import { clearTerminalPacts } from "@pactwright/seller";
+import { createPactwright } from "@pactwright-kit/agent";
+import { DiscoveryBazaar, GateManual, ReputationIdentity, VerifierWitness, WalletKeypair } from "@pactwright-kit/adapters";
+import { Keypair as WKeypair } from "@pactwright-kit/core";
+import { clearTerminalPacts } from "@pactwright-kit/seller";
 import { createDemoSeller } from "../../../services/demo-seller/src/app.ts";
 import { createApp, MemoryVerdictStore, runPipeline } from "../../../services/verifier/src/index.ts";
 import { clearIssuedAttestations } from "../../../services/verifier/src/sign.ts";
@@ -127,7 +127,7 @@ describe("runCanary", () => {
 
   it("fails at verdict when the verifier signs nothing, and when it denies", async () => {
     const a = world();
-    const none = await runCanary(SELLER_URL, { ...a.deps, requestVerdict: async () => { throw new (await import("@pactwright/adapters")).NoVerdictError("model_refusal"); } });
+    const none = await runCanary(SELLER_URL, { ...a.deps, requestVerdict: async () => { throw new (await import("@pactwright-kit/adapters")).NoVerdictError("model_refusal"); } });
     expect(none).toMatchObject({ ok: false, failedAt: "verdict", error: "no verdict: model_refusal" });
     const b = world();
     const deny = await runCanary(SELLER_URL, { ...b.deps, requestVerdict: async () => ({ verdict: "DENY", amount: "0", envelopeRef: "verdict-v1 sha256=" + "aa".repeat(32) }) });

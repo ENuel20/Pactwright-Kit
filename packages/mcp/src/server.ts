@@ -4,7 +4,7 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
-import type { Pactwright } from "@pactwright/agent";
+import type { Pactwright } from "@pactwright-kit/agent";
 import { tools } from "./index.ts";
 import type { ToolContext } from "./tool.ts";
 

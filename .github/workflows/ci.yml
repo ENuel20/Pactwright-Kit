@@ -34,7 +34,49 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build
-      - run: pnpm test
+      - run: pnpm test:coverage
+      # The suite runs once, under coverage, so the floors in vitest.config.ts are what fail the job.
+      # This step only makes the per-package numbers readable in the run's Summary tab (#147).
+      - name: Coverage per package
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import collections, json, os, sys
+          path = "coverage/coverage-summary.json"
+          print("## Test coverage per package\n")
+          if not os.path.exists(path):
+              print("`pnpm test:coverage` produced no report, so there is nothing to tabulate.")
+              sys.exit(0)
+          report = json.load(open(path))
+          keys = ("lines", "statements", "functions", "branches")
+          groups = collections.defaultdict(lambda: {k: [0, 0] for k in keys})
+
+          def group(name):
+              parts = name.split("/")
+              return "/".join(parts[:2]) if len(parts) > 1 else name
+
+          for file, totals in report.items():
+              if file == "total":
+                  continue
+              rel = os.path.relpath(file, os.getcwd()).replace(os.sep, "/")
+              for key in keys:
+                  groups[group(rel)][key][0] += totals[key]["covered"]
+                  groups[group(rel)][key][1] += totals[key]["total"]
+
+          def pct(covered, total):
+              return 100.0 if not total else 100.0 * covered / total
+
+          print("| Package | Source lines | " + " | ".join(k.capitalize() for k in keys) + " |")
+          print("| --- | ---: | ---: | ---: | ---: | ---: |")
+          for name in sorted(groups):
+              g = groups[name]
+              cells = " | ".join(f"{pct(g[k][0], g[k][1]):.1f}%" for k in keys)
+              print(f"| {name} | {g['lines'][1]} | {cells} |")
+          t = report["total"]
+          print("| **workspace** | " + str(t["lines"]["total"]) + " | "
+                + " | ".join(f"**{t[k]['pct']:.1f}%**" for k in keys) + " |")
+          print("\nFloors are set per package in `vitest.config.ts` (`test.coverage.thresholds`).")
+          PY
 
   # The self-hosting image (services/verifier/Dockerfile): build it on every PR so a missing file
   # in the Docker context fails here instead of for whoever deploys it.

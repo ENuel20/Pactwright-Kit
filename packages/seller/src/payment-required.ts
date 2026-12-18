@@ -9,7 +9,7 @@
  * Amounts are in the token's smallest unit and `asset` is the token contract, as x402 requires.
  */
 import type { PaymentRequired, PaymentRequirements } from "@x402/core/types";
-import { PactwrightExtraSchema, toStroops } from "@pactwright/core";
+import { PactwrightExtraSchema, toStroops } from "@pactwright-kit/core";
 import { type PactRouteOptions, type ResolvedSellerConfig, resolveDeadlines } from "./pact.ts";
 
 export type { PaymentRequired };

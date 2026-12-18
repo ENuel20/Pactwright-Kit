@@ -1,17 +1,17 @@
 {
-  "name": "@pactwright/e2e-testnet",
+  "name": "@pactwright-kit/e2e-testnet",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
   "dependencies": {
-    "@pactwright/contracts-client": "workspace:*",
-    "@pactwright/core": "workspace:*",
-    "@pactwright/seller": "workspace:*",
-    "@pactwright/verifier": "workspace:*",
+    "@pactwright-kit/contracts-client": "workspace:*",
+    "@pactwright-kit/core": "workspace:*",
+    "@pactwright-kit/seller": "workspace:*",
+    "@pactwright-kit/verifier": "workspace:*",
     "@stellar/stellar-sdk": "^16.4.1",
-    "@pactwright/agent": "workspace:*",
-    "@pactwright/adapters": "workspace:*",
+    "@pactwright-kit/agent": "workspace:*",
+    "@pactwright-kit/adapters": "workspace:*",
     "express": "^5.1.0"
   },
   "devDependencies": {

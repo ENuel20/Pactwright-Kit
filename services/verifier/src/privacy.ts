@@ -1,5 +1,5 @@
 /** v1: evidence retention limits and redaction hook. ROADMAP P7-09, FR-V10. */
-import type { PactTerms } from "@pactwright/core";
+import type { PactTerms } from "@pactwright-kit/core";
 import type { VerdictStore } from "./store.ts";
 
 export interface RedactionRule {

@@ -1,5 +1,5 @@
 {
-  "name": "@pactwright/verifier",
+  "name": "@pactwright-kit/verifier",
   "version": "0.2.0",
   "type": "module",
   "license": "Apache-2.0",
@@ -17,10 +17,10 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.5",
-    "@pactwright/contracts-client": "workspace:*",
-    "@pactwright/core": "workspace:*",
+    "@pactwright-kit/contracts-client": "workspace:*",
+    "@pactwright-kit/core": "workspace:*",
     "@stellar/stellar-base": "^15.0.0",
-    "@witness/core": "workspace:*",
+    "@pactwright-kit/witness-core": "workspace:*",
     "hono": "^4.13.23",
     "pg": "^8.23.1",
     "zod": "^4.1.0"
@@ -31,5 +31,9 @@
   },
   "files": [
     "dist"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }

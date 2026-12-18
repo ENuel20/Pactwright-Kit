@@ -1,0 +1,2524 @@
+[
+  {
+    "id": "allow_full_0",
+    "description": "allow full 0",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 0
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 10
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_full_1",
+    "description": "allow full 1",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 0
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 10
+        },
+        {
+          "day": "2026-01-12",
+          "users": 3,
+          "revenue": 20
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_full_2",
+    "description": "allow full 2",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 0
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 10
+        },
+        {
+          "day": "2026-01-12",
+          "users": 3,
+          "revenue": 20
+        },
+        {
+          "day": "2026-01-13",
+          "users": 4,
+          "revenue": 30
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_full_3",
+    "description": "allow full 3",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 0
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 10
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_full_4",
+    "description": "allow full 4",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 0
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 10
+        },
+        {
+          "day": "2026-01-12",
+          "users": 3,
+          "revenue": 20
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_full_5",
+    "description": "allow full 5",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 0
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 10
+        },
+        {
+          "day": "2026-01-12",
+          "users": 3,
+          "revenue": 20
+        },
+        {
+          "day": "2026-01-13",
+          "users": 4,
+          "revenue": 30
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_full_6",
+    "description": "allow full 6",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 0
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 10
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_full_7",
+    "description": "allow full 7",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 0
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 10
+        },
+        {
+          "day": "2026-01-12",
+          "users": 3,
+          "revenue": 20
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_full_8",
+    "description": "allow full 8",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 0
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 10
+        },
+        {
+          "day": "2026-01-12",
+          "users": 3,
+          "revenue": 20
+        },
+        {
+          "day": "2026-01-13",
+          "users": 4,
+          "revenue": 30
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_full_9",
+    "description": "allow full 9",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 0
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 10
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_full_10",
+    "description": "allow full 10",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 0
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 10
+        },
+        {
+          "day": "2026-01-12",
+          "users": 3,
+          "revenue": 20
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_full_11",
+    "description": "allow full 11",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 0
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 10
+        },
+        {
+          "day": "2026-01-12",
+          "users": 3,
+          "revenue": 20
+        },
+        {
+          "day": "2026-01-13",
+          "users": 4,
+          "revenue": 30
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_full_12",
+    "description": "allow full 12",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 0
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 10
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_full_13",
+    "description": "allow full 13",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 0
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 10
+        },
+        {
+          "day": "2026-01-12",
+          "users": 3,
+          "revenue": 20
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "allow_full_14",
+    "description": "allow full 14",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 0
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 10
+        },
+        {
+          "day": "2026-01-12",
+          "users": 3,
+          "revenue": 20
+        },
+        {
+          "day": "2026-01-13",
+          "users": 4,
+          "revenue": 30
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000"
+    }
+  },
+  {
+    "id": "deny_missing_col_0",
+    "description": "deny missing col 0",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue",
+        "extra0"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_missing_col_1",
+    "description": "deny missing col 1",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue",
+        "extra1"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_missing_col_2",
+    "description": "deny missing col 2",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue",
+        "extra2"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_missing_col_3",
+    "description": "deny missing col 3",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue",
+        "extra3"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_missing_col_4",
+    "description": "deny missing col 4",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue",
+        "extra4"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_missing_col_5",
+    "description": "deny missing col 5",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue",
+        "extra5"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_min_rows_0",
+    "description": "deny min rows 0",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 5,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_min_rows_1",
+    "description": "deny min rows 1",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 6,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_min_rows_2",
+    "description": "deny min rows 2",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 7,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_min_rows_3",
+    "description": "deny min rows 3",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 8,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_min_rows_4",
+    "description": "deny min rows 4",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 9,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_min_rows_5",
+    "description": "deny min rows 5",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 10,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_max_rows_0",
+    "description": "deny max rows 0",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 1,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        },
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        },
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_max_rows_1",
+    "description": "deny max rows 1",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 1,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        },
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        },
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_max_rows_2",
+    "description": "deny max rows 2",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 1,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        },
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        },
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_max_rows_3",
+    "description": "deny max rows 3",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 1,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        },
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        },
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_max_rows_4",
+    "description": "deny max rows 4",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 1,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        },
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        },
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_max_rows_5",
+    "description": "deny max rows 5",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 1,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        },
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        },
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": 1
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_null_ratio_0",
+    "description": "deny null ratio 0",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": null
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 2
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_null_ratio_1",
+    "description": "deny null ratio 1",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": null
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 2
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_null_ratio_2",
+    "description": "deny null ratio 2",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": null
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 2
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_null_ratio_3",
+    "description": "deny null ratio 3",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": null
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 2
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_null_ratio_4",
+    "description": "deny null ratio 4",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": null
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 2
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_null_ratio_5",
+    "description": "deny null ratio 5",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 1,
+          "revenue": null
+        },
+        {
+          "day": "2026-01-11",
+          "users": 2,
+          "revenue": 2
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_stale_0",
+    "description": "deny stale 0",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2025-01-01T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_stale_1",
+    "description": "deny stale 1",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2025-02-01T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_stale_2",
+    "description": "deny stale 2",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2025-03-01T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_stale_3",
+    "description": "deny stale 3",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2025-04-01T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_stale_4",
+    "description": "deny stale 4",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2025-05-01T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_future_0",
+    "description": "deny future 0",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-02-01T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_future_1",
+    "description": "deny future 1",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-03-01T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_future_2",
+    "description": "deny future 2",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-04-01T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_future_3",
+    "description": "deny future 3",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-05-01T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_future_4",
+    "description": "deny future 4",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-06-01T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_refusal_0",
+    "description": "deny refusal 0",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": true,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": []
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_refusal_1",
+    "description": "deny refusal 1",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": true,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": []
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_refusal_2",
+    "description": "deny refusal 2",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": true,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": []
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_refusal_3",
+    "description": "deny refusal 3",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": true,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day",
+        "users",
+        "revenue"
+      ],
+      "rows": []
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_invalid_cols_0",
+    "description": "deny invalid cols 0",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_invalid_cols_1",
+    "description": "deny invalid cols 1",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_invalid_cols_2",
+    "description": "deny invalid cols 2",
+    "condition": {
+      "kind": "sql-analytics-result",
+      "requiredColumns": [
+        "day",
+        "users"
+      ],
+      "minRows": 2,
+      "maxRows": 4,
+      "maxNullRatio": 0.25,
+      "minTimestamp": "2026-01-01T00:00:00.000Z",
+      "maxTimestamp": "2026-01-31T23:59:59.000Z"
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "",
+      "latestTimestamp": "2026-01-15T00:00:00.000Z",
+      "columns": [
+        "day"
+      ],
+      "rows": [
+        {
+          "day": "2026-01-10",
+          "users": 10,
+          "revenue": 100
+        },
+        {
+          "day": "2026-01-11",
+          "users": 20,
+          "revenue": 200
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  }
+]

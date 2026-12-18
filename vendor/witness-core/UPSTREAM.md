@@ -1,4 +1,4 @@
-# Vendored @witness/core
+# Vendored @pactwright-kit/witness-core
 
 | | |
 |---|---|
@@ -10,4 +10,4 @@
 
 Update by re-copying `packages/core/{src,test}` from a newer upstream commit, recording it
 here, and running `pnpm test`. Do not edit files under `src/` or `test/`; Pactwright-specific
-code belongs in `@pactwright/*`. Switch to a published package if one appears (ROADMAP P9-07).
+code belongs in `@pactwright-kit/*`. Switch to a published package if one appears (ROADMAP P9-07).

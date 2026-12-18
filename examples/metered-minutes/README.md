@@ -14,7 +14,7 @@ This example demonstrates pay-per-minute streaming usage vouchers in Pactwright,
 
 ```bash
 # Run standalone demo
-pnpm --filter @pactwright/example-metered-minutes start
+pnpm --filter @pactwright-kit/example-metered-minutes start
 ```
 
 ## Credits

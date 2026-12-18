@@ -10,9 +10,9 @@
  * dependencies are rewritten to the URL of the sibling tarball, and the copy is packed. Nothing in the repo
  * is modified.
  *
- * The two vendored packages (`@witness/core`, `@accensa/sdk`) are packed too, under their own names and
- * with their own LICENSE and NOTICE, because `@pactwright/seller`, `cli` and `adapters` depend on them and
- * neither is on npm. Their source is not changed: `@witness/core` is compiled to JavaScript in staging,
+ * The two vendored packages (`@pactwright-kit/witness-core`, `@pactwright-kit/accensa-sdk`) are packed too, under their own names and
+ * with their own LICENSE and NOTICE, because `@pactwright-kit/seller`, `cli` and `adapters` depend on them and
+ * neither is on npm. Their source is not changed: `@pactwright-kit/witness-core` is compiled to JavaScript in staging,
  * since Node will not strip types from a file under `node_modules`.
  */
 import { execFileSync } from "node:child_process";

@@ -7,15 +7,15 @@ import {
   type Pact,
   type PactwrightConfig,
   type PaymentProvider,
-} from "@pactwright/agent";
+} from "@pactwright-kit/agent";
 import {
   DiscoveryBazaar,
   GateManual,
   ReputationIdentity,
   VerifierWitness,
   WalletKeypair,
-} from "@pactwright/adapters";
-import { Keypair, loadNetworkConfig, type NetworkConfig } from "@pactwright/core";
+} from "@pactwright-kit/adapters";
+import { Keypair, loadNetworkConfig, type NetworkConfig } from "@pactwright-kit/core";
 
 export async function runAgentBuyer(options?: {
   agentKey?: Keypair;

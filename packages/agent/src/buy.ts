@@ -2,8 +2,8 @@
  * Buy over x402 (ROADMAP K-08, K-09): request → 402 → check the seller's terms → pay → retry →
  * response body + delivery receipt + the settled payment's transaction.
  */
-import { conditionHash, nonceFromIdempotencyKey, pactBindingContract, pactId, toStroops, type PactTerms } from "@pactwright/core";
-import type { RankedListing } from "@pactwright/adapters";
+import { conditionHash, nonceFromIdempotencyKey, pactBindingContract, pactId, toStroops, type PactTerms } from "@pactwright-kit/core";
+import type { RankedListing } from "@pactwright-kit/adapters";
 import { x402Client, x402HTTPClient } from "@x402/core/client";
 import type { PaymentRequired, PaymentRequirements } from "@x402/core/types";
 import type { PactwrightConfig } from "./client.ts";

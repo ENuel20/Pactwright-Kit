@@ -12,7 +12,7 @@
  * is reported as failed. Nothing is retried silently.
  */
 import { createHash } from "node:crypto";
-import { createPactwright, type Pact } from "@pactwright/agent";
+import { createPactwright, type Pact } from "@pactwright-kit/agent";
 import {
   DiscoveryBazaar,
   GateManual,
@@ -22,7 +22,7 @@ import {
   VerifierWitness,
   WalletKeypair,
   type VerdictOutput,
-} from "@pactwright/adapters";
+} from "@pactwright-kit/adapters";
 import { Asset, Horizon, Keypair, Networks, Operation, TransactionBuilder } from "@stellar/stellar-sdk";
 import { checkReceipt, DEFAULT_DEMO_SELLER, readOffer, type DemoOffer } from "./demo.ts";
 

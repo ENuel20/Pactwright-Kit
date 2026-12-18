@@ -1,0 +1,3399 @@
+[
+  {
+    "id": "allow_full_0_0",
+    "description": "allow full 0 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "name": "Ada",
+        "email": "ada@example.com",
+        "amount": 12.5
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_0_1",
+    "description": "allow full 0 1",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "name": "Ada",
+        "email": "ada@example.com",
+        "amount": 12.5
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_0_2",
+    "description": "allow full 0 2",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "name": "Ada",
+        "email": "ada@example.com",
+        "amount": 12.5
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_0_3",
+    "description": "allow full 0 3",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "name": "Ada",
+        "email": "ada@example.com",
+        "amount": 12.5
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_1_0",
+    "description": "allow full 1 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "invoice_id": "INV-1",
+        "vendor": "Acme",
+        "total": 99.95,
+        "date": "2026-01-01"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_1_1",
+    "description": "allow full 1 1",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "invoice_id": "INV-1",
+        "vendor": "Acme",
+        "total": 99.95,
+        "date": "2026-01-01"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_1_2",
+    "description": "allow full 1 2",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "invoice_id": "INV-1",
+        "vendor": "Acme",
+        "total": 99.95,
+        "date": "2026-01-01"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_1_3",
+    "description": "allow full 1 3",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "invoice_id": "INV-1",
+        "vendor": "Acme",
+        "total": 99.95,
+        "date": "2026-01-01"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_2_0",
+    "description": "allow full 2 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "title": "Book",
+        "author": "A",
+        "isbn": "123",
+        "year": 2020,
+        "publisher": "P"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_2_1",
+    "description": "allow full 2 1",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "title": "Book",
+        "author": "A",
+        "isbn": "123",
+        "year": 2020,
+        "publisher": "P"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_2_2",
+    "description": "allow full 2 2",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "title": "Book",
+        "author": "A",
+        "isbn": "123",
+        "year": 2020,
+        "publisher": "P"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_2_3",
+    "description": "allow full 2 3",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "title": "Book",
+        "author": "A",
+        "isbn": "123",
+        "year": 2020,
+        "publisher": "P"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_3_0",
+    "description": "allow full 3 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "sku": "SKU1",
+        "price": 3.5,
+        "qty": 2,
+        "warehouse": "W1"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_3_1",
+    "description": "allow full 3 1",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "sku": "SKU1",
+        "price": 3.5,
+        "qty": 2,
+        "warehouse": "W1"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_3_2",
+    "description": "allow full 3 2",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "sku": "SKU1",
+        "price": 3.5,
+        "qty": 2,
+        "warehouse": "W1"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_3_3",
+    "description": "allow full 3 3",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "sku": "SKU1",
+        "price": 3.5,
+        "qty": 2,
+        "warehouse": "W1"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_4_0",
+    "description": "allow full 4 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "ticker": "ACME",
+        "price": 3.5,
+        "volume": 1000,
+        "change": 1.2
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_4_1",
+    "description": "allow full 4 1",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "ticker": "ACME",
+        "price": 3.5,
+        "volume": 1000,
+        "change": 1.2
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_4_2",
+    "description": "allow full 4 2",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "ticker": "ACME",
+        "price": 3.5,
+        "volume": 1000,
+        "change": 1.2
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_4_3",
+    "description": "allow full 4 3",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "ok",
+      "extracted": {
+        "ticker": "ACME",
+        "price": 3.5,
+        "volume": 1000,
+        "change": 1.2
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_partial_0_1_0",
+    "description": "allow partial 0 1 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "name": "Ada"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "3333333",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_0_1_0.25",
+    "description": "allow partial 0 1 0.25",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.25
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "name": "Ada"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "3333333",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_0_2_0",
+    "description": "allow partial 0 2 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "name": "Ada",
+        "email": "ada@example.com"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "6666666",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_0_2_0.25",
+    "description": "allow partial 0 2 0.25",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.25
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "name": "Ada",
+        "email": "ada@example.com"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "6666666",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_0_2_0.5",
+    "description": "allow partial 0 2 0.5",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "name": "Ada",
+        "email": "ada@example.com"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "6666666",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_1_1_0",
+    "description": "allow partial 1 1 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "invoice_id": "INV-1"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "2500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_1_1_0.25",
+    "description": "allow partial 1 1 0.25",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.25
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "invoice_id": "INV-1"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "2500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_1_2_0",
+    "description": "allow partial 1 2 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "invoice_id": "INV-1",
+        "vendor": "Acme"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_1_2_0.25",
+    "description": "allow partial 1 2 0.25",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.25
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "invoice_id": "INV-1",
+        "vendor": "Acme"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_1_2_0.5",
+    "description": "allow partial 1 2 0.5",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "invoice_id": "INV-1",
+        "vendor": "Acme"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_1_3_0",
+    "description": "allow partial 1 3 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "invoice_id": "INV-1",
+        "vendor": "Acme",
+        "total": 99.95
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "7500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_1_3_0.25",
+    "description": "allow partial 1 3 0.25",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.25
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "invoice_id": "INV-1",
+        "vendor": "Acme",
+        "total": 99.95
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "7500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_1_3_0.5",
+    "description": "allow partial 1 3 0.5",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "invoice_id": "INV-1",
+        "vendor": "Acme",
+        "total": 99.95
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "7500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_2_1_0",
+    "description": "allow partial 2 1 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "title": "Book"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "2000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_2_2_0",
+    "description": "allow partial 2 2 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "title": "Book",
+        "author": "A"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "4000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_2_2_0.25",
+    "description": "allow partial 2 2 0.25",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.25
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "title": "Book",
+        "author": "A"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "4000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_2_3_0",
+    "description": "allow partial 2 3 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "title": "Book",
+        "author": "A",
+        "isbn": "123"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "6000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_2_3_0.25",
+    "description": "allow partial 2 3 0.25",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.25
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "title": "Book",
+        "author": "A",
+        "isbn": "123"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "6000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_2_3_0.5",
+    "description": "allow partial 2 3 0.5",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "title": "Book",
+        "author": "A",
+        "isbn": "123"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "6000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_2_4_0",
+    "description": "allow partial 2 4 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "title": "Book",
+        "author": "A",
+        "isbn": "123",
+        "year": 2020
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "8000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_2_4_0.25",
+    "description": "allow partial 2 4 0.25",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.25
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "title": "Book",
+        "author": "A",
+        "isbn": "123",
+        "year": 2020
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "8000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_2_4_0.5",
+    "description": "allow partial 2 4 0.5",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "title": "Book",
+        "author": "A",
+        "isbn": "123",
+        "year": 2020
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "8000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_3_1_0",
+    "description": "allow partial 3 1 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "sku": "SKU1"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "2500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_3_1_0.25",
+    "description": "allow partial 3 1 0.25",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.25
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "sku": "SKU1"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "2500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_3_2_0",
+    "description": "allow partial 3 2 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "sku": "SKU1",
+        "price": 3.5
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_3_2_0.25",
+    "description": "allow partial 3 2 0.25",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.25
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "sku": "SKU1",
+        "price": 3.5
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_3_2_0.5",
+    "description": "allow partial 3 2 0.5",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "sku": "SKU1",
+        "price": 3.5
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_3_3_0",
+    "description": "allow partial 3 3 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "sku": "SKU1",
+        "price": 3.5,
+        "qty": 2
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "7500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_3_3_0.25",
+    "description": "allow partial 3 3 0.25",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.25
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "sku": "SKU1",
+        "price": 3.5,
+        "qty": 2
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "7500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_3_3_0.5",
+    "description": "allow partial 3 3 0.5",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "sku": "SKU1",
+        "price": 3.5,
+        "qty": 2
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "7500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_4_1_0",
+    "description": "allow partial 4 1 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "ticker": "ACME"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "2500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_4_1_0.25",
+    "description": "allow partial 4 1 0.25",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.25
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "ticker": "ACME"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "2500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_4_2_0",
+    "description": "allow partial 4 2 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "ticker": "ACME",
+        "price": 3.5
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_4_2_0.25",
+    "description": "allow partial 4 2 0.25",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.25
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "ticker": "ACME",
+        "price": 3.5
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_4_2_0.5",
+    "description": "allow partial 4 2 0.5",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "ticker": "ACME",
+        "price": 3.5
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_4_3_0",
+    "description": "allow partial 4 3 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "ticker": "ACME",
+        "price": 3.5,
+        "volume": 1000
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "7500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_4_3_0.25",
+    "description": "allow partial 4 3 0.25",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.25
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "ticker": "ACME",
+        "price": 3.5,
+        "volume": 1000
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "7500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_4_3_0.5",
+    "description": "allow partial 4 3 0.5",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "partial",
+      "extracted": {
+        "ticker": "ACME",
+        "price": 3.5,
+        "volume": 1000
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "7500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "deny_below_0_0_0.6",
+    "description": "deny below 0 0 0.6",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.6
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_0_0_0.75",
+    "description": "deny below 0 0 0.75",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.75
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_0_0_0.8",
+    "description": "deny below 0 0 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_0_1_0.6",
+    "description": "deny below 0 1 0.6",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.6
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "name": "Ada"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_0_1_0.75",
+    "description": "deny below 0 1 0.75",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.75
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "name": "Ada"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_0_1_0.8",
+    "description": "deny below 0 1 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "name": "Ada"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_0_2_0.75",
+    "description": "deny below 0 2 0.75",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.75
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "name": "Ada",
+        "email": "ada@example.com"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_0_2_0.8",
+    "description": "deny below 0 2 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "name": "Ada",
+        "email": "ada@example.com"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_1_0_0.6",
+    "description": "deny below 1 0 0.6",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.6
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_1_0_0.75",
+    "description": "deny below 1 0 0.75",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.75
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_1_0_0.8",
+    "description": "deny below 1 0 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_1_1_0.6",
+    "description": "deny below 1 1 0.6",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.6
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "invoice_id": "INV-1"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_1_1_0.75",
+    "description": "deny below 1 1 0.75",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.75
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "invoice_id": "INV-1"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_1_1_0.8",
+    "description": "deny below 1 1 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "invoice_id": "INV-1"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_1_2_0.6",
+    "description": "deny below 1 2 0.6",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.6
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "invoice_id": "INV-1",
+        "vendor": "Acme"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_1_2_0.75",
+    "description": "deny below 1 2 0.75",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.75
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "invoice_id": "INV-1",
+        "vendor": "Acme"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_1_2_0.8",
+    "description": "deny below 1 2 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "invoice_id": "INV-1",
+        "vendor": "Acme"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_1_3_0.8",
+    "description": "deny below 1 3 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "invoice_id": "INV-1",
+        "vendor": "Acme",
+        "total": 99.95
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_2_0_0.6",
+    "description": "deny below 2 0 0.6",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.6
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_2_0_0.75",
+    "description": "deny below 2 0 0.75",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.75
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_2_0_0.8",
+    "description": "deny below 2 0 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_2_1_0.6",
+    "description": "deny below 2 1 0.6",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.6
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "title": "Book"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_2_1_0.75",
+    "description": "deny below 2 1 0.75",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.75
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "title": "Book"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_2_1_0.8",
+    "description": "deny below 2 1 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "title": "Book"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_2_2_0.6",
+    "description": "deny below 2 2 0.6",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.6
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "title": "Book",
+        "author": "A"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_2_2_0.75",
+    "description": "deny below 2 2 0.75",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.75
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "title": "Book",
+        "author": "A"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_2_2_0.8",
+    "description": "deny below 2 2 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "title": "Book",
+        "author": "A"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_2_3_0.75",
+    "description": "deny below 2 3 0.75",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.75
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "title": "Book",
+        "author": "A",
+        "isbn": "123"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_2_3_0.8",
+    "description": "deny below 2 3 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "title": "Book",
+        "author": "A",
+        "isbn": "123"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_3_0_0.6",
+    "description": "deny below 3 0 0.6",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.6
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_3_0_0.75",
+    "description": "deny below 3 0 0.75",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.75
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_3_0_0.8",
+    "description": "deny below 3 0 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_3_1_0.6",
+    "description": "deny below 3 1 0.6",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.6
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "sku": "SKU1"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_3_1_0.75",
+    "description": "deny below 3 1 0.75",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.75
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "sku": "SKU1"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_3_1_0.8",
+    "description": "deny below 3 1 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "sku": "SKU1"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_3_2_0.6",
+    "description": "deny below 3 2 0.6",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.6
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "sku": "SKU1",
+        "price": 3.5
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_3_2_0.75",
+    "description": "deny below 3 2 0.75",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.75
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "sku": "SKU1",
+        "price": 3.5
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_3_2_0.8",
+    "description": "deny below 3 2 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "sku": "SKU1",
+        "price": 3.5
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_3_3_0.8",
+    "description": "deny below 3 3 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "sku": "SKU1",
+        "price": 3.5,
+        "qty": 2
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_4_0_0.6",
+    "description": "deny below 4 0 0.6",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.6
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_4_0_0.75",
+    "description": "deny below 4 0 0.75",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.75
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_4_0_0.8",
+    "description": "deny below 4 0 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_4_1_0.6",
+    "description": "deny below 4 1 0.6",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.6
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "ticker": "ACME"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_4_1_0.75",
+    "description": "deny below 4 1 0.75",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.75
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "ticker": "ACME"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_4_1_0.8",
+    "description": "deny below 4 1 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "ticker": "ACME"
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_4_2_0.6",
+    "description": "deny below 4 2 0.6",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.6
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "ticker": "ACME",
+        "price": 3.5
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_4_2_0.75",
+    "description": "deny below 4 2 0.75",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.75
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "ticker": "ACME",
+        "price": 3.5
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_4_2_0.8",
+    "description": "deny below 4 2 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "ticker": "ACME",
+        "price": 3.5
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_below_4_3_0.8",
+    "description": "deny below 4 3 0.8",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.8
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "low",
+      "extracted": {
+        "ticker": "ACME",
+        "price": 3.5,
+        "volume": 1000
+      }
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_null_or_empty_0",
+    "description": "deny null or empty 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "bad",
+      "extracted": {
+        "name": null,
+        "email": "ada@example.com",
+        "amount": 12.5
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "6666666",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "deny_null_or_empty_1",
+    "description": "deny null or empty 1",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "bad",
+      "extracted": {
+        "invoice_id": "",
+        "vendor": "Acme",
+        "total": 99.95,
+        "date": "2026-01-01"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "7500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "deny_null_or_empty_2",
+    "description": "deny null or empty 2",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "bad",
+      "extracted": {
+        "title": null,
+        "author": "A",
+        "isbn": "123",
+        "year": 2020,
+        "publisher": "P"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "8000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "deny_null_or_empty_3",
+    "description": "deny null or empty 3",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "bad",
+      "extracted": {
+        "sku": "",
+        "price": 3.5,
+        "qty": 2,
+        "warehouse": "W1"
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "7500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "deny_null_or_empty_4",
+    "description": "deny null or empty 4",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": false,
+      "notes": "bad",
+      "extracted": {
+        "ticker": null,
+        "price": 3.5,
+        "volume": 1000,
+        "change": 1.2
+      }
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "7500000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "deny_refusal_0_0",
+    "description": "deny refusal 0 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": true,
+      "notes": "I cannot read this",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_refusal_0_1",
+    "description": "deny refusal 0 1",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "name",
+        "email",
+        "amount"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": true,
+      "notes": "I cannot read this",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_refusal_1_0",
+    "description": "deny refusal 1 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": true,
+      "notes": "I cannot read this",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_refusal_1_1",
+    "description": "deny refusal 1 1",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "invoice_id",
+        "vendor",
+        "total",
+        "date"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": true,
+      "notes": "I cannot read this",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_refusal_2_0",
+    "description": "deny refusal 2 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": true,
+      "notes": "I cannot read this",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_refusal_2_1",
+    "description": "deny refusal 2 1",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "title",
+        "author",
+        "isbn",
+        "year",
+        "publisher"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": true,
+      "notes": "I cannot read this",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_refusal_3_0",
+    "description": "deny refusal 3 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": true,
+      "notes": "I cannot read this",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_refusal_3_1",
+    "description": "deny refusal 3 1",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "sku",
+        "price",
+        "qty",
+        "warehouse"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": true,
+      "notes": "I cannot read this",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_refusal_4_0",
+    "description": "deny refusal 4 0",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": true,
+      "notes": "I cannot read this",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  },
+  {
+    "id": "deny_refusal_4_1",
+    "description": "deny refusal 4 1",
+    "condition": {
+      "kind": "data-extraction",
+      "requiredFields": [
+        "ticker",
+        "price",
+        "volume",
+        "change"
+      ],
+      "minPartialRatio": 0.5
+    },
+    "cap": "1.00",
+    "reading": {
+      "refusal": true,
+      "notes": "I cannot read this",
+      "extracted": {}
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0",
+      "reason": "TASK_NOT_DONE"
+    }
+  }
+]

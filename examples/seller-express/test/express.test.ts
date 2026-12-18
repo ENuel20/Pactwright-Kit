@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { createApp } from "../src/index.ts";
-import { Keypair } from "@pactwright/core";
-import { DELIVERY_HEADER } from "@pactwright/seller";
+import { Keypair } from "@pactwright-kit/core";
+import { DELIVERY_HEADER } from "@pactwright-kit/seller";
 import { encodePaymentSignatureHeader } from "@x402/core/http";
 import type { FacilitatorClient } from "@x402/core/server";
 import type { PaymentPayload } from "@x402/core/types";

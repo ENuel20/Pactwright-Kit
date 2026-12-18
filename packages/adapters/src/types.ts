@@ -1,5 +1,5 @@
 /** Adapter interfaces. ARCHITECTURE.md §8.6. */
-import type { Mode, PactTerms, Verdict } from "@pactwright/core";
+import type { Mode, PactTerms, Verdict } from "@pactwright-kit/core";
 export type { Mode, PactTerms, Verdict };
 
 export interface SearchQuery {

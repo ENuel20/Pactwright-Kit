@@ -34,7 +34,7 @@ whose exact path follows that repo's layout (e.g. `src/pact/`).
 ```
 pactwright-contracts ── release assets: pact.wasm + hash, TS bindings, test-vectors ──▶ pactwright-kit
 pactwright-contracts ── deployments/<network>.env ──▶ kit, studio, facilitator config
-pactwright-kit       ── npm: @pactwright/core, /contracts-client, /agent, /seller, /mcp ──▶ pactwright-studio
+pactwright-kit       ── npm: @pactwright-kit/core, /contracts-client, /agent, /seller, /mcp ──▶ pactwright-studio
 pactwright-kit/core  ── npm ──▶ facilitator pact scheme (hashing + 402 schema)
 ```
 
@@ -126,7 +126,7 @@ pactwright-kit/
 ├── eslint.config.mjs · .prettierrc.json · .nvmrc
 ├── .env.example                  every variable, commented
 ├── packages/
-│   ├── core/                     @pactwright/core
+│   ├── core/                     @pactwright-kit/core
 │   │   ├── src/
 │   │   │   ├── schemas.ts        Mode, PactState, Transition, PactwrightExtra (v2), Certificate
 │   │   │   ├── hashing.ts        nonce, pactId, conditionHash, attestation/usage/delivery msgs, leaf
@@ -135,8 +135,8 @@ pactwright-kit/
 │   │   │   ├── network.ts        fails if passphrase / RPC config is incomplete
 │   │   │   └── index.ts
 │   │   └── test/vectors.test.ts  runs the pinned contracts release's test-vectors
-│   ├── contracts-client/         @pactwright/contracts-client — generated bindings, never hand-edited
-│   ├── agent/                    @pactwright/agent
+│   ├── contracts-client/         @pactwright-kit/contracts-client — generated bindings, never hand-edited
+│   ├── agent/                    @pactwright-kit/agent
 │   │   └── src/
 │   │       ├── client.ts         createPactwright()
 │   │       ├── buy.ts            402 → exact pay (M0) or pact open (M2) → body + delivery receipt
@@ -145,7 +145,7 @@ pactwright-kit/
 │   │       ├── meter-loop.ts     (P1) signs cumulative usage vouchers, never beyond cap
 │   │       ├── certificate.ts    pending | anchored
 │   │       └── accounts.ts       agent create (sponsored reserves + trustline), top-up
-│   ├── seller/                   @pactwright/seller
+│   ├── seller/                   @pactwright-kit/seller
 │   │   └── src/
 │   │       ├── pact.ts           route options → behavior
 │   │       ├── express.ts
@@ -153,13 +153,13 @@ pactwright-kit/
 │   │       ├── payment-required.ts   402 with extra.pactwright
 │   │       ├── delivery.ts       signs X-Pactwright-Delivery; refuses terminal pacts
 │   │       ├── startup-checks.ts USDC trustline, network config
-│   │       ├── hooks/settle.ts   @accensa/sdk createSettleHook(); M2 auto-settle on ALLOW
+│   │       ├── hooks/settle.ts   @pactwright-kit/accensa-sdk createSettleHook(); M2 auto-settle on ALLOW
 │   │       ├── hooks/refund.ts   M0 RefundVault.refund on DENY / partial
 │   │       ├── hooks/meter.ts    (P1) keeps latest voucher, calls close_meter
 │   │       └── hooks/proof-of-purchase.ts  (P2) batched, delayed BookerBob add_member
-│   ├── mcp/                      @pactwright/mcp
+│   ├── mcp/                      @pactwright-kit/mcp
 │   │   └── src/tools/            find-sellers, buy, get-pact, dispute, get-certificate
-│   ├── adapters/                 @pactwright/adapters
+│   ├── adapters/                 @pactwright-kit/adapters
 │   │   └── src/
 │   │       ├── types.ts          Discovery, Reputation, Gate, Wallet, Verifier
 │   │       ├── discovery-bazaar/
@@ -170,7 +170,7 @@ pactwright-kit/
 │   │       ├── wallet-keypair/
 │   │       ├── wallet-pollar/            (P1) principal funding
 │   │       └── verifier-witness/
-│   └── cli/                      @pactwright/cli
+│   └── cli/                      @pactwright-kit/cli
 │       └── src/commands/         verify, pact, agent-create, agent-topup
 ├── services/
 │   └── verifier/
@@ -188,7 +188,7 @@ pactwright-kit/
 │       │   └── privacy.ts        (P1) retention, redaction
 │       ├── eval/                 labelled cases + accuracy script
 │       └── Dockerfile
-├── vendor/witness-core/          vendored @witness/core (Apache-2.0) + NOTICE
+├── vendor/witness-core/          vendored @pactwright-kit/witness-core (Apache-2.0) + NOTICE
 ├── examples/
 │   ├── seller-express/
 │   ├── agent-node/
@@ -245,7 +245,7 @@ pactwright-studio/
 
 | Topic | Rule |
 |---|---|
-| Names | Crates `pactwright-*` · npm `@pactwright/*` · events `("pact", <name>)` |
+| Names | Crates `pactwright-*` · npm `@pactwright-kit/*` · events `("pact", <name>)` |
 | Amounts | `i128` stroops on-chain · decimal strings in TS, converted only in `core/amounts.ts` · `numeric(30,7)` in SQL |
 | Hashing | Only `contracts/pact/src/hashing.rs` and `packages/core/src/hashing.ts`; both tested against `test-vectors/` |
 | Config | Every variable in `.env.example`; startup fails on incomplete network config |

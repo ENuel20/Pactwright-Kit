@@ -1,14 +1,14 @@
 /**
  * K-29: the same Pactwright tools in three agent frameworks, each driven through its own tool-calling
- * path, against a seller on an in-memory network (@pactwright/testing) with the real verifier.
+ * path, against a seller on an in-memory network (@pactwright-kit/testing) with the real verifier.
  */
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { Hono } from "hono";
 import { generateText, stepCountIs } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { RunContext } from "@openai/agents";
-import { clearTerminalPacts, pactHono, type PactRouteOptions } from "@pactwright/seller";
-import { createTestNetwork, type TestNetwork } from "@pactwright/testing";
+import { clearTerminalPacts, pactHono, type PactRouteOptions } from "@pactwright-kit/seller";
+import { createTestNetwork, type TestNetwork } from "@pactwright-kit/testing";
 import { pactwrightTools as vercelTools } from "../src/vercel-ai.ts";
 import { pactwrightTools as langchainTools } from "../src/langchain.ts";
 import { pactwrightTools as openaiTools } from "../src/openai-agents.ts";

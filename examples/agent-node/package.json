@@ -1,5 +1,5 @@
 {
-  "name": "@pactwright/example-agent-node",
+  "name": "@pactwright-kit/example-agent-node",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -7,9 +7,9 @@
     "start": "node src/index.ts"
   },
   "dependencies": {
-    "@pactwright/core": "workspace:*",
-    "@pactwright/agent": "workspace:*",
-    "@pactwright/adapters": "workspace:*",
+    "@pactwright-kit/core": "workspace:*",
+    "@pactwright-kit/agent": "workspace:*",
+    "@pactwright-kit/adapters": "workspace:*",
     "@x402/core": "2.28.0"
   }
 }

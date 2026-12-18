@@ -37,7 +37,14 @@ jobs:
       - name: Build packages
         run: pnpm typecheck && pnpm build
 
-      - name: Publish changesets
+      - name: Publish changesets to npm with provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: "true"
         run: |
-          echo "Changeset publish with provenance enabled"
-          # pnpm changeset publish --provenance
+          if [ -z "${NODE_AUTH_TOKEN}" ]; then
+            echo "::error::NPM_TOKEN repository secret is required to publish packages."
+            exit 1
+          fi
+          pnpm config set //registry.npmjs.org/:_authToken "${NODE_AUTH_TOKEN}"
+          pnpm changeset publish

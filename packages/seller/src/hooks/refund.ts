@@ -1,5 +1,5 @@
 /** M0: RefundVault.refund on DENY or partial delivery (seller-cooperative). ROADMAP K-07. */
-import { toStroops, fromStroops } from "@pactwright/core";
+import { toStroops, fromStroops } from "@pactwright-kit/core";
 import { invokeContract, scv, type ChainOptions, type SubmittedCall } from "../chain.ts";
 
 export interface M0VerdictNotification {

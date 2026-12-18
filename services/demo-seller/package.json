@@ -1,5 +1,5 @@
 {
-  "name": "@pactwright/demo-seller",
+  "name": "@pactwright-kit/demo-seller",
   "version": "0.0.0",
   "type": "module",
   "private": true,
@@ -14,8 +14,8 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.5",
-    "@pactwright/core": "workspace:*",
-    "@pactwright/seller": "workspace:*",
+    "@pactwright-kit/core": "workspace:*",
+    "@pactwright-kit/seller": "workspace:*",
     "@x402/core": "2.28.0",
     "hono": "^4.13.23"
   },

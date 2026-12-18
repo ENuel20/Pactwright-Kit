@@ -3,9 +3,9 @@
  * the fee (accensa/x402-facilitator-stellar, docs/scheme_pact_stellar.md §6). ROADMAP V-06.
  * Neither call needs anyone's authorization: the verdict carries the verifier's signature.
  */
-import { verdictAttestationScVal, type VerdictAttestation } from "@pactwright/core";
+import { verdictAttestationScVal, type VerdictAttestation } from "@pactwright-kit/core";
 import { xdr } from "@stellar/stellar-base";
-import { submitPactCall, type PactSubmitOptions } from "@pactwright/contracts-client/submit";
+import { submitPactCall, type PactSubmitOptions } from "@pactwright-kit/contracts-client/submit";
 
 export interface SubmitOptions extends Omit<PactSubmitOptions, "signer"> {
   /** Required for `record_verdict`. */
