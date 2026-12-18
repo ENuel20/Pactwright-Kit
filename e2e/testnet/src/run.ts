@@ -192,10 +192,10 @@ const COND_HASH = conditionHash(CONDITION);
 
 type Reading = Parameters<typeof decideDocumentTranslation>[0];
 const READINGS: Record<string, Reading> = {
-  complete: { detectedLanguage: "pt-BR", pageCount: 4, isTranslationOfSource: true, untranslatedSegments: 0, notes: "fixture" },
-  partial: { detectedLanguage: "pt", pageCount: 3, isTranslationOfSource: true, untranslatedSegments: 0, notes: "fixture" },
-  half: { detectedLanguage: "pt", pageCount: 2, isTranslationOfSource: true, untranslatedSegments: 0, notes: "fixture" },
-  wrongLanguage: { detectedLanguage: "es", pageCount: 4, isTranslationOfSource: true, untranslatedSegments: 0, notes: "fixture" },
+  complete: { detectedLanguage: "pt-BR", pageCount: 4, isTranslationOfSource: true, untranslatedSegments: 0, notes: "fixture", refusal: false },
+  partial: { detectedLanguage: "pt", pageCount: 3, isTranslationOfSource: true, untranslatedSegments: 0, notes: "fixture", refusal: false },
+  half: { detectedLanguage: "pt", pageCount: 2, isTranslationOfSource: true, untranslatedSegments: 0, notes: "fixture", refusal: false },
+  wrongLanguage: { detectedLanguage: "es", pageCount: 4, isTranslationOfSource: true, untranslatedSegments: 0, notes: "fixture", refusal: false },
 };
 
 function terms(mode: "exact-refund" | "escrow", buyer: Keypair, seller: Keypair, nonce: bigint, cap: string): PactTerms {

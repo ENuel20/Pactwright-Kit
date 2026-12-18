@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Last updated | 2026-12-17 |
-| Progress | **100 / 107 tasks (93%)** |
+| Progress | **104 / 111 tasks (94%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -93,6 +93,10 @@ Trustworthy, reproducible verdicts for one condition kind.
 - [x] **V-14** The verifier judges the pact on the chain, not the terms it is sent: condition hash and `pact_id` recomputed, escrow terms read with `get_pact`, delivery key bound to the seller account (ADR-019) — core · H · V-02, V-05 · ADR-019 (#176, 2026-11-08)
 - [x] **V-15** A non-delivery DENY needs an answer from the pact's own seller: no receipt and no trusted seller endpoint → no verdict, the `SELLER_WEBHOOK_URL` fallback removed (ADR-020, FR-V6) — core · H · V-07 · ADR-020 (#177, 2026-11-08)
 - [x] **V-16** Conditions decided without a model: `file.sha256`, `json.schema`, `http.ok` — core · M · V-04 · `feat/model-free-conditions` (2026-12-03) · Claim no more than the delivery receipt proves
+- [x] **K-31** AWS Lambda API Gateway v2 adapter with base64-aware exact-body delivery signing (#237, 2026-12-16)
+- [x] **K-32** Structural NestJS guard and delivery interceptor without a NestJS runtime dependency (#236, 2026-12-16)
+- [x] **V-53** `GET /v1/conditions` discovery endpoint derived from the registered rule sets (#225, 2026-12-16)
+- [x] **V-54** Adversarial prompt-injection and malformed-reading test suite across all registered rules (#224, 2026-12-16)
 - [x] **K-28** Pluggable delivery-receipt store with bounded LRU memory and file-backed adapters (#241, 2026-12-16)
 - [x] **K-29** Non-delivery challenge webhook handler with bearer/HMAC auth and stored receipt lookup (#240, 2026-12-16)
 - [x] **K-30** Runnable Hono seller example with 402, signed delivery, challenge and settle hook wiring (#238, 2026-12-16)
@@ -170,6 +174,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 | 2026-12-17 | `chore/kit-coverage-floors-and-facilitator-sync` | — | #147: `pnpm test:coverage` runs the suite under `@vitest/coverage-v8` 5.0.5, pinned to the installed vitest (`^5.0.5` resolves to 5.1.2 and the provider must match). 127 source files, workspace 83.27% lines / 81.25% statements / 79.11% functions / 74.12% branches; `vitest.config.ts` carries a floor per package at today's number rounded down (`packages/core` 98/97/93/93, `services/verifier` 87/85/81/86, the whole table in the job summary). CI's `node` job runs it in place of `pnpm test` and writes the per-package table to the summary; three runs agree on 16 of 17 packages, and `packages/agent/src/await.ts` moves one statement and one branch in one run of the three, so each floor is the lowest measured value and all three runs clear every floor. Teeth proven by raising `packages/core` lines to 99: `ERROR: Coverage for lines (98.35%) does not meet "packages/core/**" threshold (99%)`, exit 1. README Contributing says how to run it and that a floor goes up, not down. |
 | 2026-12-17 | `chore/kit-coverage-floors-and-facilitator-sync` | L-08 (status unchanged) | #149: `.github/workflows/facilitator-upstream-sync.yml` runs weekly and on dispatch, reads the pinned commit out of `deploy/facilitator/build.mjs` instead of a second copy of it, and asks `accensa/x402-facilitator-stellar` what `main` is. When they differ it pushes `chore/facilitator-pin-<sha>` and opens one PR listing the commits between them, and does nothing when such a PR is already open. No secret beyond `GITHUB_TOKEN`; `contents: write` and `pull-requests: write` only on that job. Rehearsed against the live repositories: pin `2aafe8d` against upstream `main` `2ab9c27`, `ahead` by 137 commits, body rendered with the 50 newest; the open-PR filter is non-vacuous (it counts 2 for `dependabot/`, 0 for its own prefix). |
 | 2026-12-17 | `muiz/verifier-cors-coverage-facilitator-sync` | V-01 (status unchanged) | #146: a page can now check a verdict for itself instead of trusting one. `createApp` puts Hono's `cors()` on `GET /health` and `GET /v1/envelopes/*` with `allowMethods: ["GET", "HEAD"]`, so both answer `Access-Control-Allow-Origin: *` on every outcome (200, 400 for a malformed hash, 404 for an unknown one) and answer an `OPTIONS` preflight with 204 and no route. `POST /v1/verdicts` sends no CORS header at all: servers call it, and an open write endpoint would let any page spend the verifier's model budget. 4 new tests, both directions checked: removing the two `app.use` lines reddens the three read tests, widening the middleware to the whole app reddens the write test. Progress unchanged, 67/74. |
+| 2026-12-16 | `wave/abrcrmb-pactwright` | K-31..K-32, V-53..V-54 (new, `[x]`) | Added Lambda and NestJS adapters, the conditions discovery endpoint and the adversarial rule test suite. |
 | 2026-12-16 | `wave/abercrombie04-pactwright` | K-28..K-30, V-52 (new, `[x]`) | Added receipt stores, challenge webhook handler, Hono example app and document-translation edge tests. |
 | 2026-12-16 | `wave/simplex001-pactwright` | K-23..K-24, V-37..V-38 (new, `[x]`) | Added the Koa middleware and a runnable Next.js example; added the summarization-quality rule and the security-audit-report rule with a 70-case eval dataset. |
 | 2026-12-16 | `wave/achiever2110-pactwright` | K-25..K-26, V-39..V-40 (new, `[x]`) | Added Node http and Cloudflare Workers seller adapters; added the api-sla-response rule and the summarization-quality eval dataset. |

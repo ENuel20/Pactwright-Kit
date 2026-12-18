@@ -17,6 +17,7 @@ const modelOutput = z.object({
   coveragePct: z.number().int().min(0).max(100),
   criticalIssues: z.number().int().nonnegative(),
   notes: z.string(),
+  refusal: z.boolean().default(false),
 });
 export type CodeReviewReading = z.infer<typeof modelOutput>;
 
@@ -44,6 +45,10 @@ export function decideCodeReview(
 
   const condition = parsed.data;
   const reading = parsedOutput.data;
+  if (reading.refusal) {
+    const criteria = [criterion("refusal", false, "TASK_NOT_DONE", "model refused to read the evidence")];
+    return { verdict: "DENY", amount: 0n, criteria, reasons: ["TASK_NOT_DONE"], policyVersion: CODE_REVIEW_POLICY_VERSION };
+  }
 
   const criteria: CriterionResult[] = [
     criterion("syntax_valid", reading.syntaxValid, "TASK_NOT_DONE", "code syntax is valid without compiler errors"),

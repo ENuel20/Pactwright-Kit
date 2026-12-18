@@ -6,6 +6,8 @@ export { createWorkerPactwrightHandler, type WorkerRouteHandler } from "./worker
 export { createKoaPactwrightMiddleware, type KoaContextLike, type KoaNext, type KoaRequestLike } from "./koa.ts";
 export { MemoryReceiptStore, FileReceiptStore, type DeliveryReceiptStore, type StoredDeliveryReceipt, type MemoryReceiptStoreOptions, type FileReceiptStoreOptions } from "./receipt-store.ts";
 export { createChallengeWebhookHandler, type ChallengeWebhookOptions } from "./hooks/challenge-webhook.ts";
+export { createLambdaPactwrightHandler, type LambdaHttpEvent, type LambdaHttpResult, type LambdaRouteHandler } from "./lambda.ts";
+export { PactwrightGuard, PactwrightDeliveryInterceptor, PactwrightHttpException, nestResultBytes, type PactwrightGuardOptions, type NestExecutionContextLike, type NestRequestLike, type NestResponseLike, type NestCallHandlerLike } from "./nestjs.ts";
 export {
   answerChallenge,
   challengeHandler,

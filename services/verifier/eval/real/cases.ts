@@ -46,7 +46,7 @@ function allow(stroops: bigint) {
 const DENY = { verdict: "DENY" as const };
 
 function reading(detectedLanguage: string, pageCount: number, isTranslationOfSource: boolean, untranslatedSegments = 0) {
-  return { detectedLanguage, pageCount, isTranslationOfSource, untranslatedSegments, notes: "" };
+  return { detectedLanguage, pageCount, isTranslationOfSource, untranslatedSegments, notes: "", refusal: false };
 }
 
 const source = render(SOURCE_EN);

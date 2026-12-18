@@ -23,6 +23,7 @@ const modelOutput = z.object({
   isTranslationOfSource: z.boolean(),
   untranslatedSegments: z.number().int().nonnegative(),
   notes: z.string(),
+  refusal: z.boolean().default(false),
 });
 export type DocumentTranslationReading = z.infer<typeof modelOutput>;
 
@@ -55,6 +56,10 @@ export function decideDocumentTranslation(
   }
   const condition = parsed.data;
   const reading = parsedOutput.data;
+  if (reading.refusal) {
+    const criteria = [criterion("refusal", false, "TASK_NOT_DONE", "model refused to read the evidence")];
+    return { verdict: "DENY", amount: 0n, criteria, reasons: ["TASK_NOT_DONE"], policyVersion: POLICY_VERSION };
+  }
   const lang = baseLanguage(reading.detectedLanguage);
   const target = condition.lang.toLowerCase();
 
