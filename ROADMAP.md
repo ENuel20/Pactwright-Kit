@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-17 |
+| Last updated | 2026-12-18 |
 | Progress | **105 / 111 tasks (95%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
@@ -170,6 +170,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-18 | `chore/release-npm-publish` | K-17 (status unchanged) | The npm publish step from #334, split out because the PR guard blocks fork PRs that edit workflows. `release.yml` now runs `pnpm changeset publish` with provenance and fails until the `NPM_TOKEN` repository secret is set. |
 | 2026-12-17 | `king_daveed/pactwright-81-128` | K-17 → `[x]`; #128 facilitator scheme fixes | Moved all publishable packages to the fresh `@pactwright-kit` scope with public provenance publishing, made the release workflow publish through changesets, defaulted the seller scaffolder and READMEs to npm installs, and tightened the `pact` reference validator (transfer destination and cap amount, mandatory condition hash, removed unused daily fee ceiling). Progress 68/74. |
 | 2026-12-17 | `feat/seller-issues-239-242-243-245` (#239, #242, #243, #245) | K-06, K-07, P7-07, P7-08 (status unchanged) | Added `createRoutePricingTable` (`packages/seller/src/route-table.ts`), `checkKmsSigner` / `validateKmsPublicKey` (`packages/seller/src/kms-health.ts`), `IdempotencyCache` (`packages/seller/src/idempotency-cache.ts`), and `createVaultMonitor` / `checkVaultFloat` (`packages/seller/src/hooks/vault-monitor.ts`), each with unit and negative/fail-closed tests. Progress unchanged, 67/74. |
 | 2026-12-17 | `chore/kit-coverage-floors-and-facilitator-sync` | — | #147: `pnpm test:coverage` runs the suite under `@vitest/coverage-v8` 5.0.5, pinned to the installed vitest (`^5.0.5` resolves to 5.1.2 and the provider must match). 127 source files, workspace 83.27% lines / 81.25% statements / 79.11% functions / 74.12% branches; `vitest.config.ts` carries a floor per package at today's number rounded down (`packages/core` 98/97/93/93, `services/verifier` 87/85/81/86, the whole table in the job summary). CI's `node` job runs it in place of `pnpm test` and writes the per-package table to the summary; three runs agree on 16 of 17 packages, and `packages/agent/src/await.ts` moves one statement and one branch in one run of the three, so each floor is the lowest measured value and all three runs clear every floor. Teeth proven by raising `packages/core` lines to 99: `ERROR: Coverage for lines (98.35%) does not meet "packages/core/**" threshold (99%)`, exit 1. README Contributing says how to run it and that a floor goes up, not down. |
