@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Last updated | 2026-12-18 |
-| Progress | **109 / 115 tasks (95%)** |
+| Progress | **113 / 119 tasks (95%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -20,7 +20,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 | 2026-12-16 | `wave/dimeji-dev399-pactwright` (#300-#303) | — | Added verifier privacy redactors (secret keys/tokens and toggleable PII with Luhn cards), an idempotent dry-runnable evidence retention sweeper, and an HMAC-signed seller webhook dispatcher with bounded retries, timeouts and an SSRF guard, with adversarial tests for each. |
 | 2026-12-16 | `wave/essence-oss-pactwright` (#309-#312) | — | Added ADR-019 and ADR-020 adversarial HTTP/challenge suites, exact `verify.minAmount` boundary tests with negative-minAmount schema rejection, and the deterministic `MockLlmProvider` test harness (queued readings, delays, 429s, refusals, production guard). |
 | Foundations (this repo) | 7 | 7 | 100% |
-| Phase 3 — Kit | 33 | 31 | 94% |
+| Phase 3 — Kit | 37 | 35 | 95% |
 | Phase 4 — Verifier | 54 | 53 | 98% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
@@ -75,6 +75,10 @@ SDK, MCP and CLI for M0 and M2.
 - [x] **K-31** `@pactwright/cli` README command reference, exit codes and sync test (#273, 2026-12-16)
 - [x] **K-33** `pactwright deadlines` calculator converting durations to Stellar ledger deadlines with max-pact-ledgers and ordering checks (issue #263, 2026-12-18)
 - [x] **K-34** Seller startup-checks failure matrix across testnet and pubnet with pubnet guard and trustline checks (issue #251, 2026-12-18)
+- [x] **K-35** `agent`: pluggable `IdempotencyStore` with memory and atomic file-backed adapters, TTL cleanup and crash-recovery reload (#351, 2026-12-18)
+- [x] **K-36** `agent`: bounded retry with exponential backoff, jitter, `Retry-After`, `AbortSignal`/deadline and non-retryable 4xx guard (#351, 2026-12-18)
+- [x] **K-37** `pactwright budget-check` command reading XLM and USDC balances via injectable Horizon client with `--warn-usdc` (#351, 2026-12-18)
+- [x] **K-38** End-to-end CLI entrypoint argument parsing and fail-closed error test suite (#351, 2026-12-18)
 
 ## Phase 4 — Verifier
 
@@ -175,6 +179,8 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-18 | `wave/anchortools23-tech-pactwright` (#351) | K-35..K-38 (status unchanged) | Fixed CodeQL alert js/polynomial-redos in `budget-check.ts` by replacing the trailing-slash regex with a linear loop. |
+| 2026-12-18 | `wave/anchortools23-tech-pactwright` (#351) | K-35..K-38 (new, `[x]`) | Added the agent `IdempotencyStore` (memory and atomic file-backed adapters with TTL cleanup and corrupted-file errors), the bounded retry helper (jitter, `Retry-After`, abort/deadline, no deterministic 4xx retries), the `pactwright budget-check` command (injectable Horizon client, XLM/USDC balances, `--warn-usdc`), and the CLI entrypoint argument-parsing and fail-closed test suite. Progress 113/119. |
 | 2026-12-18 | `feat/kit-issues-219-226-251-263` (#219, #226, #251, #263) | K-33, K-34, V-55, V-56 (new, `[x]`) | Added the `pactwright deadlines` CLI calculator (`packages/cli/src/commands/deadlines.ts`) with duration parsing, ledger conversion, ordering and `max_pact_ledgers` checks plus tests and README docs; added the seller startup-checks failure matrix for testnet and pubnet (`packages/seller/test/startup-checks-matrix.test.ts`); added partial-amount precision tests across every registered verifier rule (`services/verifier/test/rules/partial-amount-precision.test.ts`); and added `security-audit-report` unit tests (`services/verifier/test/rules/security-audit-report.test.ts`) covering clean zero-finding audits, commit binding, missing sections, critical issues and fail-closed inputs. Progress 109/115. |
 | 2026-12-18 | `chore/release-npm-publish` | K-17 (status unchanged) | The npm publish step from #334, split out because the PR guard blocks fork PRs that edit workflows. `release.yml` now runs `pnpm changeset publish` with provenance and fails until the `NPM_TOKEN` repository secret is set. |
 | 2026-12-17 | `king_daveed/pactwright-81-128` | K-17 → `[x]`; #128 facilitator scheme fixes | Moved all publishable packages to the fresh `@pactwright-kit` scope with public provenance publishing, made the release workflow publish through changesets, defaulted the seller scaffolder and READMEs to npm installs, and tightened the `pact` reference validator (transfer destination and cap amount, mandatory condition hash, removed unused daily fee ceiling). Progress 68/74. |

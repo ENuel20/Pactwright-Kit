@@ -12,6 +12,27 @@ export {
   type TopUpOptions,
 } from "./accounts.ts";
 export { deriveNonce } from "./idempotency.ts";
+export {
+  IdempotencyStoreError,
+  MemoryIdempotencyStore,
+  FileIdempotencyStore,
+  type IdempotencyStore,
+  type IdempotencySetOptions,
+  type IdempotencyStoreOptions,
+} from "./idempotency-store.ts";
+export {
+  withRetry,
+  isRetryableError,
+  isRetryableStatus,
+  parseRetryAfter,
+  computeBackoffDelay,
+  RetryConfigError,
+  RetryDeadlineError,
+  type RetryOptions,
+  type RetryContext,
+  type RetryAttemptInfo,
+  type RetryOperation,
+} from "./retry.ts";
 export { getCertificate, type CertificateOptions } from "./certificate.ts";
 export { find } from "./find.ts";
 export {

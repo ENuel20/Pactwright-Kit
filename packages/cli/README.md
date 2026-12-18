@@ -38,6 +38,20 @@ Create and fund an agent keypair with testnet USDC.
 
 Top up an existing agent keypair from a sponsor account.
 
+### `pactwright budget-check <agent-address>`
+
+Show an agent account's XLM fee reserve and USDC balance. Warns when the USDC balance is below `--warn-usdc`.
+
+Flags:
+
+- `--warn-usdc <amount>` — warn when the USDC balance is below this amount.
+- `--network <testnet|pubnet>` — network to read (default: `STELLAR_NETWORK`, then `testnet`).
+- `--horizon-url <url>` — Horizon URL (default: `HORIZON_URL`, then the network's Horizon).
+- `--json` — print a single JSON object to stdout.
+- `--help`, `-h` — show help.
+
+Exit codes: `0` balances read, `1` the account could not be read, `2` usage error.
+
 ### `pactwright demo`
 
 Buy once from a pact-protected seller on testnet and check the receipt.
@@ -81,6 +95,7 @@ Exit codes: `0` success, `2` invalid or missing input.
 - `STELLAR_RPC_URL` — Soroban RPC endpoint for on-chain reads.
 - `PACT_CONTRACT_ID` — pact contract used for on-chain reads.
 - `STELLAR_NETWORK` — `testnet` or `pubnet`.
+- `HORIZON_URL` — Horizon endpoint used by `budget-check`.
 
 ## Examples
 
