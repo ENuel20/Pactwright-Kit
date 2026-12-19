@@ -2,10 +2,18 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import {
   CallToolRequestSchema,
+  ListResourcesRequestSchema,
+  ListResourceTemplatesRequestSchema,
   ListToolsRequestSchema,
+  ReadResourceRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import type { Pactwright } from "@pactwright-kit/agent";
 import { tools } from "./index.ts";
+import {
+  listPactResources,
+  listPactResourceTemplates,
+  readPactResource,
+} from "./resources/pact-resource.ts";
 import { registerPrompts } from "./prompts/index.ts";
 import type { ToolContext } from "./tool.ts";
 
@@ -26,6 +34,7 @@ export function createServer(options?: ServerOptions): Server {
     {
       capabilities: {
         tools: {},
+        resources: {},
         prompts: {},
       },
     },
@@ -91,6 +100,22 @@ export function createServer(options?: ServerOptions): Server {
         isError: true,
       };
     }
+  });
+
+  server.setRequestHandler(ListResourcesRequestSchema, async () => {
+    return {
+      resources: listPactResources(context),
+    };
+  });
+
+  server.setRequestHandler(ListResourceTemplatesRequestSchema, async () => {
+    return {
+      resourceTemplates: listPactResourceTemplates(),
+    };
+  });
+
+  server.setRequestHandler(ReadResourceRequestSchema, async (request) => {
+    return readPactResource(request.params.uri, context);
   });
 
   return server;

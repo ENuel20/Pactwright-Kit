@@ -47,6 +47,19 @@ export {
   type SpendAuthorization,
 } from "./smart-account.ts";
 export {
+  emitAgentHook,
+  type AgentHookName,
+  type AgentHookPayloads,
+  type AgentHookErrorEvent,
+  type AgentHooks,
+  type EmitHookResult,
+  type OfferEvent,
+  type FundedEvent,
+  type DeliveredEvent,
+  type VerdictEvent,
+  type SettledEvent,
+} from "./hooks.ts";
+export {
   BudgetGuard,
   BudgetExceededError,
   DEFAULT_WINDOW_MS,
