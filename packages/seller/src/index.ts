@@ -24,6 +24,18 @@ export { resolveSellerConfig, SellerConfigError, DEFAULT_DEADLINES, DEFAULT_DEAD
 export { processPayment, facilitatorFor, PAYMENT_HEADERS, NONCE_HEADER, type PaywallOutcome, type PaywallRequest } from "./paywall.ts";
 export { buildPaymentRequired, type PaymentRequired } from "./payment-required.ts";
 export { DELIVERY_HEADER, signDelivery, parseDeliveryHeader } from "./delivery.ts";
+export {
+  verifyOutgoingDeliveryReceipt,
+  verifyDeliveryReceipt,
+  type DeliveryReceiptFailureReason,
+  type VerifyOutgoingDeliveryReceiptInput,
+  type VerifyOutgoingDeliveryReceiptResult,
+} from "./verify-delivery.ts";
+export {
+  buildBazaarListing,
+  type BazaarListingOptions,
+  type BazaarListingEntry,
+} from "./bazaar-listing.ts";
 export { runStartupChecks, type StartupCheckOptions } from "./startup-checks.ts";
 export {
   createSettleHook,
@@ -73,6 +85,15 @@ export {
   type StoredMeterVoucher,
   type CloseMeterResult,
 } from "./hooks/meter.ts";
+export {
+  MemoryMeterVoucherStore,
+  FileMeterVoucherStore,
+  MeterVoucherStoreError,
+  assertValidMeterVoucher,
+  type MeterVoucherStore,
+  type MeterCapTerms,
+  type MeterVoucherErrorCode,
+} from "./hooks/meter-store.ts";
 export {
   createRoutePricingTable,
   RouteTableError,

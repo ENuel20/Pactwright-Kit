@@ -38,9 +38,53 @@ Create and fund an agent keypair with testnet USDC.
 
 Top up an existing agent keypair from a sponsor account.
 
+### `pactwright budget-check <agent-address>`
+
+Show an agent account's XLM fee reserve and USDC balance. Warns when the USDC balance is below `--warn-usdc`.
+
+Flags:
+
+- `--warn-usdc <amount>` — warn when the USDC balance is below this amount.
+- `--network <testnet|pubnet>` — network to read (default: `STELLAR_NETWORK`, then `testnet`).
+- `--horizon-url <url>` — Horizon URL (default: `HORIZON_URL`, then the network's Horizon).
+- `--json` — print a single JSON object to stdout.
+- `--help`, `-h` — show help.
+
+Exit codes: `0` balances read, `1` the account could not be read, `2` usage error.
+
 ### `pactwright demo`
 
 Buy once from a pact-protected seller on testnet and check the receipt.
+
+### `pactwright keygen`
+
+Generate Stellar Ed25519 keypairs in StrKey (`G…`/`S…`) and raw 32-byte hex formats.
+
+Flags:
+
+- `--format <env|json>` — output format (default `env`).
+- `--count <n>` — number of keypairs to generate, `1..10` (default `1`).
+- `--out <path>` — write output to a file with mode `0600` instead of stdout.
+- `--help`, `-h` — show help.
+
+### `pactwright condition-validate <file>`
+
+Validate a condition JSON file against verifier schemas and print its canonical JSON and 64-hex `condition_hash`.
+
+Flags:
+
+- `--json` — print a single JSON object to stdout.
+- `--help`, `-h` — show help.
+
+### `pactwright verifier-health [url]`
+
+Probe a verifier deployment's `GET /health` endpoint, display uptime, verdict counters and error rate, and exit `2` if error rate strictly exceeds `--max-error-rate`.
+
+Flags:
+
+- `--max-error-rate <n>` — maximum allowed failure rate between `0` and `1` (default `0.05`).
+- `--json` — print a single JSON object to stdout.
+- `--help`, `-h` — show help.
 
 ### `pactwright doctor`
 
@@ -59,6 +103,21 @@ Exit codes: `0` all required checks passed, `1` one or more checks failed, `2` u
 ### `pactwright canary`
 
 Buy, publish evidence, get a verdict and report it to Studio.
+
+### `pactwright deadlines`
+
+Convert human durations (for example `5m`, `1h`) into Stellar ledger deadline numbers (about 5 seconds per ledger) and check them against `max_pact_ledgers`.
+
+Flags:
+
+- `--current-ledger <n>` — current ledger number (required).
+- `--verdict-window <duration>` — duration until `verdict_deadline`; positive integer with `s`, `m`, `h` or `d` suffix (required).
+- `--settle-window <duration>` — duration until `settle_deadline`; must be longer than the verdict window (required).
+- `--max-pact-ledgers <n>` — maximum allowed ledger span for the pact (optional).
+- `--json` — print a single JSON object.
+- `--help`, `-h` — show help.
+
+Exit codes: `0` success, `2` invalid or missing input.
 
 ## Global options
 
@@ -80,6 +139,7 @@ Buy, publish evidence, get a verdict and report it to Studio.
 - `STELLAR_RPC_URL` — Soroban RPC endpoint for on-chain reads.
 - `PACT_CONTRACT_ID` — pact contract used for on-chain reads.
 - `STELLAR_NETWORK` — `testnet` or `pubnet`.
+- `HORIZON_URL` — Horizon endpoint used by `budget-check`.
 
 ## Examples
 
@@ -87,5 +147,6 @@ Buy, publish evidence, get a verdict and report it to Studio.
 pactwright envelope "verdict-v1 sha256=<64 hex> uri=https://verifier.example/v1/envelopes/<64 hex>"
 pactwright verify envelope.json
 pactwright pact <pact-id>
+pactwright deadlines --current-ledger 1000 --verdict-window 5m --settle-window 1h --json
 pactwright --version
 ```
