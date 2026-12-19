@@ -13,7 +13,8 @@ export class ReputationBookerBob implements Reputation {
   private fetchImpl: typeof fetch;
 
   constructor(options?: BookerBobOptions) {
-    this.bookerBobApiUrl = options?.bookerBobApiUrl ?? process.env.BOOKERBOB_API_URL ?? "https://api.bookerbob.xyz";
+    this.bookerBobApiUrl =
+      options?.bookerBobApiUrl ?? process.env.BOOKERBOB_API_URL ?? "https://api.bookerbob.xyz";
     this.apiKey = options?.apiKey ?? process.env.BOOKERBOB_API_KEY;
     this.fetchImpl = options?.fetchImpl ?? globalThis.fetch;
   }
@@ -27,7 +28,7 @@ export class ReputationBookerBob implements Reputation {
     const sellers = listings.map((l) => l.seller);
     const url = `${this.bookerBobApiUrl.replace(/\/$/, "")}/v1/proven-reputation`;
 
-    let scoreMap = new Map<string, { score: number; reviews: number }>();
+    const scoreMap = new Map<string, { score: number; reviews: number }>();
     try {
       const res = await this.fetchImpl(url, {
         method: "POST",
@@ -39,8 +40,22 @@ export class ReputationBookerBob implements Reputation {
       });
 
       if (res.ok) {
-        const data = (await res.json()) as { scores: Record<string, { score: number; reviews: number }> };
-        scoreMap = new Map(Object.entries(data.scores));
+        const data = (await res.json()) as {
+          scores?: Record<string, { score: number; reviews: number }>;
+        };
+        if (data && typeof data === "object" && data.scores && typeof data.scores === "object") {
+          for (const [k, v] of Object.entries(data.scores)) {
+            if (
+              v &&
+              typeof v.score === "number" &&
+              Number.isFinite(v.score) &&
+              typeof v.reviews === "number" &&
+              Number.isFinite(v.reviews)
+            ) {
+              scoreMap.set(k, v);
+            }
+          }
+        }
       }
     } catch {
       // Offline fallback: rank by refund float & price
@@ -57,7 +72,8 @@ export class ReputationBookerBob implements Reputation {
       }
 
       // Default baseline score derived from float & mode
-      const floatVal = listing.refundFloat ? parseFloat(listing.refundFloat) : 0;
+      const parsedFloat = listing.refundFloat ? Number(listing.refundFloat) : 0;
+      const floatVal = Number.isFinite(parsedFloat) && parsedFloat > 0 ? parsedFloat : 0;
       const baseScore = listing.mode === "escrow" ? 80 : Math.min(70, 50 + floatVal * 0.1);
       return {
         ...listing,
