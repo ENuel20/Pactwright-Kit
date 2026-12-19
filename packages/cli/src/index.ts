@@ -12,6 +12,10 @@ import { demo } from "./commands/demo.ts";
 import { keygen } from "./commands/keygen.ts";
 import { conditionValidate } from "./commands/condition-validate.ts";
 import { verifierHealth } from "./commands/verifier-health.ts";
+import { receiptVerify } from "./commands/receipt-verify.ts";
+import { simulate402 } from "./commands/simulate-402.ts";
+import { hash } from "./commands/hash.ts";
+import { completions } from "./commands/completions.ts";
 import { canary } from "./commands/canary.ts";
 import { deadlines } from "./commands/deadlines.ts";
 import {
@@ -113,6 +117,24 @@ export {
   type DeadlinesInput,
   type DeadlinesResult,
 } from "./commands/deadlines.ts";
+export {
+  receiptVerify,
+  MAX_CERTIFICATE_BYTES,
+  type ReceiptVerifyCommandOptions,
+} from "./commands/receipt-verify.ts";
+export {
+  simulate402,
+  type Simulate402CommandOptions,
+  type Simulate402OfferReport,
+} from "./commands/simulate-402.ts";
+export { hash, type HashCommandOptions } from "./commands/hash.ts";
+export {
+  completions,
+  generateCompletions,
+  SUPPORTED_SHELLS,
+  type CompletionsCommandOptions,
+  type SupportedShell,
+} from "./commands/completions.ts";
 
 export const VERSION = "0.2.0";
 
@@ -133,9 +155,17 @@ const commands: Record<string, (args: string[], options?: CliIo) => Promise<void
   keygen,
   "condition-validate": conditionValidate,
   "verifier-health": verifierHealth,
+  "receipt-verify": receiptVerify,
+  "simulate-402": simulate402,
+  hash,
+  completions,
   canary,
   deadlines,
 };
+
+export function registeredCommands(): string[] {
+  return Object.keys(commands);
+}
 
 export function showHelp(log: (msg: string) => void = console.log): void {
   log(`Usage: pactwright <command> [options]
@@ -151,16 +181,20 @@ Commands:
   keygen              Generate Stellar Ed25519 keypairs in StrKey and hex formats
   condition-validate  Validate a condition JSON file and print its canonical condition_hash
   verifier-health     Probe a verifier /health endpoint and check its verdict error rate
+  receipt-verify      Verify a certificate JSON and Merkle proof offline
+  simulate-402        Inspect and validate a seller HTTP 402 offer (read-only)
+  hash                Compute canonical hashes (nonce, pact-id, condition, delivery)
+  completions         Generate shell tab-completion scripts (bash, zsh, fish)
   canary              Buy, publish evidence, get a verdict and report it to Studio (scheduled)
   deadlines           Convert durations to Stellar ledger deadlines
 
 Options:
-  --json               Print a single JSON object to stdout (pact, verify, deadlines)
-  --no-color           Disable ANSI color output (also respects NO_COLOR)
-  --quiet, -q          Suppress non-error informational output
-  --timeout-ms <ms>    Bound HTTP requests to a positive timeout in milliseconds
-  --help, -h           Show help
-  --version, -v        Show version number`);
+  --json             Print a single JSON object to stdout (pact, verify, deadlines, receipt-verify, simulate-402, hash)
+  --no-color         Disable ANSI color output (also respects NO_COLOR)
+  --quiet, -q        Suppress non-error informational output
+  --timeout-ms <ms>  Bound HTTP requests to a positive timeout in milliseconds
+  --help, -h         Show help
+  --version, -v      Show version number`);
 }
 
 export function showVersion(log: (msg: string) => void = console.log): void {

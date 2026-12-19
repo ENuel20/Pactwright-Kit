@@ -266,7 +266,7 @@ describe("Pactwright CLI Commands", () => {
       } catch (err: unknown) {
         const error = err as { status?: number; stderr?: Buffer | string };
         expect(error.status).toBe(2);
-        expect(error.stderr?.toString()).toContain("usage: pactwright <verify|envelope|pact|agent-create|agent-topup|budget-check|demo|keygen|condition-validate|verifier-health|canary|deadlines>");
+        expect(error.stderr?.toString()).toContain("usage: pactwright <verify|envelope|pact|agent-create|agent-topup|budget-check|demo|keygen|condition-validate|verifier-health|receipt-verify|simulate-402|hash|completions|canary|deadlines>");
       }
     });
   });
