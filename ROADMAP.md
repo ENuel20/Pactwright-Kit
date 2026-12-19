@@ -8,8 +8,8 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-18 |
-| Progress | **117 / 124 tasks (94%)** |
+| Last updated | 2026-12-19 |
+| Progress | **117 / 123 tasks (95%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -18,7 +18,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 | Section | Tasks | Done | % |
 |---|---|---|---|
 | Foundations (this repo) | 7 | 7 | 100% |
-| Phase 3 — Kit | 39 | 36 | 92% |
+| Phase 3 — Kit | 38 | 36 | 95% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
 | Phase 9 — v2 | 7 | 7 | 100% |
@@ -71,7 +71,6 @@ SDK, MCP and CLI for M0 and M2.
 - [x] **K-17** Publish the Kit packages to npm under `@pactwright-kit` with provenance — core · T · K-16 — the scope `@pactwright` belongs to another npm account, so all publishable packages (including the two vendored dependencies, published as `@pactwright-kit/witness-core` and `@pactwright-kit/accensa-sdk`) use the fresh `@pactwright-kit` scope with `publishConfig` public+provenance; `release.yml` publishes via changesets using the `NPM_TOKEN` secret; the scaffolder installs from npm by default and READMEs install from npm.
 - [x] **K-31** `@pactwright/cli` README command reference, exit codes and sync test (#273, 2026-12-16)
 - [x] **K-40** `discovery-bazaar` pagination, malformed-entry filtering, and timeout hardening with edge tests (#290, 2026-12-18)
-- [ ] **K-39** Publish `@pactwright/*` 0.1.0 to npm — core · T · K-16 — reopened: `@pactwright/*` is not on npm (E404); needs the npm scope (F-01) and a token. **2026-11-30:** a second blocker, found while scaffolding a seller: `@pactwright/seller` depends on `@accensa/sdk` and `@pactwright/cli` on `@witness/core`, both `workspace:*` packages vendored here and marked `private`, so a published `@pactwright/seller` would name a dependency that is not on npm. Publishing needs those two bundled into the packages that use them, or published under a Pactwright name with their licences. K-22 distributes all ten packages as release tarballs in the meantime
 - [x] **K-33** `pactwright deadlines` calculator converting durations to Stellar ledger deadlines with max-pact-ledgers and ordering checks (issue #263, 2026-12-18)
 - [x] **K-34** Seller startup-checks failure matrix across testnet and pubnet with pubnet guard and trustline checks (issue #251, 2026-12-18)
 - [x] **K-35** `agent`: pluggable `IdempotencyStore` with memory and atomic file-backed adapters, TTL cleanup and crash-recovery reload (#351, 2026-12-18)
@@ -181,7 +180,8 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
-| 2026-12-18 | `fix/issues-290-296-304-305` (#290, #296, #304, #305) | K-40, V-58..V-57 (new, `[x]`) | Hardened `DiscoveryBazaar` with pagination, malformed-entry filtering and timeout aborts (`discovery-bazaar-edges.test.ts`); added `AnthropicProvider` (`models/providers/anthropic.ts`) with pinned model IDs, explicit effort, zero sampling params and refusal handling; added outbound SSRF protection guard (`security/ssrf.ts`) blocking private IPv4/IPv6, IPv4-mapped IPv6, DNS rebinding and unsafe redirects; added bounded per-IP and per-`pact_id` rate limiter middleware (`middleware/rate-limit.ts`) for `POST /v1/verdicts` that never limits `GET /health`. |
+| 2026-12-19 | `fix/roadmap-341-renumber` | K-40, V-57..V-59 (status unchanged) | Removed a stale pre-rename K-17 line that the #341 merge carried in as K-39, and corrected the #341 log row to name its new tasks V-57..V-59. |
+| 2026-12-18 | `fix/issues-290-296-304-305` (#290, #296, #304, #305) | K-40, V-57..V-59 (new, `[x]`) | Hardened `DiscoveryBazaar` with pagination, malformed-entry filtering and timeout aborts (`discovery-bazaar-edges.test.ts`); added `AnthropicProvider` (`models/providers/anthropic.ts`) with pinned model IDs, explicit effort, zero sampling params and refusal handling; added outbound SSRF protection guard (`security/ssrf.ts`) blocking private IPv4/IPv6, IPv4-mapped IPv6, DNS rebinding and unsafe redirects; added bounded per-IP and per-`pact_id` rate limiter middleware (`middleware/rate-limit.ts`) for `POST /v1/verdicts` that never limits `GET /health`. |
 | 2026-12-18 | `fix/issues-269-276-277-279` (#269, #276, #277, #279) | K-08, K-09, K-12, K-26 (status unchanged) | Added CLI runtime helpers (`packages/cli/src/runtime.ts`) for `--no-color`/`NO_COLOR`, `--quiet`, `--timeout-ms`, AbortController timeout utilities, and deterministic exit codes (#269); added client-side `BudgetGuard` (`packages/agent/src/budget-guard.ts`) with BigInt stroop per-tx/rolling-window caps, seller allow/block lists, and mode checks (#276); added read-only `buyDryRun()` pre-flight inspection (`packages/agent/src/dry-run.ts`) with strict `PactwrightExtraSchema` validation and zero signing (#277); added `reclaimExpiredPact()` permissionless `release` helper (`packages/agent/src/reclaim.ts`) checking all three eligibility rules locally before `/pact/submit` (#279), each with unit and fail-closed tests. Progress unchanged, 104 / 111. |
 | 2026-12-18 | `fix/issues-287-288-289-295` (#287, #288, #289, #295) | P7-12, P7-13, P9-01, P9-03, K-11, K-15 (status unchanged) | Added fail-closed contract test suites for `gate-vespi` (`packages/adapters/test/gate-vespi-contract.test.ts`, enforcing lower approved amount, expired grant, and invalid input checks) and `wallet-pollar` (`packages/adapters/test/wallet-pollar-contract.test.ts`, enforcing empty/missing signature and public-key mismatch checks), added anti-self-dealing and weighting edge tests for `reputation-bookerbob` and `reputation-weighting` (`packages/adapters/test/reputation-weighting-edges.test.ts`), and added `examples/agent-mcp-client` with offline `InMemoryTransport` tests demonstrating MCP tool discovery, budget checks, safe purchase, and graceful refusal handling. Progress unchanged, 104/111. |
 | 2026-12-18 | `fix/issues-283-285-292-293` (#283, #285, #292, #293) | K-02, K-11, K-13 (status unchanged) | Added structured `PactwrightError` hierarchy with secret-stripping `toJSON()` (`packages/core/src/errors.ts`), `DiscoveryStatic` JSON-file/in-memory catalog adapter validated with `PactwrightExtraSchema` (`packages/adapters/src/discovery-static/index.ts`), `pactwright_preview_offer` read-only 402 preview tool with SSRF guard (`packages/mcp/src/tools/preview-offer.ts`), and MCP prompt templates `safe-purchase`, `verify-receipt`, `triage-dispute` (`packages/mcp/src/prompts/index.ts`), each with unit and negative/fail-closed tests. Progress unchanged, 104/111. |
