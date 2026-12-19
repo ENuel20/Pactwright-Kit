@@ -135,6 +135,176 @@ export const CertificateSchema = z.object({
   txs: z.array(z.object({ stage: z.string(), hash: z.string() })),
 });
 
+// ---------- verifier condition schemas ----------
+const JsonSchemaType = z.enum(["object", "array", "string", "number", "integer", "boolean", "null"]);
+const HARD_MAX_CONDITION_BYTES = 10 * 1024 * 1024;
+
+interface ModelFreeSchemaNode {
+  type?: z.infer<typeof JsonSchemaType> | z.infer<typeof JsonSchemaType>[];
+  enum?: unknown[];
+  const?: unknown;
+  properties?: Record<string, ModelFreeSchemaNode>;
+  required?: string[];
+  additionalProperties?: boolean;
+  items?: ModelFreeSchemaNode;
+  minItems?: number;
+  maxItems?: number;
+  minLength?: number;
+  maxLength?: number;
+  minimum?: number;
+  maximum?: number;
+  title?: string;
+  description?: string;
+}
+
+const ModelFreeSchemaNodeSchema: z.ZodType<ModelFreeSchemaNode> = z.lazy(() =>
+  z.strictObject({
+    type: z.union([JsonSchemaType, z.array(JsonSchemaType).min(1)]).optional(),
+    enum: z.array(z.unknown()).min(1).optional(),
+    const: z.unknown().optional(),
+    properties: z.record(z.string(), ModelFreeSchemaNodeSchema).optional(),
+    required: z.array(z.string()).optional(),
+    additionalProperties: z.boolean().optional(),
+    items: ModelFreeSchemaNodeSchema.optional(),
+    minItems: z.number().int().nonnegative().optional(),
+    maxItems: z.number().int().nonnegative().optional(),
+    minLength: z.number().int().nonnegative().optional(),
+    maxLength: z.number().int().nonnegative().optional(),
+    minimum: z.number().optional(),
+    maximum: z.number().optional(),
+    title: z.string().optional(),
+    description: z.string().optional(),
+  }),
+);
+
+interface DeliverySchemaNode {
+  type?: z.infer<typeof JsonSchemaType> | z.infer<typeof JsonSchemaType>[];
+  required?: string[];
+  properties?: Record<string, DeliverySchemaNode>;
+  items?: DeliverySchemaNode;
+  additionalProperties?: boolean;
+}
+
+const DeliverySchemaNodeSchema: z.ZodType<DeliverySchemaNode> = z.lazy(() =>
+  z.object({
+    type: z.union([JsonSchemaType, z.array(JsonSchemaType)]).optional(),
+    required: z.array(z.string()).optional(),
+    properties: z.record(z.string(), DeliverySchemaNodeSchema).optional(),
+    items: DeliverySchemaNodeSchema.optional(),
+    additionalProperties: z.boolean().optional(),
+  }),
+);
+
+const MediaFormatSchema = z.enum(["png", "jpeg", "webp", "wav"]);
+
+export const VerifierConditionSchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("file.sha256"),
+    sha256: z.string().regex(/^[0-9a-f]{64}$/i, "expected a 64-character hex sha256 digest"),
+  }),
+  z
+    .object({
+      kind: z.literal("http.ok"),
+      minBytes: z.number().int().nonnegative().max(HARD_MAX_CONDITION_BYTES).optional(),
+      maxBytes: z.number().int().nonnegative().max(HARD_MAX_CONDITION_BYTES).optional(),
+    })
+    .refine((c) => c.maxBytes === undefined || c.maxBytes >= (c.minBytes ?? 1), {
+      path: ["maxBytes"],
+      message: "maxBytes must be greater than or equal to minBytes",
+    }),
+  z.object({
+    kind: z.literal("json.schema"),
+    schema: ModelFreeSchemaNodeSchema,
+    maxBytes: z.number().int().nonnegative().max(HARD_MAX_CONDITION_BYTES).optional(),
+  }),
+  z.object({
+    kind: z.literal("document.translation"),
+    lang: z.string().regex(/^[a-z]{2}$/i, "expected a two-letter ISO 639-1 language code"),
+    minPages: z.number().int().min(1),
+    maxUntranslatedSegments: z.number().int().nonnegative().optional(),
+  }),
+  z.object({
+    kind: z.literal("code.review"),
+    minCoveragePct: z.number().int().min(1).max(100).optional(),
+    maxCriticalIssues: z.number().int().nonnegative().optional(),
+  }),
+  z.object({
+    kind: z.literal("data-extraction"),
+    requiredFields: z.array(z.string().min(1)).min(1),
+    minPartialRatio: z.number().min(0).max(1).optional(),
+  }),
+  z.object({
+    kind: z.literal("json-schema-delivery"),
+    schema: DeliverySchemaNodeSchema,
+    recordArray: z.string().min(1).optional(),
+    minItems: z.number().int().min(1).optional(),
+    strict: z.boolean().optional(),
+  }),
+  z.object({
+    kind: z.literal("security-audit-report"),
+    requiredSections: z.array(z.string().min(1)).min(1).optional(),
+    minFindings: z.number().int().nonnegative().optional(),
+    maxCriticalIssues: z.number().int().nonnegative().optional(),
+    expectedCommit: z.string().regex(/^[0-9a-f]{7,64}$/i).optional(),
+    requireVerifiedCommit: z.boolean().optional(),
+  }),
+  z
+    .object({
+      kind: z.literal("sql-analytics-result"),
+      requiredColumns: z.array(z.string().min(1)).min(1),
+      minRows: z.number().int().nonnegative().optional(),
+      maxRows: z.number().int().nonnegative().optional(),
+      keyColumns: z.array(z.string().min(1)).optional(),
+      maxNullRatio: z.number().min(0).max(1).optional(),
+      minTimestamp: z.string().datetime().optional(),
+      maxTimestamp: z.string().datetime().optional(),
+    })
+    .refine((c) => c.maxRows === undefined || (c.minRows ?? 0) <= c.maxRows, {
+      path: ["maxRows"],
+      message: "minRows must not exceed maxRows",
+    }),
+  z.object({
+    kind: z.literal("web-scrape-completeness"),
+    requestedUrls: z.array(z.string().min(1)).min(1),
+    minTextLength: z.number().int().nonnegative().optional(),
+    detectBlockPages: z.boolean().optional(),
+  }),
+  z
+    .object({
+      kind: z.literal("media-asset-delivery"),
+      allowedFormats: z.array(MediaFormatSchema).min(1).optional(),
+      minWidth: z.number().int().positive().optional(),
+      minHeight: z.number().int().positive().optional(),
+      minBytes: z.number().int().nonnegative().optional(),
+      maxBytes: z.number().int().nonnegative().optional(),
+    })
+    .refine((c) => c.minBytes === undefined || c.maxBytes === undefined || c.minBytes <= c.maxBytes, {
+      path: ["maxBytes"],
+      message: "minBytes must not exceed maxBytes",
+    }),
+  z.object({
+    kind: z.literal("api-sla-response"),
+    contentType: z.string().min(1).optional(),
+    mustBeNonEmpty: z.boolean().optional(),
+    forbiddenPatterns: z.array(z.string().min(1)).optional(),
+    requiredJsonPaths: z.array(z.string().min(1)).optional(),
+    maxLatencyMs: z.number().nonnegative().optional(),
+  }),
+  z
+    .object({
+      kind: z.literal("summarization-quality"),
+      minWords: z.number().int().min(1).optional(),
+      maxWords: z.number().int().min(1),
+      targetLanguage: z.string().regex(/^[a-z]{2}$/i, "expected a two-letter ISO 639-1 language code"),
+      requireCitations: z.boolean().optional(),
+      minCoverageScore: z.number().min(0).max(1).optional(),
+    })
+    .refine((c) => (c.minWords ?? 1) <= c.maxWords, {
+      path: ["maxWords"],
+      message: "minWords must not exceed maxWords",
+    }),
+]);
+
 export type Mode = z.infer<typeof ModeSchema>;
 export type PactState = z.infer<typeof PactStateSchema>;
 export type Transition = z.infer<typeof TransitionSchema>;
@@ -147,3 +317,4 @@ export type UsageVoucher = z.infer<typeof UsageVoucherSchema>;
 export type DeliveryReceipt = z.infer<typeof DeliveryReceiptSchema>;
 export type LeafInput = z.infer<typeof LeafInputSchema>;
 export type Certificate = z.infer<typeof CertificateSchema>;
+export type VerifierCondition = z.infer<typeof VerifierConditionSchema>;

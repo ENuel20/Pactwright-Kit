@@ -1,6 +1,11 @@
 /** v1: keep the latest usage voucher; call close_meter. ROADMAP P7-03. */
 import { Keypair } from "@stellar/stellar-base";
 import { usageMessage, type UsageVoucher } from "@pactwright-kit/core";
+import {
+  assertValidMeterVoucher,
+  type MeterCapTerms,
+  type MeterVoucherStore,
+} from "./meter-store.ts";
 
 export interface StoredMeterVoucher {
   pactId: string;
@@ -14,6 +19,10 @@ export interface MeterHookOptions {
   facilitatorUrl?: string;
   fetchImpl?: typeof fetch;
   apiKey?: string;
+  /** Optional pluggable persistence store for cumulative usage vouchers. */
+  store?: MeterVoucherStore;
+  /** Optional default meter cap terms (`unitPrice`, `cap`) enforced on every voucher. */
+  terms?: MeterCapTerms;
 }
 
 export interface CloseMeterResult {
@@ -29,22 +38,36 @@ export class MeterHook {
   private facilitatorUrl: string;
   private fetchImpl: typeof fetch;
   private apiKey?: string;
+  private store?: MeterVoucherStore;
+  private defaultTerms?: MeterCapTerms;
 
   constructor(options?: MeterHookOptions) {
     this.facilitatorUrl =
       options?.facilitatorUrl ?? process.env.FACILITATOR_URL ?? "https://facilitator.pactwright.dev";
     this.fetchImpl = options?.fetchImpl ?? globalThis.fetch;
     this.apiKey = options?.apiKey ?? process.env.FACILITATOR_API_KEY;
+    this.store = options?.store;
+    this.defaultTerms = options?.terms;
+    if (this.store) {
+      const initial = this.store.list();
+      if (Array.isArray(initial)) {
+        for (const v of initial) {
+          this.vouchers.set(v.pactId.toLowerCase(), v);
+        }
+      }
+    }
   }
 
   /**
    * Validates and records an incoming usage voucher.
-   * Ensures the signature is valid for the buyer key and units are monotonically increasing.
+   * Ensures the signature is valid for the buyer key, units are monotonically increasing,
+   * and (when meter cap terms are supplied) `units * unitPrice <= cap`.
    */
   async onUsageVoucher(
     pactId: string,
     voucher: { units?: number; signature: string; voucher?: { units: number } },
     buyerPublicKey: string,
+    terms?: MeterCapTerms,
   ): Promise<StoredMeterVoucher> {
     const units = typeof voucher.units === "number" ? voucher.units : voucher.voucher?.units;
     if (typeof units !== "number") {
@@ -64,34 +87,39 @@ export class MeterHook {
       throw new Error(`Invalid voucher signature for pact ${pactId} from buyer ${buyerPublicKey}`);
     }
 
-    const existing = this.vouchers.get(pactId);
-    if (existing && units <= existing.units) {
-      throw new Error(
-        `Voucher units must strictly increase: received ${units}, current is ${existing.units}`,
-      );
-    }
-
-    const stored: StoredMeterVoucher = {
-      pactId,
+    const normalizedId = pactId.toLowerCase();
+    const effectiveTerms = terms ?? this.defaultTerms;
+    const candidate: StoredMeterVoucher = {
+      pactId: normalizedId,
       units,
       signature: voucher.signature,
       buyerPublicKey,
       receivedAt: Date.now(),
     };
 
-    this.vouchers.set(pactId, stored);
+    let stored: StoredMeterVoucher;
+    if (this.store) {
+      stored = await this.store.save(candidate, effectiveTerms);
+    } else {
+      const existing = this.vouchers.get(normalizedId);
+      stored = assertValidMeterVoucher(candidate, existing, effectiveTerms);
+    }
+
+    this.vouchers.set(normalizedId, stored);
     return stored;
   }
 
   getLatestVoucher(pactId: string): StoredMeterVoucher | undefined {
-    return this.vouchers.get(pactId);
+    return this.vouchers.get(pactId.toLowerCase());
   }
 
   /**
    * Submits the latest voucher to close the meter via /pact/submit.
    */
   async closeMeter(pactId: string): Promise<CloseMeterResult> {
-    const latest = this.vouchers.get(pactId);
+    const normalizedId = pactId.toLowerCase();
+    const latest =
+      this.vouchers.get(normalizedId) ?? (this.store ? (await this.store.get(normalizedId)) ?? undefined : undefined);
     if (!latest) {
       throw new Error(`No usage voucher found for pact ${pactId}`);
     }

@@ -43,7 +43,10 @@ export function computeWeightedReputation(
     validRecords.push(record);
   }
 
-  if (validRecords.length === 0) {
+  const safeCurrentLedger =
+    Number.isFinite(currentLedger) && currentLedger >= 0 ? currentLedger : 0;
+
+  if (!seller || seller.trim().length === 0 || validRecords.length === 0) {
     return {
       seller,
       score: 0,
@@ -58,26 +61,26 @@ export function computeWeightedReputation(
   const buyersMap = new Map<string, number>();
   let totalVolume = 0;
   let successCount = 0;
-  let minLedger = currentLedger;
+  let minLedger = safeCurrentLedger;
 
   for (const r of validRecords) {
     const buyerLower = r.buyer.toLowerCase();
     buyersMap.set(buyerLower, (buyersMap.get(buyerLower) ?? 0) + 1);
 
-    const amt = parseFloat(r.amount);
-    totalVolume += isNaN(amt) ? 0 : amt;
+    const amt = Number(r.amount);
+    totalVolume += Number.isFinite(amt) && amt > 0 ? amt : 0;
 
     if (r.verdict === "allow") {
       successCount++;
     }
 
-    if (r.ledgerSeq < minLedger) {
+    if (Number.isFinite(r.ledgerSeq) && r.ledgerSeq >= 0 && r.ledgerSeq < minLedger) {
       minLedger = r.ledgerSeq;
     }
   }
 
   const uniqueBuyers = buyersMap.size;
-  const ageLedgers = Math.max(0, currentLedger - minLedger);
+  const ageLedgers = Math.max(0, safeCurrentLedger - minLedger);
 
   // Wash trading detection: if one buyer makes up >50% of trades when count >= 4
   let maxTradesByOneBuyer = 0;
