@@ -56,6 +56,36 @@ Exit codes: `0` balances read, `1` the account could not be read, `2` usage erro
 
 Buy once from a pact-protected seller on testnet and check the receipt.
 
+### `pactwright keygen`
+
+Generate Stellar Ed25519 keypairs in StrKey (`G…`/`S…`) and raw 32-byte hex formats.
+
+Flags:
+
+- `--format <env|json>` — output format (default `env`).
+- `--count <n>` — number of keypairs to generate, `1..10` (default `1`).
+- `--out <path>` — write output to a file with mode `0600` instead of stdout.
+- `--help`, `-h` — show help.
+
+### `pactwright condition-validate <file>`
+
+Validate a condition JSON file against verifier schemas and print its canonical JSON and 64-hex `condition_hash`.
+
+Flags:
+
+- `--json` — print a single JSON object to stdout.
+- `--help`, `-h` — show help.
+
+### `pactwright verifier-health [url]`
+
+Probe a verifier deployment's `GET /health` endpoint, display uptime, verdict counters and error rate, and exit `2` if error rate strictly exceeds `--max-error-rate`.
+
+Flags:
+
+- `--max-error-rate <n>` — maximum allowed failure rate between `0` and `1` (default `0.05`).
+- `--json` — print a single JSON object to stdout.
+- `--help`, `-h` — show help.
+
 ### `pactwright canary`
 
 Buy, publish evidence, get a verdict and report it to Studio.

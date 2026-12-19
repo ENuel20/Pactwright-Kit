@@ -9,6 +9,9 @@ import { agentCreate } from "./commands/agent-create.ts";
 import { agentTopup } from "./commands/agent-topup.ts";
 import { budgetCheck } from "./commands/budget-check.ts";
 import { demo } from "./commands/demo.ts";
+import { keygen } from "./commands/keygen.ts";
+import { conditionValidate } from "./commands/condition-validate.ts";
+import { verifierHealth } from "./commands/verifier-health.ts";
 import { canary } from "./commands/canary.ts";
 import { deadlines } from "./commands/deadlines.ts";
 import {
@@ -81,6 +84,24 @@ export {
   type DemoCommandOptions,
   type DemoOffer,
 } from "./commands/demo.ts";
+export {
+  keygen,
+  MAX_KEYGEN_COUNT,
+  type KeygenFormat,
+  type GeneratedKeypair,
+  type KeygenCommandOptions,
+} from "./commands/keygen.ts";
+export {
+  conditionValidate,
+  type ConditionValidateCommandOptions,
+  type FormattedValidationIssue,
+} from "./commands/condition-validate.ts";
+export {
+  verifierHealth,
+  DEFAULT_MAX_ERROR_RATE,
+  type VerifierHealthCommandOptions,
+  type VerifierHealthReport,
+} from "./commands/verifier-health.ts";
 
 export {
   deadlines,
@@ -109,6 +130,9 @@ const commands: Record<string, (args: string[], options?: CliIo) => Promise<void
   "agent-topup": agentTopup,
   "budget-check": budgetCheck,
   demo,
+  keygen,
+  "condition-validate": conditionValidate,
+  "verifier-health": verifierHealth,
   canary,
   deadlines,
 };
@@ -117,15 +141,18 @@ export function showHelp(log: (msg: string) => void = console.log): void {
   log(`Usage: pactwright <command> [options]
 
 Commands:
-  verify        Verify a signed verdict offline
-  envelope      Load a verdict envelope and show the result of every check
-  pact          Display terms, receipt, or certificate for a pact
-  agent-create  Create and fund an agent keypair with testnet USDC
-  agent-topup   Top up an existing agent keypair from a sponsor account
-  budget-check  Show an agent account's XLM fee reserve and USDC balance
-  demo          Buy once from a pact-protected seller on testnet and check the receipt
-  canary        Buy, publish evidence, get a verdict and report it to Studio (scheduled)
-  deadlines     Convert durations to Stellar ledger deadlines
+  verify              Verify a signed verdict offline
+  envelope            Load a verdict envelope and show the result of every check
+  pact                Display terms, receipt, or certificate for a pact
+  agent-create        Create and fund an agent keypair with testnet USDC
+  agent-topup         Top up an existing agent keypair from a sponsor account
+  budget-check        Show an agent account's XLM fee reserve and USDC balance
+  demo                Buy once from a pact-protected seller on testnet and check the receipt
+  keygen              Generate Stellar Ed25519 keypairs in StrKey and hex formats
+  condition-validate  Validate a condition JSON file and print its canonical condition_hash
+  verifier-health     Probe a verifier /health endpoint and check its verdict error rate
+  canary              Buy, publish evidence, get a verdict and report it to Studio (scheduled)
+  deadlines           Convert durations to Stellar ledger deadlines
 
 Options:
   --json               Print a single JSON object to stdout (pact, verify, deadlines)
