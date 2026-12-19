@@ -11,6 +11,36 @@ import { budgetCheck } from "./commands/budget-check.ts";
 import { demo } from "./commands/demo.ts";
 import { canary } from "./commands/canary.ts";
 import { deadlines } from "./commands/deadlines.ts";
+import {
+  CliRuntimeError,
+  EXIT_CODES,
+  formatOutput,
+  parseGlobalFlags,
+} from "./runtime.ts";
+
+export {
+  CliRuntimeError,
+  DEFAULT_TIMEOUT_MS,
+  EXIT_CODES,
+  MAX_TIMEOUT_MS,
+  createFetchWithTimeout,
+  createLogger,
+  createTimeoutSignal,
+  formatOutput,
+  isColorDisabled,
+  isNoColorEnv,
+  parseGlobalFlags,
+  parseTimeoutMs,
+  stripAnsi,
+  withTimeout,
+  type CliLogger,
+  type ColorDetectionOptions,
+  type CreateLoggerOptions,
+  type ExitCode,
+  type GlobalFlags,
+  type ParsedGlobalFlags,
+  type TimeoutHandle,
+} from "./runtime.ts";
 
 export { verify, type VerifyCommandOptions } from "./commands/verify.ts";
 export { pact, type PactCommandOptions } from "./commands/pact.ts";
@@ -98,9 +128,12 @@ Commands:
   deadlines     Convert durations to Stellar ledger deadlines
 
 Options:
-  --json         Print a single JSON object to stdout (pact, verify, deadlines)
-  --help, -h     Show help
-  --version, -v  Show version number`);
+  --json               Print a single JSON object to stdout (pact, verify, deadlines)
+  --no-color           Disable ANSI color output (also respects NO_COLOR)
+  --quiet, -q          Suppress non-error informational output
+  --timeout-ms <ms>    Bound HTTP requests to a positive timeout in milliseconds
+  --help, -h           Show help
+  --version, -v        Show version number`);
 }
 
 export function showVersion(log: (msg: string) => void = console.log): void {
@@ -127,34 +160,48 @@ function isDirectExecution(): boolean {
 export async function runCli(args: string[], io: CliIo = {}): Promise<number> {
   const log = io.log ?? console.log;
   const errorLog = io.error ?? console.error;
-  const [name, ...cmdArgs] = args;
+  let parsed;
+  try {
+    parsed = parseGlobalFlags(args);
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err);
+    errorLog(formatOutput(msg, { noColor: true }));
+    return err instanceof CliRuntimeError ? err.exitCode : EXIT_CODES.ERROR;
+  }
+  const { flags, rest } = parsed;
+  const [name, ...cmdArgs] = rest;
 
   if (name === undefined || name === "--help" || name === "-h" || name === "help") {
     showHelp(log);
-    return 0;
+    return EXIT_CODES.OK;
   }
 
   if (name === "--version" || name === "-v" || name === "version") {
     showVersion(log);
-    return 0;
+    return EXIT_CODES.OK;
   }
 
   const command = commands[name];
   if (!command) {
-    errorLog(`usage: pactwright <${Object.keys(commands).join("|")}> [...args]`);
-    return 2;
+    errorLog(
+      formatOutput(`usage: pactwright <${Object.keys(commands).join("|")}> [...args]`, {
+        noColor: flags.noColor,
+      }),
+    );
+    return EXIT_CODES.USAGE;
   }
 
   try {
     await command(cmdArgs, io);
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
+    const code = err instanceof CliRuntimeError ? err.exitCode : EXIT_CODES.ERROR;
     if (cmdArgs.includes("--json")) {
-      log(JSON.stringify({ error: msg }));
+      log(JSON.stringify({ error: formatOutput(msg, { noColor: true }) }));
     } else {
-      errorLog(msg);
+      errorLog(formatOutput(msg, { noColor: flags.noColor }));
     }
-    return 1;
+    return code;
   }
   return typeof process.exitCode === "number" ? process.exitCode : 0;
 }
