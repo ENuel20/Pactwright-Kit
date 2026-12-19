@@ -2,13 +2,13 @@
  * Builds and validates Stellar ManageData operations / unsigned transactions
  * publishing a seller's `deliveryKey` on-chain (ADR-019 / V-14).
  */
+import type { xdr } from "@stellar/stellar-base";
 import {
   Account,
   BASE_FEE,
   Operation,
   StrKey,
   TransactionBuilder,
-  xdr,
   type Transaction,
 } from "@stellar/stellar-base";
 
