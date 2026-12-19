@@ -1,7 +1,8 @@
 /** Deterministic ModelAdapter for tests: queued readings, simulated delays, 429s and refusals. */
 import { createHash } from "node:crypto";
 import type { z } from "zod";
-import type { ModelAdapter, ModelReading } from "./types.ts";
+import type { ModelAdapter, ModelReadOptions, ModelReading } from "./types.ts";
+import { abortReason, requestSignal, throwIfAborted, validateTimeoutMs, waitOrAbort } from "./abort.ts";
 
 export type MockLlmResponse =
   | { output: unknown; delayMs?: number; modelId?: string; raw?: string }
@@ -53,12 +54,23 @@ export class MockLlmProvider implements ModelAdapter {
     schema: S,
     instructions: string,
     evidence: { mimeType: string; data: Uint8Array }[],
+    options?: ModelReadOptions,
   ): Promise<ModelReading<z.infer<S>> | "refusal"> {
     this.calls.push({ instructions, evidence });
     const scripted = this.queue.shift();
     if (scripted === undefined) throw new Error("MockLlmProvider: exhausted response queue (no scripted response left)");
     const delay = scripted === "refusal" ? this.delayMs : (scripted.delayMs ?? this.delayMs);
-    if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay));
+    throwIfAborted(options?.signal);
+    if (options?.timeoutMs !== undefined) validateTimeoutMs(options.timeoutMs);
+    if (delay > 0) {
+      const signal =
+        options?.timeoutMs === undefined
+          ? options?.signal
+          : requestSignal(options.timeoutMs, options.signal);
+      if (signal) await waitOrAbort(delay, signal);
+      else await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+    if (options?.signal?.aborted) throw abortReason(options.signal);
     if (scripted === "refusal" || (typeof scripted === "object" && "refusal" in scripted)) return "refusal";
     if (typeof scripted === "object" && "status" in scripted) {
       const err = Object.assign(new Error(scripted.message ?? `mock LLM HTTP ${scripted.status}`), { status: scripted.status });

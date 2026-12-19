@@ -147,6 +147,26 @@ paths:
                     const: "verdict_exists"
                   envelopeSha256:
                     type: "string"
+        410:
+          description: "The pact's verdict deadline has passed; no verdict can be recorded"
+          content:
+            application/json:
+              schema:
+                type: "object"
+                required:
+                  - "error"
+                  - "verdictDeadline"
+                  - "currentLedger"
+                  - "remainingSeconds"
+                properties:
+                  error:
+                    const: "verdict_deadline_passed"
+                  verdictDeadline:
+                    type: "integer"
+                  currentLedger:
+                    type: "integer"
+                  remainingSeconds:
+                    type: "number"
         413:
           description: "Request body over the configured cap"
           content:

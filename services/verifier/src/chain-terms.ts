@@ -23,6 +23,8 @@ export interface OnChainPact {
   conditionHash: string;
   /** `PactState`: 1 Funded, 2 Allowed, 3 Denied, 4 Settled, 5 Released. */
   state: number;
+  /** Last ledger `record_verdict` accepts, when the reader exposes it (needed for V-61). */
+  verdictDeadline?: number;
 }
 
 export interface ChainReader {
@@ -74,6 +76,15 @@ export async function checkTermsAgainstChain(terms: PactTerms, milestone: string
       }
       if (cap !== undefined && cap !== pact.cap) problems.push("cap does not match the pact on-chain");
       if (milestone === "delivery" && pact.state !== FUNDED) problems.push("the pact is no longer waiting for a verdict");
+      // The deadline decides whether a verdict can still be recorded. Read it from the chain when
+      // the reader exposes it, so a caller can't omit or inflate it to keep the verifier working.
+      if (pact.verdictDeadline !== undefined) {
+        if (terms.verdictDeadline === undefined) {
+          problems.push("verdictDeadline is required to check the pact on-chain");
+        } else if (terms.verdictDeadline !== pact.verdictDeadline) {
+          problems.push("verdictDeadline does not match the pact on-chain");
+        }
+      }
     }
   }
 
@@ -133,6 +144,7 @@ export function rpcChainReader(options: { rpcUrl: string; networkPassphrase: str
         cap: BigInt(pact.cap),
         conditionHash: Buffer.from(pact.condition_hash).toString("hex"),
         state: Number(pact.state),
+        verdictDeadline: Number(pact.verdict_deadline),
       };
     },
     async sellerDeliveryKey(seller) {

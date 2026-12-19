@@ -10,7 +10,14 @@
  */
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import type { ModelAdapter, ModelReading } from "./types.ts";
+import type { ModelAdapter, ModelReadOptions, ModelReading } from "./types.ts";
+import { requestSignal, resolveTimeoutMs, throwIfAborted, waitOrAbort } from "./abort.ts";
+
+export type LLMReadOptions<S extends z.ZodType = z.ZodType> = ModelReadOptions & {
+  modelId?: string;
+  mockOutput?: z.infer<S>;
+  refusal?: boolean;
+};
 
 export interface LLMAdapterOptions {
   provider?: string;
@@ -85,7 +92,9 @@ export class ProviderNeutralLLMAdapter implements ModelAdapter {
     // No default model: the model is pinned in configuration and recorded in every envelope.
     this.modelId = options?.modelId ?? process.env.VERIFIER_MODEL ?? "";
     this.effort = options?.effort ?? (process.env.VERIFIER_EFFORT?.trim() || undefined);
-    this.timeoutMs = options?.timeoutMs ?? (Number(process.env.VERIFIER_MODEL_TIMEOUT_MS) || 60_000);
+    this.timeoutMs = resolveTimeoutMs(
+      options?.timeoutMs ?? (Number(process.env.VERIFIER_MODEL_TIMEOUT_MS) || 60_000),
+    );
     this.maxAttempts = options?.maxAttempts ?? 4;
     // An empty value (as CI passes for an unset variable) means "the provider default", not "".
     this.baseUrl = (options?.baseUrl ?? process.env.LLM_BASE_URL)?.trim() || undefined;
@@ -98,8 +107,10 @@ export class ProviderNeutralLLMAdapter implements ModelAdapter {
     schema: S,
     instructions: string,
     evidence: { mimeType: string; data: Uint8Array }[],
-    options?: { modelId?: string; mockOutput?: z.infer<S>; refusal?: boolean },
+    options?: LLMReadOptions<S>,
   ): Promise<ModelReading<z.infer<S>> | "refusal"> {
+    const effectiveTimeoutMs = resolveTimeoutMs(this.timeoutMs, options?.timeoutMs);
+    throwIfAborted(options?.signal);
     // Refusal is only simulated when a caller asks for it explicitly; delivery text can never
     // trigger it, or a seller could force "no verdict" and the silence policy.
     if (options?.refusal) {
@@ -137,7 +148,7 @@ export class ProviderNeutralLLMAdapter implements ModelAdapter {
     const url = `${(this.baseUrl ?? "https://api.openai.com/v1").replace(/\/$/, "")}/chat/completions`;
     // Busy or rate-limited providers get a few bounded retries; a hung one times out.
     const init = () => ({
-      signal: AbortSignal.timeout(this.timeoutMs),
+      signal: requestSignal(effectiveTimeoutMs, options?.signal),
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -157,7 +168,8 @@ export class ProviderNeutralLLMAdapter implements ModelAdapter {
     for (let attempt = 1; attempt < this.maxAttempts && (res.status === 429 || res.status === 503); attempt++) {
       const retryAfter = Number(res.headers.get("retry-after"));
       const waitMs = Math.min(30_000, Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 2_000 * 2 ** attempt);
-      await new Promise((r) => setTimeout(r, waitMs));
+      await waitOrAbort(waitMs, options?.signal);
+      throwIfAborted(options?.signal);
       res = await this.fetchImpl(url, init());
     }
 

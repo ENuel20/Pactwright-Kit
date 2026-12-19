@@ -9,7 +9,8 @@
  */
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import type { ModelAdapter, ModelReading } from "../types.ts";
+import type { ModelAdapter, ModelReadOptions, ModelReading } from "../types.ts";
+import { requestSignal, resolveTimeoutMs, throwIfAborted, waitOrAbort } from "../abort.ts";
 
 export type LlmProvider = ModelAdapter;
 
@@ -167,7 +168,10 @@ export class AnthropicProvider implements ModelAdapter {
     schema: S,
     instructions: string,
     evidence: { mimeType: string; data: Uint8Array }[],
+    options?: ModelReadOptions,
   ): Promise<ModelReading<z.infer<S>> | "refusal"> {
+    const effectiveTimeoutMs = resolveTimeoutMs(this.timeoutMs, options?.timeoutMs);
+    throwIfAborted(options?.signal);
     if (!this.apiKey || this.apiKey.trim().length === 0) {
       throw new Error(
         "Anthropic API key is not configured: set ANTHROPIC_API_KEY or VERIFIER_LLM_API_KEY",
@@ -197,7 +201,7 @@ export class AnthropicProvider implements ModelAdapter {
     const body = JSON.stringify(payload);
     const makeInit = (): RequestInit => ({
       method: "POST",
-      signal: AbortSignal.timeout(this.timeoutMs),
+      signal: requestSignal(effectiveTimeoutMs, options?.signal),
       headers: {
         "Content-Type": "application/json",
         "x-api-key": this.apiKey!,
@@ -218,7 +222,8 @@ export class AnthropicProvider implements ModelAdapter {
         30_000,
         Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 2_000 * 2 ** attempt,
       );
-      await new Promise((r) => setTimeout(r, waitMs));
+      await waitOrAbort(waitMs, options?.signal);
+      throwIfAborted(options?.signal);
       res = await this.fetchImpl(url, makeInit());
     }
 

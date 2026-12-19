@@ -12,6 +12,7 @@ import { DecimalAmount, NotImplementedError, PactTermsSchema, type PactTerms } f
 import { EvidenceItemSchema, parseAnchorReference, type Keypair } from "@pactwright-kit/witness-core";
 import { checkTermsAgainstChain, rpcChainReader, type ChainReader } from "./chain-terms.ts";
 import type { VerifierConfig } from "./config.ts";
+import { DeadlineExpiredError } from "./deadline-guard.ts";
 import { createEvidenceLoader } from "./evidence.ts";
 import { VerdictMetrics } from "./metrics.ts";
 import { ProviderNeutralLLMAdapter } from "./models/llm.ts";
@@ -157,6 +158,17 @@ async function verdict(
         ...(request.minAmount ? { minAmount: request.minAmount } : {}),
       });
     } catch (e) {
+      if (e instanceof DeadlineExpiredError) {
+        return {
+          status: 410,
+          body: {
+            error: "verdict_deadline_passed",
+            verdictDeadline: e.verdictDeadline,
+            currentLedger: e.currentLedger,
+            remainingSeconds: e.remainingSeconds,
+          },
+        };
+      }
       if (e instanceof NotImplementedError) return { status: 501, body: { error: "not_implemented", roadmapTask: e.task } };
       throw e;
     }

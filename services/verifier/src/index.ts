@@ -21,4 +21,14 @@ export { createEvidenceLoader, EvidenceFetchError, DEFAULT_MAX_EVIDENCE_BYTES, t
 export { checkTermsAgainstChain, rpcChainReader, DELIVERY_KEY_DATA_NAME, type ChainReader, type OnChainPact } from "./chain-terms.ts";
 export { CHALLENGE_URL_DATA_NAME, challengeUrlFromDataValue } from "./non-delivery.ts";
 export { getModelFreeRuleSet, modelFreeRuleSets, type ModelFreeRuleSet, type DeliveredBody } from "./rules/model-free.ts";
-export type { ModelAdapter, ModelReading } from "./models/types.ts";
+export {
+  SECONDS_PER_LEDGER,
+  remainingSeconds,
+  computeRemainingSeconds,
+  DeadlineGuard,
+  DeadlineExpiredError,
+  createDeadlineGuard,
+  awaitWithDeadline,
+  type DeadlineSignal,
+} from "./deadline-guard.ts";
+export type { ModelAdapter, ModelReadOptions, ModelReading } from "./models/types.ts";
