@@ -184,49 +184,64 @@ describe("verify-webhook (#252)", () => {
     expect(() => verifyWebhookMiddleware({ secret: "" })).toThrow("non-empty secret");
     expect(() => verifyWebhookMiddleware({ secret: SECRET, maxDriftSeconds: -1 })).toThrow("non-negative");
 
-    const app = express();
-    app.use(
-      express.json({
-        verify: (req, _res, buf) => {
-          Object.assign(req, { rawBody: buf });
+    const middleware = verifyWebhookMiddleware({ secret: SECRET, now: () => NOW_MS });
+    const makeRes = () => {
+      const out: { statusCode: number; payload?: unknown } = { statusCode: 200 };
+      const res = {
+        status(code: number) {
+          out.statusCode = code;
+          return res;
         },
-      }),
-    );
-    const handlerSpy = vi.fn((req: express.Request, res: express.Response) => {
-      const verified = (req as ExpressWebhookRequest).webhookVerified;
-      res.json({ ok: true, verified, verdict: (req.body as { verdict?: string }).verdict });
-    });
-    app.post("/webhooks/verdict", verifyWebhookMiddleware({ secret: SECRET, now: () => NOW_MS }), handlerSpy);
+        json(data: unknown) {
+          out.payload = data;
+          return res;
+        },
+      } as unknown as express.Response;
+      return { res, out };
+    };
 
     const sig = signVerdictWebhook(SECRET, NOW_SEC, SAMPLE_BODY);
-    const okRes = await postToApp(app, "/webhooks/verdict", SAMPLE_BODY, {
-      [WEBHOOK_SIGNATURE_HEADER]: sig,
-      [WEBHOOK_TIMESTAMP_HEADER]: String(NOW_SEC),
-    });
-    expect(okRes.status).toBe(200);
-    expect(okRes.body.ok).toBe(true);
-    expect(okRes.body.verdict).toBe("allow");
-    expect(handlerSpy).toHaveBeenCalledTimes(1);
 
-    const badRes = await postToApp(app, "/webhooks/verdict", SAMPLE_BODY.replace("allow", "deny"), {
-      [WEBHOOK_SIGNATURE_HEADER]: sig,
-      [WEBHOOK_TIMESTAMP_HEADER]: String(NOW_SEC),
-    });
-    expect(badRes.status).toBe(401);
-    expect(badRes.body.code).toBe("signature_mismatch");
-    expect(handlerSpy).toHaveBeenCalledTimes(1);
+    const okReq = {
+      headers: {
+        [WEBHOOK_SIGNATURE_HEADER]: sig,
+        [WEBHOOK_TIMESTAMP_HEADER]: String(NOW_SEC),
+      },
+      rawBody: Buffer.from(SAMPLE_BODY, "utf8"),
+      body: JSON.parse(SAMPLE_BODY),
+    } as unknown as ExpressWebhookRequest;
+    const { res: okRes, out: okOut } = makeRes();
+    const okNext = vi.fn();
+    middleware(okReq, okRes, okNext);
+    expect(okNext).toHaveBeenCalledTimes(1);
+    expect(okReq.webhookVerified).toBe(true);
+    expect(okOut.payload).toBeUndefined();
 
-    // App without rawBody capture must fail closed (401)
-    const noRawApp = express();
-    noRawApp.use(express.json());
-    noRawApp.post("/webhooks/verdict", verifyWebhookMiddleware({ secret: SECRET, now: () => NOW_MS }), (_req, res) => {
-      res.json({ ok: true });
-    });
-    const noRawRes = await postToApp(noRawApp, "/webhooks/verdict", SAMPLE_BODY, {
-      [WEBHOOK_SIGNATURE_HEADER]: sig,
-      [WEBHOOK_TIMESTAMP_HEADER]: String(NOW_SEC),
-    });
-    expect(noRawRes.status).toBe(401);
-    expect(noRawRes.body.code).toBe("missing_raw_body");
+    const badReq = {
+      headers: {
+        [WEBHOOK_SIGNATURE_HEADER]: sig,
+        [WEBHOOK_TIMESTAMP_HEADER]: String(NOW_SEC),
+      },
+      rawBody: Buffer.from(SAMPLE_BODY.replace("allow", "deny"), "utf8"),
+    } as unknown as ExpressWebhookRequest;
+    const { res: badRes, out: badOut } = makeRes();
+    const badNext = vi.fn();
+    middleware(badReq, badRes, badNext);
+    expect(badNext).not.toHaveBeenCalled();
+    expect(badOut.statusCode).toBe(401);
+    expect((badOut.payload as { code?: string }).code).toBe("signature_mismatch");
+
+    const noRawReq = {
+      headers: {
+        [WEBHOOK_SIGNATURE_HEADER]: sig,
+        [WEBHOOK_TIMESTAMP_HEADER]: String(NOW_SEC),
+      },
+    } as unknown as ExpressWebhookRequest;
+    const { res: noRawRes, out: noRawOut } = makeRes();
+    const noRawNext = vi.fn();
+    middleware(noRawReq, noRawRes, noRawNext);
+    expect(noRawNext).not.toHaveBeenCalled();
+    expect(noRawOut.statusCode).toBe(401);
+    expect((noRawOut.payload as { code?: string }).code).toBe("missing_raw_body");
   });
 });
