@@ -25,6 +25,7 @@ export interface EnvelopeCommandOptions {
   fetchImpl?: typeof fetch;
   readFileImpl?: (path: string) => string;
   existsImpl?: (path: string) => boolean;
+  verifierUrl?: string;
   log?: (msg: string) => void;
   error?: (msg: string) => void;
   /** How long a fetch may take before the command gives up. */
@@ -37,22 +38,27 @@ export interface EnvelopeCheckLine {
   detail: string;
 }
 
-export const ENVELOPE_USAGE = `Usage: pactwright envelope <reference | https-url | file> [options]
+export const ENVELOPE_USAGE = `Usage: pactwright envelope <reference | sha256 | https-url | file> [options]
 
 Loads a verdict envelope and checks it without trusting the verifier's server.
 
+  <sha256>      64-hex envelope hash fetched from <VERIFIER_URL>/v1/envelopes/<sha256>
   <reference>   verdict-v1 sha256=<hex> uri=<https-url>   (quote it: it contains spaces)
   <https-url>   where the envelope is served
   <file>        a saved envelope, as JSON
 
 Options:
+  --verifier-url <url>           verifier base URL for <sha256> lookups (default VERIFIER_URL)
   --expect-verifier <G… | hex>   fail unless this key signed the envelope
   --expect-pact <pact id>        fail unless the envelope is about this pact
+  --json                         print a single JSON object to stdout
   --help, -h                     show this text
 
-Exit code: 0 when every check passes, 1 when one fails or the envelope can't be loaded, 2 for bad usage.`;
+Exit code: 0 when every check passes, 1 when a check fails or the envelope can't be loaded, 2 for bad usage or hash mismatch on <sha256>.`;
 
 const MAX_BYTES = 1024 * 1024;
+const SHA256_HEX = /^[0-9a-fA-F]{64}$/;
+const DEFAULT_VERIFIER_URL = "https://verifier.pactwright.dev";
 
 export async function envelope(args: string[], options: EnvelopeCommandOptions = {}): Promise<void> {
   const log = options.log ?? console.log;
@@ -64,26 +70,72 @@ export async function envelope(args: string[], options: EnvelopeCommandOptions =
     return;
   }
   if (!parsed.ok) {
-    fail(parsed.reason);
-    fail(ENVELOPE_USAGE);
+    if (parsed.json) {
+      log(JSON.stringify({ ok: false, error: parsed.reason }));
+    } else {
+      fail(parsed.reason);
+      fail(ENVELOPE_USAGE);
+    }
     process.exitCode = 2;
     return;
   }
 
-  const loaded = await load(parsed.target, options);
+  const effectiveOptions: EnvelopeCommandOptions = parsed.verifierUrl
+    ? { ...options, verifierUrl: parsed.verifierUrl }
+    : options;
+
+  const loaded = await load(parsed.target, effectiveOptions, Boolean(parsed.verifierUrl));
   if (!loaded.ok) {
-    fail(loaded.reason);
-    process.exitCode = 1;
+    if (parsed.json) {
+      log(JSON.stringify({ ok: false, error: loaded.reason }));
+    } else {
+      fail(loaded.reason);
+    }
+    process.exitCode = loaded.exitCode ?? 1;
     return;
   }
 
+  const expectedHash = loaded.referenceSha256 ?? loaded.hashTarget;
   const lines = checkEnvelope(loaded.value, {
-    referenceSha256: loaded.referenceSha256,
+    referenceSha256: expectedHash,
     expectVerifier: parsed.expectVerifier,
     expectPact: parsed.expectPact,
   });
 
   const env = VerificationEnvelopeSchema.safeParse(loaded.value);
+  const refLine = lines.find((l) => l.name === "reference");
+  const hashMismatch = Boolean(loaded.hashTarget && (!env.success || (refLine !== undefined && !refLine.ok)));
+  const failed = lines.filter((l) => !l.ok).length;
+
+  if (parsed.json) {
+    const payload = env.success
+      ? {
+          ok: failed === 0 && !hashMismatch,
+          source: loaded.source,
+          verifier: env.data.verifier,
+          agreementId: env.data.agreementId,
+          milestoneId: env.data.milestoneId,
+          decision: env.data.verdict.decision,
+          reasons: env.data.verdict.reasons,
+          policyVersion: env.data.verdict.policyVersion,
+          timestamp: env.data.timestamp,
+          proofHash: env.data.proofHash,
+          envelopeHash: sha256Hex(envelopeBytes(env.data)),
+          checks: lines,
+          ...(hashMismatch ? { error: refLine?.detail ?? "envelope hash mismatch" } : {}),
+        }
+      : {
+          ok: false,
+          source: loaded.source,
+          error: lines[0]?.detail ?? "invalid envelope",
+          checks: lines,
+        };
+    log(JSON.stringify(payload));
+    if (hashMismatch) process.exitCode = 2;
+    else if (failed > 0) process.exitCode = 1;
+    return;
+  }
+
   if (env.success) {
     log(`Verifier:  ${env.data.verifier}`);
     log(`Pact:      ${env.data.agreementId} (${env.data.milestoneId})`);
@@ -94,13 +146,12 @@ export async function envelope(args: string[], options: EnvelopeCommandOptions =
   }
   for (const line of lines) log(`${line.ok ? "PASS" : "FAIL"}  ${line.name}: ${line.detail}`);
 
-  const failed = lines.filter((l) => !l.ok).length;
   log("");
   if (failed === 0) {
     log(`All ${lines.length} checks passed. Source: ${loaded.source}`);
   } else {
     fail(`${failed} of ${lines.length} checks failed. Do not rely on this envelope. Source: ${loaded.source}`);
-    process.exitCode = 1;
+    process.exitCode = hashMismatch ? 2 : 1;
   }
 }
 
@@ -182,37 +233,49 @@ export function verifierAddress(input: string): string | null {
 }
 
 type Args =
-  | { ok: true; help: false; target: string; expectVerifier?: string; expectPact?: string }
-  | { ok: false; help: false; reason: string }
-  | { ok: false; help: true };
+  | { ok: true; help: false; target: string; expectVerifier?: string; expectPact?: string; verifierUrl?: string; json: boolean }
+  | { ok: false; help: false; reason: string; json: boolean }
+  | { ok: false; help: true; json: boolean };
 
 function parseArgs(args: string[]): Args {
+  const json = args.includes("--json");
   const positional: string[] = [];
   let expectVerifier: string | undefined;
   let expectPact: string | undefined;
+  let verifierUrl: string | undefined;
   for (let i = 0; i < args.length; i++) {
     const arg = args[i] ?? "";
-    if (arg === "--help" || arg === "-h") return { ok: false, help: true };
-    if (arg === "--expect-verifier" || arg === "--expect-pact") {
+    if (arg === "--help" || arg === "-h") return { ok: false, help: true, json };
+    if (arg === "--json") continue;
+    if (arg === "--expect-verifier" || arg === "--expect-pact" || arg === "--verifier-url") {
       const value = args[++i];
-      if (!value || value.startsWith("--")) return { ok: false, help: false, reason: `${arg} needs a value` };
+      if (!value || value.startsWith("--")) return { ok: false, help: false, reason: `${arg} needs a value`, json };
       if (arg === "--expect-verifier") expectVerifier = value;
-      else expectPact = value;
-    } else if (arg.startsWith("--")) return { ok: false, help: false, reason: `unknown option ${arg}` };
+      else if (arg === "--expect-pact") expectPact = value;
+      else verifierUrl = value;
+    } else if (arg.startsWith("--")) return { ok: false, help: false, reason: `unknown option ${arg}`, json };
     else positional.push(arg);
   }
-  if (positional.length === 0) return { ok: false, help: false, reason: "nothing to check: give a reference, a URL or a file" };
+  if (positional.length === 0) return { ok: false, help: false, reason: "nothing to check: give a reference, sha256, URL or file", json };
   // An unquoted reference arrives as three arguments; put it back together.
   const target = positional.join(" ");
   if (positional.length > 1 && !parseAnchorReference(target)) {
-    return { ok: false, help: false, reason: `expected one reference, URL or file, got ${positional.length} arguments` };
+    return { ok: false, help: false, reason: `expected one reference, sha256, URL or file, got ${positional.length} arguments`, json };
   }
-  return { ok: true, help: false, target, expectVerifier, expectPact };
+  return { ok: true, help: false, target, expectVerifier, expectPact, verifierUrl, json };
 }
 
-type Loaded = { ok: true; value: unknown; source: string; referenceSha256?: string } | { ok: false; reason: string };
+type Loaded =
+  | { ok: true; value: unknown; source: string; referenceSha256?: string; hashTarget?: string }
+  | { ok: false; reason: string; exitCode?: number };
 
-async function load(target: string, options: EnvelopeCommandOptions): Promise<Loaded> {
+function trimTrailingSlashes(url: string): string {
+  let out = url;
+  while (out.endsWith("/")) out = out.slice(0, -1);
+  return out;
+}
+
+async function load(target: string, options: EnvelopeCommandOptions, explicitVerifierUrl: boolean): Promise<Loaded> {
   const reference = parseAnchorReference(target);
   if (reference) {
     if (reference.uri.startsWith("urn:")) {
@@ -223,9 +286,33 @@ async function load(target: string, options: EnvelopeCommandOptions): Promise<Lo
   }
   if (/^https?:\/\//i.test(target)) return fetchJson(target, options);
 
+  if (SHA256_HEX.test(target)) {
+    const sha = target.toLowerCase();
+    const base = trimTrailingSlashes(options.verifierUrl ?? process.env.VERIFIER_URL ?? DEFAULT_VERIFIER_URL);
+    const url = `${base}/v1/envelopes/${sha}`;
+    const fetched = await fetchJson(url, options);
+    return fetched.ok ? { ...fetched, hashTarget: sha } : fetched;
+  }
+
+  if (explicitVerifierUrl) {
+    return {
+      ok: false,
+      exitCode: 2,
+      reason: `Invalid sha256 ${JSON.stringify(target)}: expected 64 hex characters when fetching from a verifier.`,
+    };
+  }
+
   const exists = options.existsImpl ?? existsSync;
   if (!exists(target)) {
-    return { ok: false, reason: `No file at ${target}, and it is not a reference (verdict-v1 sha256=… uri=…) or an https URL.` };
+    const looksLikeFilePath = /[./\\]/.test(target);
+    if (!looksLikeFilePath) {
+      return {
+        ok: false,
+        exitCode: 2,
+        reason: `Invalid sha256 ${JSON.stringify(target)}: expected a 64-character hex digest, a reference (verdict-v1 sha256=… uri=…), an https URL, or an existing file.`,
+      };
+    }
+    return { ok: false, reason: `No file at ${target}, and it is not a 64-hex sha256, a reference (verdict-v1 sha256=… uri=…) or an https URL.` };
   }
   let text: string;
   try {

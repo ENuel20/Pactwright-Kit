@@ -5,6 +5,9 @@ import { pathToFileURL } from "node:url";
 import { verify } from "./commands/verify.ts";
 import { pact } from "./commands/pact.ts";
 import { envelope } from "./commands/envelope.ts";
+import { deliveryVerify } from "./commands/delivery-verify.ts";
+import { sellers } from "./commands/sellers.ts";
+import { meterInspect } from "./commands/meter-inspect.ts";
 import { agentCreate } from "./commands/agent-create.ts";
 import { agentTopup } from "./commands/agent-topup.ts";
 import { budgetCheck } from "./commands/budget-check.ts";
@@ -58,6 +61,27 @@ export {
   type EnvelopeCommandOptions,
   type EnvelopeCheckLine,
 } from "./commands/envelope.ts";
+export {
+  deliveryVerify,
+  verifyDeliveryBytes,
+  type DeliveryVerifyCommandOptions,
+  type DeliveryVerifyResult,
+} from "./commands/delivery-verify.ts";
+export {
+  sellers,
+  type SellersCommandOptions,
+  type SellerModeFilter,
+} from "./commands/sellers.ts";
+export {
+  meterInspect,
+  inspectVouchers,
+  parseVoucherStream,
+  type MeterInspectCommandOptions,
+  type MeterInspectReport,
+  type VoucherIssue,
+  type VoucherIssueCode,
+  type HighestValidVoucher,
+} from "./commands/meter-inspect.ts";
 export { agentCreate, type AgentCreateCommandOptions } from "./commands/agent-create.ts";
 export { agentTopup, type AgentTopupCommandOptions } from "./commands/agent-topup.ts";
 export {
@@ -147,6 +171,9 @@ export interface CliIo {
 const commands: Record<string, (args: string[], options?: CliIo) => Promise<void>> = {
   verify,
   envelope,
+  "delivery-verify": deliveryVerify,
+  sellers,
+  "meter-inspect": meterInspect,
   pact,
   "agent-create": agentCreate,
   "agent-topup": agentTopup,
@@ -172,7 +199,10 @@ export function showHelp(log: (msg: string) => void = console.log): void {
 
 Commands:
   verify              Verify a signed verdict offline
-  envelope            Load a verdict envelope and show the result of every check
+  envelope            Load a verdict envelope by sha256, reference, URL, or file and check it
+  delivery-verify     Verify an X-Pactwright-Delivery signature against raw response body bytes
+  sellers             Query Bazaar discovery and filter sellers by mode, max amount, or verifier
+  meter-inspect       Verify and summarize a JSON/NDJSON UsageVoucher chain
   pact                Display terms, receipt, or certificate for a pact
   agent-create        Create and fund an agent keypair with testnet USDC
   agent-topup         Top up an existing agent keypair from a sponsor account
@@ -189,7 +219,7 @@ Commands:
   deadlines           Convert durations to Stellar ledger deadlines
 
 Options:
-  --json             Print a single JSON object to stdout (pact, verify, deadlines, receipt-verify, simulate-402, hash)
+  --json             Print a single JSON object to stdout (pact, verify, deadlines, receipt-verify, simulate-402, hash, envelope, delivery-verify, sellers, meter-inspect)
   --no-color         Disable ANSI color output (also respects NO_COLOR)
   --quiet, -q        Suppress non-error informational output
   --timeout-ms <ms>  Bound HTTP requests to a positive timeout in milliseconds
