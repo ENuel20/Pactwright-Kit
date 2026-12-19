@@ -21,6 +21,10 @@ import { hash } from "./commands/hash.ts";
 import { completions } from "./commands/completions.ts";
 import { canary } from "./commands/canary.ts";
 import { deadlines } from "./commands/deadlines.ts";
+import { amounts } from "./commands/amounts.ts";
+import { dispute } from "./commands/dispute.ts";
+import { pactWatch } from "./commands/pact-watch.ts";
+import { configCheck } from "./commands/config-check.ts";
 import {
   CliRuntimeError,
   EXIT_CODES,
@@ -160,6 +164,17 @@ export {
   type SupportedShell,
 } from "./commands/completions.ts";
 
+export { amounts, type AmountsCommandOptions } from "./commands/amounts.ts";
+export { dispute, isDisputeMilestone, type DisputeCommandOptions } from "./commands/dispute.ts";
+export { pactWatch, type PactWatchCommandOptions } from "./commands/pact-watch.ts";
+export {
+  configCheck,
+  checkConfig,
+  parseEnv,
+  type ConfigCheckCommandOptions,
+  type ConfigProfile,
+} from "./commands/config-check.ts";
+
 export const VERSION = "0.2.0";
 
 export interface CliIo {
@@ -179,6 +194,10 @@ const commands: Record<string, (args: string[], options?: CliIo) => Promise<void
   "agent-topup": agentTopup,
   "budget-check": budgetCheck,
   demo,
+  amounts,
+  dispute,
+  "pact-watch": pactWatch,
+  "config-check": configCheck,
   keygen,
   "condition-validate": conditionValidate,
   "verifier-health": verifierHealth,
@@ -208,6 +227,10 @@ Commands:
   agent-topup         Top up an existing agent keypair from a sponsor account
   budget-check        Show an agent account's XLM fee reserve and USDC balance
   demo                Buy once from a pact-protected seller on testnet and check the receipt
+  amounts             Convert USDC decimals to stroops and back, exactly
+  dispute             Submit a dispute-<n> milestone to the verifier
+  pact-watch          Poll a pact and log state changes until Settled or Released
+  config-check        Validate a seller, verifier or agent .env file offline
   keygen              Generate Stellar Ed25519 keypairs in StrKey and hex formats
   condition-validate  Validate a condition JSON file and print its canonical condition_hash
   verifier-health     Probe a verifier /health endpoint and check its verdict error rate
@@ -261,6 +284,10 @@ export async function runCli(args: string[], io: CliIo = {}): Promise<number> {
   }
   const { flags, rest } = parsed;
   const [name, ...cmdArgs] = rest;
+  // pact-watch has its own --timeout-ms (total watch time); hand it back the value the global parser took.
+  if (name === "pact-watch" && args.some((a) => a === "--timeout-ms" || a.startsWith("--timeout-ms="))) {
+    cmdArgs.push("--timeout-ms", String(flags.timeoutMs));
+  }
 
   if (name === undefined || name === "--help" || name === "-h" || name === "help") {
     showHelp(log);

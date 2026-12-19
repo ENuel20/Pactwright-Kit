@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Last updated | 2026-12-19 |
-| Progress | **128 / 134 tasks (96%)** |
+| Progress | **132 / 138 tasks (96%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -18,7 +18,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 | Section | Tasks | Done | % |
 |---|---|---|---|
 | Foundations (this repo) | 7 | 7 | 100% |
-| Phase 3 — Kit | 49 | 47 | 96% |
+| Phase 3 — Kit | 53 | 51 | 96% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
 | Phase 9 — v2 | 7 | 7 | 100% |
@@ -70,6 +70,10 @@ SDK, MCP and CLI for M0 and M2.
 - [x] **K-30** An exact-refund settlement names its pact, so the facilitator can record it and Studio can show it — core · S · K-06 · ADR-026 (Studio) · `feat/exact-pact-record` (2026-12-03)
 - [x] **K-17** Publish the Kit packages to npm under `@pactwright-kit` with provenance — core · T · K-16 — the scope `@pactwright` belongs to another npm account, so all publishable packages (including the two vendored dependencies, published as `@pactwright-kit/witness-core` and `@pactwright-kit/accensa-sdk`) use the fresh `@pactwright-kit` scope with `publishConfig` public+provenance; `release.yml` publishes via changesets using the `NPM_TOKEN` secret; the scaffolder installs from npm by default and READMEs install from npm.
 - [x] **K-31** `@pactwright/cli` README command reference, exit codes and sync test (#273, 2026-12-16)
+- [x] **K-52** `pactwright amounts to-stroops|from-stroops`: exact USDC decimal <-> stroops conversion through `core/amounts.ts` — wave · T · K-04 (#264, 2026-12-18)
+- [x] **K-53** `pactwright config-check <file> --profile seller|verifier|agent`: offline `.env` validation (required keys, StrKeys, URLs, network consistency), values never printed — wave · M · K-04 (#261, 2026-12-18)
+- [x] **K-54** `pactwright pact-watch <id>`: bounded polling with a state-change log, NDJSON `--json`, fail-closed error budget — wave · M · K-12 (#265, 2026-12-18)
+- [x] **K-55** `pactwright dispute`: submit a `dispute-<n>` milestone to `POST /v1/verdicts`, invalid milestones and 4xx/5xx fail closed — wave · M · P7-05 (#266, 2026-12-18)
 - [x] **K-48** `pactwright delivery-verify`: verify `X-Pactwright-Delivery` ed25519 signature over raw response body bytes (#262, 2026-12-18)
 - [x] **K-49** `pactwright sellers`: query Bazaar discovery and filter by mode, max amount, or verifier (#260, 2026-12-18)
 - [x] **K-50** `pactwright envelope <sha256>`: fetch `GET <VERIFIER_URL>/v1/envelopes/:sha256` with hash integrity check and `--json` output (#259, 2026-12-18)
@@ -192,6 +196,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
 | 2026-12-19 | `fix/roadmap-341-renumber` | K-40, V-57..V-59 (status unchanged) | Removed a stale pre-rename K-17 line that the #341 merge carried in as K-39, and corrected the #341 log row to name its new tasks V-57..V-59. |
+| 2026-12-18 | `feat/cli-dispute-watch-amounts-config` (#261, #264, #265, #266) | K-52..K-55 (new, `[x]`) | Four new CLI commands, each with negative/fail-closed tests and a README entry: `amounts` (exact conversion via `core/amounts.ts`, rejects >7 decimals and `1e-7`), `config-check` (offline `.env` validator; testnet RPC with `STELLAR_NETWORK=pubnet` is a hard error; secrets redacted), `pact-watch` (bounded polling, NDJSON, stops on `Settled`/`Released`, never fabricates state on 503) and `dispute` (`dispute-<n>`, n >= 1, to `POST /v1/verdicts`). Progress 105/111 → 109/115. |
 | 2026-12-18 | `feat/cli-commands-257-259-260-262` (#257, #259, #260, #262) | K-48..K-51 (new, `[x]`) | Added `pactwright delivery-verify`, `pactwright sellers`, `pactwright meter-inspect`, and `<sha256>` / `--json` verifier lookup in `pactwright envelope`, with unit, edge-case, and fail-closed tests and updated CLI README. Progress 109/115 (95%). |
 | 2026-12-18 | `feat/cli-commands` (#254, #255, #256, #258) | K-44..K-47 (new, `[x]`) | Added four `@pactwright-kit/cli` commands: `receipt-verify` (offline certificate schema, leaf recomputation, sorted-pair Merkle proof verification, stdin support, 256 KiB cap, exit codes 0/1/2), `simulate-402` (read-only 402 paywall inspector validating `accepts[].extra.pactwright` v2 schema), `hash` (`nonce`, `pact-id`, `condition`, `delivery` backed directly by `@pactwright-kit/core` and tested against `test-vectors/`), and `completions` (dynamic `bash`/`zsh`/`fish` completion scripts), plus unit/negative tests and CLI README reference updates. Progress 109 / 115 (95%). |
 | 2026-12-18 | `feat/cli-ops-commands` (#267, #268, #271) | K-41, K-42, K-43 (new, `[x]`) | Added `pactwright keygen` (`--format env|json`, `--count 1..10`, `--out` mode `0600`), `pactwright condition-validate <file>` (Zod schema validation via `VerifierConditionSchema` with clear field paths plus canonical JSON and `condition_hash`), and `pactwright verifier-health` (`GET /health` probe with `--max-error-rate` boundary check and fail-closed error handling), wired into CLI registry/README with unit and failure-mode tests. Progress 108/114 (95%). |

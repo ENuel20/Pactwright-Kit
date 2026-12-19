@@ -162,6 +162,22 @@ Flags:
 
 Print a shell tab-completion script for `bash`, `zsh`, or `fish`, derived dynamically from the registered CLI commands.
 
+### `pactwright amounts <to-stroops <decimal> | from-stroops <int>>`
+
+Convert USDC amounts exactly through `core/amounts.ts`: `to-stroops 1.25` prints `12500000`. More than 7 decimals, scientific notation and non-integers exit `1`.
+
+### `pactwright dispute --pact-id <id> --milestone dispute-<n> --evidence-file <file>`
+
+Submit a post-delivery dispute to the verifier (`POST /v1/verdicts`). Options: `--delivery-receipt <receipt>`, `--verifier-url <url>` (or `VERIFIER_URL`), `--json`. The evidence file is JSON `{ "terms": ..., "evidence": [...] }`. An invalid milestone or any 4xx/5xx answer exits `1`.
+
+### `pactwright pact-watch <pact-id>`
+
+Poll the pact in Studio every `--interval-ms` (default 2000) for up to `--timeout-ms` (default 60000) and log each state change (`--json` prints NDJSON). Exits `0` on `Settled` or `Released`, `1` on timeout or after `--max-errors` (default 3) consecutive failed reads.
+
+### `pactwright config-check <file> --profile seller|verifier|agent`
+
+Validate a `.env` file offline: required keys, Stellar key formats, URLs and network consistency (a testnet RPC with `STELLAR_NETWORK=pubnet` is an error). Values are never printed. Exits `1` when any problem is found.
+
 ### `pactwright canary`
 
 Buy, publish evidence, get a verdict and report it to Studio.
