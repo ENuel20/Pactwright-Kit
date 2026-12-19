@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Last updated | 2026-12-19 |
-| Progress | **132 / 138 tasks (96%)** |
+| Progress | **133 / 139 tasks (96%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -19,6 +19,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 |---|---|---|---|
 | Foundations (this repo) | 7 | 7 | 100% |
 | Phase 3 — Kit | 53 | 51 | 96% |
+| Phase 4 — Verifier | 58 | 57 | 98% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
 | Phase 9 — v2 | 7 | 7 | 100% |
@@ -154,6 +155,7 @@ Trustworthy, reproducible verdicts for one condition kind.
 - [x] **V-36** `json-schema-delivery` rule engine and 60-case labelled eval dataset with partial-array pro-rata scoring (#210, 2026-12-16)
 - [x] **V-55** Partial-delivery amount precision matrix across all registered rules with 1-stroop, fractional and large caps (issue #226, 2026-12-18)
 - [x] **V-56** `security-audit-report` rule unit tests for required sections, commit binding, critical issues and fail-closed inputs (issue #219, 2026-12-18)
+- [x] **V-60** SQLite-backed `SqliteVerdictStore` (`store-sqlite.ts`) on built-in `node:sqlite` with unique `(pact_id, milestone)`, envelope lookup by `sha256`, fail-closed inputs and temp-file durability tests (issue #308, 2026-12-19)
 
 ## Phase 7 — v1
 
@@ -195,6 +197,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-19 | `feat/verifier-sqlite-store` | V-60 (new, `[x]`) | Added `services/verifier/src/store-sqlite.ts` implementing `VerdictStore` with Node's built-in `node:sqlite`, unique `(pact_id, milestone)` enforcement, `sha256` lookups, typed duplicate conflicts and fail-closed validation/corruption handling; covered `:memory:` and temp-file durability in `store-sqlite.test.ts`. Progress 132/138 → 133/139. |
 | 2026-12-19 | `fix/roadmap-341-renumber` | K-40, V-57..V-59 (status unchanged) | Removed a stale pre-rename K-17 line that the #341 merge carried in as K-39, and corrected the #341 log row to name its new tasks V-57..V-59. |
 | 2026-12-18 | `feat/cli-dispute-watch-amounts-config` (#261, #264, #265, #266) | K-52..K-55 (new, `[x]`) | Four new CLI commands, each with negative/fail-closed tests and a README entry: `amounts` (exact conversion via `core/amounts.ts`, rejects >7 decimals and `1e-7`), `config-check` (offline `.env` validator; testnet RPC with `STELLAR_NETWORK=pubnet` is a hard error; secrets redacted), `pact-watch` (bounded polling, NDJSON, stops on `Settled`/`Released`, never fabricates state on 503) and `dispute` (`dispute-<n>`, n >= 1, to `POST /v1/verdicts`). Progress 105/111 → 109/115. |
 | 2026-12-18 | `feat/cli-commands-257-259-260-262` (#257, #259, #260, #262) | K-48..K-51 (new, `[x]`) | Added `pactwright delivery-verify`, `pactwright sellers`, `pactwright meter-inspect`, and `<sha256>` / `--json` verifier lookup in `pactwright envelope`, with unit, edge-case, and fail-closed tests and updated CLI README. Progress 109/115 (95%). |
