@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Last updated | 2026-12-19 |
-| Progress | **124 / 130 tasks (95%)** |
+| Progress | **132 / 138 tasks (96%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -18,7 +18,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 | Section | Tasks | Done | % |
 |---|---|---|---|
 | Foundations (this repo) | 7 | 7 | 100% |
-| Phase 3 — Kit | 45 | 43 | 96% |
+| Phase 3 — Kit | 53 | 51 | 96% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
 | Phase 9 — v2 | 7 | 7 | 100% |
@@ -74,6 +74,18 @@ SDK, MCP and CLI for M0 and M2.
 - [x] **K-45** Seller incoming verifier verdict webhook HMAC-SHA256 signature and 300s replay-window verification middleware with constant-time comparison (#252, 2026-12-18)
 - [x] **K-46** Seller `deliveryKey` Stellar `ManageData` (`pactwright.delivery_key`) publisher helper and offline XDR tests (#250, 2026-12-18)
 - [x] **K-47** `examples/seller-multi-mode` Express reference server showcasing M0 (seller-cooperative, receipt-only below `verify.minAmount`), M2 (escrowed), and Metered (escrowed) routes in one app (#249, 2026-12-18)
+- [x] **K-52** `pactwright amounts to-stroops|from-stroops`: exact USDC decimal <-> stroops conversion through `core/amounts.ts` — wave · T · K-04 (#264, 2026-12-18)
+- [x] **K-53** `pactwright config-check <file> --profile seller|verifier|agent`: offline `.env` validation (required keys, StrKeys, URLs, network consistency), values never printed — wave · M · K-04 (#261, 2026-12-18)
+- [x] **K-54** `pactwright pact-watch <id>`: bounded polling with a state-change log, NDJSON `--json`, fail-closed error budget — wave · M · K-12 (#265, 2026-12-18)
+- [x] **K-55** `pactwright dispute`: submit a `dispute-<n>` milestone to `POST /v1/verdicts`, invalid milestones and 4xx/5xx fail closed — wave · M · P7-05 (#266, 2026-12-18)
+- [x] **K-48** `pactwright delivery-verify`: verify `X-Pactwright-Delivery` ed25519 signature over raw response body bytes (#262, 2026-12-18)
+- [x] **K-49** `pactwright sellers`: query Bazaar discovery and filter by mode, max amount, or verifier (#260, 2026-12-18)
+- [x] **K-50** `pactwright envelope <sha256>`: fetch `GET <VERIFIER_URL>/v1/envelopes/:sha256` with hash integrity check and `--json` output (#259, 2026-12-18)
+- [x] **K-51** `pactwright meter-inspect <file>`: verify UsageVoucher chains for signatures, monotonicity, cap compliance, and BigInt stroops totals (#257, 2026-12-18)
+- [x] **K-44** `pactwright receipt-verify <file>`: offline certificate schema, leaf hash, and Merkle proof verifier with 256 KiB cap and `0`/`1`/`2` exit codes (#254, 2026-12-18)
+- [x] **K-45** `pactwright simulate-402 <url>`: read-only HTTP 402 paywall inspector validating `accepts[].extra.pactwright` v2 schema (#255, 2026-12-18)
+- [x] **K-46** `pactwright hash <nonce|pact-id|condition|delivery>`: CLI wrapper over `@pactwright-kit/core` canonical hashing with vector tests (#256, 2026-12-18)
+- [x] **K-47** `pactwright completions <bash|zsh|fish>`: dynamic shell completion generator for all registered CLI commands (#258, 2026-12-18)
 - [x] **K-41** `pactwright keygen` CLI command emitting Stellar StrKey and raw 32-byte hex Ed25519 keypairs (#267, 2026-12-18)
 - [x] **K-42** `pactwright condition-validate <file>` CLI command validating verifier condition JSON and printing canonical `condition_hash` (#268, 2026-12-18)
 - [x] **K-43** `pactwright verifier-health` CLI command probing `GET /health` and checking `--max-error-rate` (#271, 2026-12-18)
@@ -189,6 +201,9 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 |---|---|---|---|
 | 2026-12-19 | `fix/roadmap-341-renumber` | K-40, V-57..V-59 (status unchanged) | Removed a stale pre-rename K-17 line that the #341 merge carried in as K-39, and corrected the #341 log row to name its new tasks V-57..V-59. |
 | 2026-12-18 | `feat/assigned-issues-249-253` (#249, #250, #252, #253) | K-44..K-47 (new, `[x]`); K-12, K-15, V-14 | Added `pactwright doctor` CLI diagnostic command (`packages/cli/src/commands/doctor.ts`) with `--json` output and distinct HTTP 503 vs DNS reporting (#253); added constant-time HMAC-SHA256 + 300s replay-window verdict webhook verification middleware (`packages/seller/src/hooks/verify-webhook.ts`, #252); added Stellar `ManageData` (`pactwright.delivery_key`) publisher helper (`packages/seller/src/publish-delivery-key.ts`, #250); added `examples/seller-multi-mode` demonstrating M0, M2, and Metered routes side by side (#249). |
+| 2026-12-18 | `feat/cli-dispute-watch-amounts-config` (#261, #264, #265, #266) | K-52..K-55 (new, `[x]`) | Four new CLI commands, each with negative/fail-closed tests and a README entry: `amounts` (exact conversion via `core/amounts.ts`, rejects >7 decimals and `1e-7`), `config-check` (offline `.env` validator; testnet RPC with `STELLAR_NETWORK=pubnet` is a hard error; secrets redacted), `pact-watch` (bounded polling, NDJSON, stops on `Settled`/`Released`, never fabricates state on 503) and `dispute` (`dispute-<n>`, n >= 1, to `POST /v1/verdicts`). Progress 105/111 → 109/115. |
+| 2026-12-18 | `feat/cli-commands-257-259-260-262` (#257, #259, #260, #262) | K-48..K-51 (new, `[x]`) | Added `pactwright delivery-verify`, `pactwright sellers`, `pactwright meter-inspect`, and `<sha256>` / `--json` verifier lookup in `pactwright envelope`, with unit, edge-case, and fail-closed tests and updated CLI README. Progress 109/115 (95%). |
+| 2026-12-18 | `feat/cli-commands` (#254, #255, #256, #258) | K-44..K-47 (new, `[x]`) | Added four `@pactwright-kit/cli` commands: `receipt-verify` (offline certificate schema, leaf recomputation, sorted-pair Merkle proof verification, stdin support, 256 KiB cap, exit codes 0/1/2), `simulate-402` (read-only 402 paywall inspector validating `accepts[].extra.pactwright` v2 schema), `hash` (`nonce`, `pact-id`, `condition`, `delivery` backed directly by `@pactwright-kit/core` and tested against `test-vectors/`), and `completions` (dynamic `bash`/`zsh`/`fish` completion scripts), plus unit/negative tests and CLI README reference updates. Progress 109 / 115 (95%). |
 | 2026-12-18 | `feat/cli-ops-commands` (#267, #268, #271) | K-41, K-42, K-43 (new, `[x]`) | Added `pactwright keygen` (`--format env|json`, `--count 1..10`, `--out` mode `0600`), `pactwright condition-validate <file>` (Zod schema validation via `VerifierConditionSchema` with clear field paths plus canonical JSON and `condition_hash`), and `pactwright verifier-health` (`GET /health` probe with `--max-error-rate` boundary check and fail-closed error handling), wired into CLI registry/README with unit and failure-mode tests. Progress 108/114 (95%). |
 | 2026-12-18 | `feat/seller-wave-issues` (#244, #246, #247, #248) | K-06, P7-03, P7-07, P9-08 (status unchanged) | Added `verifyOutgoingDeliveryReceipt` (`packages/seller/src/verify-delivery.ts`), `buildBazaarListing` (`packages/seller/src/bazaar-listing.ts`), `MeterVoucherStore` / `FileMeterVoucherStore` / `MemoryMeterVoucherStore` with monotonicity and stroop cap guards (`packages/seller/src/hooks/meter-store.ts`, wired optionally into `MeterHook`), and the Express vs Hono behavioral parity conformance suite (`packages/seller/test/middleware-parity.test.ts`). Progress unchanged, 105/111. |
 | 2026-12-18 | `fix/issues-278-280-281-282` (#278, #280, #281, #282) | K-08, K-11, P7-02, P9-04 (status unchanged) | Added typed agent lifecycle hooks with fail-closed secret-key guards and error-isolated `emitAgentHook` dispatcher (`packages/agent/src/hooks.ts`), comprehensive `meter-loop.ts` cap-exhaustion/abort/rejection edge tests (`packages/agent/test/meter-loop-edges.test.ts`), `smart-account.ts` authorization-guard and idempotent-revoke edge tests (`packages/agent/test/smart-account-edges.test.ts`), and the fail-closed `pactwright://pact/{id}` MCP resource (`packages/mcp/src/resources/pact-resource.ts`) with full unit and wire tests. Progress unchanged, 104/111. |
