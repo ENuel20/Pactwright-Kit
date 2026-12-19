@@ -6,7 +6,13 @@
 import type { Pactwright } from "@pactwright-kit/agent";
 import { tools as mcpTools, type ToolContext, type ToolDefinition } from "@pactwright-kit/mcp";
 
-export type PactwrightToolName = "pactwright_find_sellers" | "pactwright_buy" | "pactwright_get_pact" | "pactwright_dispute" | "pactwright_get_certificate";
+export type PactwrightToolName =
+  | "pactwright_find_sellers"
+  | "pactwright_preview_offer"
+  | "pactwright_buy"
+  | "pactwright_get_pact"
+  | "pactwright_dispute"
+  | "pactwright_get_certificate";
 
 export interface BuyRequest {
   resourceUrl: string;
@@ -39,7 +45,10 @@ export interface PortableTool {
 }
 
 /** The tools, framework-neutral. Each adapter turns these into its own tool type. */
-export function portableTools(agent: Pactwright, options: PactwrightToolOptions = {}): PortableTool[] {
+export function portableTools(
+  agent: Pactwright,
+  options: PactwrightToolOptions = {},
+): PortableTool[] {
   // One context for every tool, so a pact bought in one call can be read or disputed by id in the next.
   const context: ToolContext = { agent, pacts: new Map() };
   return mcpTools
@@ -53,7 +62,8 @@ export function portableTools(agent: Pactwright, options: PactwrightToolOptions 
         const args = t.input.parse(raw ?? {});
         if (t.name === "pactwright_buy" && options.approveSpend) {
           const approved = await options.approveSpend(args as BuyRequest);
-          if (!approved) return { refused: true, reason: "the purchase was not approved; nothing was paid" };
+          if (!approved)
+            return { refused: true, reason: "the purchase was not approved; nothing was paid" };
         }
         const handler = t.handler as (input: unknown, ctx: ToolContext) => Promise<unknown>;
         return handler(args, context);

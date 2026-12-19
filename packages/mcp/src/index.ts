@@ -1,3 +1,19 @@
 export { tools } from "./tools/index.ts";
+export {
+  previewOfferTool,
+  assertSafeOfferUrl,
+  type PreviewOfferResult,
+  type PreviewedOffer,
+} from "./tools/preview-offer.ts";
+export {
+  prompts,
+  listPrompts,
+  getPrompt,
+  registerPrompts,
+  safePurchasePrompt,
+  verifyReceiptPrompt,
+  triageDisputePrompt,
+  type PromptDefinition,
+} from "./prompts/index.ts";
 export { createServer, startServer, type ServerOptions } from "./server.ts";
 export { type ToolDefinition, type ToolContext } from "./tool.ts";
