@@ -105,7 +105,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @pactwright/verifier build:vercel
+      - run: pnpm --filter @pactwright-kit/verifier build:vercel
       - name: Unconfigured bundle answers 503 naming VERIFIER_SECRET_KEY
         run: node services/verifier/scripts/check-unconfigured.mjs
 

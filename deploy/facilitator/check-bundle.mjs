@@ -42,7 +42,8 @@ function testnetSecretSeed() {
   const body = Buffer.concat([Buffer.from([0x90]), payload]);
   const crc = crc16xmodem(body);
   const bytes = Buffer.concat([body, Buffer.from([crc & 0xff, (crc >> 8) & 0xff])]);
-  return "S" + base32(bytes);
+  // The leading "S" is the first base32 character of the 0x90 version byte.
+  return base32(bytes);
 }
 
 process.env.NETWORK = "stellar:testnet";
