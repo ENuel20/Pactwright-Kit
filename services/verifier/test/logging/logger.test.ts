@@ -116,7 +116,6 @@ describe("secret scrubbing", () => {
       expect(all()).not.toContain(leaked);
     }
   });
-  
   it("redacts the whole value when a sensitive key holds an object", () => {
     logger.info("x", { secret: { inner: "deep-secret" } });
     expect(last()["secret"]).toBe("[REDACTED]");
