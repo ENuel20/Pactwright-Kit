@@ -61,6 +61,8 @@ export async function buy(config: PactwrightConfig, listing: RankedListing, opti
     agent: config.wallet.address(),
     amount: listing.price,
     asset: "USDC",
+    seller: listing.seller,
+    mode: listing.mode,
   });
   if (!gateRes.approved) throw new Error("Budget approval rejected by gate");
 

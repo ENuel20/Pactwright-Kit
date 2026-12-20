@@ -245,6 +245,28 @@ describe("Pactwright Agent Runtime", () => {
     ).rejects.toThrow("Budget approval rejected by gate");
   });
 
+  it("tells the gate which seller and mode the budget is for", async () => {
+    const approveBudget = vi.fn(async () => ({ approved: false }));
+    const pwSpy = createPactwright({
+      network: mockNetwork,
+      wallet: buyerWallet,
+      verifierUrl: "https://verifier.test",
+      adapters: { discovery, reputation, gate: { approveBudget }, verifier },
+    });
+
+    const listing = (await pwSpy.find({ query: "translate" }))[0]!;
+    await expect(pwSpy.buy(listing, { condition: {}, idempotencyKey: "gate_context" })).rejects.toThrow(
+      "Budget approval rejected by gate",
+    );
+    expect(approveBudget).toHaveBeenCalledWith({
+      agent: buyerWallet.address(),
+      amount: listing.price,
+      asset: "USDC",
+      seller: listing.seller,
+      mode: listing.mode,
+    });
+  });
+
   it("throws when the seller refuses an already-served pact (409)", async () => {
     const condition = { kind: "document.translation", lang: "es" };
     const s = seller({

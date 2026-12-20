@@ -14,6 +14,16 @@ export type PactwrightToolName =
   | "pactwright_dispute"
   | "pactwright_get_certificate";
 
+/** The tools these adapters expose. A tool added to the MCP server needs its context wired here first. */
+const PORTABLE_TOOLS: ReadonlySet<string> = new Set<PactwrightToolName>([
+  "pactwright_find_sellers",
+  "pactwright_preview_offer",
+  "pactwright_buy",
+  "pactwright_get_pact",
+  "pactwright_dispute",
+  "pactwright_get_certificate",
+]);
+
 export interface BuyRequest {
   resourceUrl: string;
   condition: Record<string, unknown>;
@@ -52,6 +62,7 @@ export function portableTools(
   // One context for every tool, so a pact bought in one call can be read or disputed by id in the next.
   const context: ToolContext = { agent, pacts: new Map() };
   return mcpTools
+    .filter((t) => PORTABLE_TOOLS.has(t.name))
     .filter((t) => !options.only || options.only.includes(t.name as PactwrightToolName))
     .map((t) => ({
       name: t.name as PactwrightToolName,
@@ -61,7 +72,7 @@ export function portableTools(
       async run(raw: unknown) {
         const args = t.input.parse(raw ?? {});
         if (t.name === "pactwright_buy" && options.approveSpend) {
-          const approved = await options.approveSpend(args as BuyRequest);
+          const approved = await options.approveSpend(args as unknown as BuyRequest);
           if (!approved)
             return { refused: true, reason: "the purchase was not approved; nothing was paid" };
         }
