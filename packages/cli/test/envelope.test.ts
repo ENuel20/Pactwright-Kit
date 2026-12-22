@@ -177,4 +177,89 @@ describe("pactwright envelope", () => {
     const signed = JSON.stringify(signEnvelope(unsigned, key));
     expect((await run(["e.json"], { existsImpl: () => true, readFileImpl: () => signed })).code).toBe(0);
   });
+
+  describe("sha256 verifier lookup & --json (#259)", () => {
+    it("fetches GET <VERIFIER_URL>/v1/envelopes/:sha256 on 200 valid and prints summary or --json", async () => {
+      const fetchImpl = serving(JSON.stringify(REAL));
+      const summary = await run([REAL.proofHash], {
+        verifierUrl: "https://verifier.example/",
+        fetchImpl,
+      });
+      expect(summary.code).toBe(0);
+      expect(summary.err).toBe("");
+      expect(summary.out).toContain(`Verifier:  ${VERIFIER}`);
+      expect(summary.out).toContain("Decision:  ALLOW (OK)");
+      expect(summary.out).toContain("PASS  reference");
+      expect(vi.mocked(fetchImpl).mock.calls[0]![0]).toBe(`https://verifier.example/v1/envelopes/${REAL.proofHash}`);
+
+      const asJson = await run([REAL.proofHash, "--verifier-url", "https://verifier.example", "--json"], {
+        fetchImpl,
+      });
+      expect(asJson.code).toBe(0);
+      expect(asJson.err).toBe("");
+      const parsed = JSON.parse(asJson.out);
+      expect(parsed).toMatchObject({
+        ok: true,
+        verifier: VERIFIER,
+        agreementId: PACT,
+        decision: "ALLOW",
+        reasons: ["OK"],
+        proofHash: REAL.proofHash,
+      });
+    });
+
+    it("fails closed with exit 2 on 200 hash-mismatch when fetching by sha256", async () => {
+      const wrongHash = "f".repeat(64);
+      const fetchImpl = serving(JSON.stringify(REAL));
+
+      const res = await run([wrongHash], { verifierUrl: "https://verifier.example", fetchImpl });
+      expect(res.code).toBe(2);
+      expect(res.out).toContain("FAIL  reference");
+      expect(res.err).toContain("Do not rely on this envelope");
+
+      const resJson = await run([wrongHash, "--json"], { verifierUrl: "https://verifier.example", fetchImpl });
+      expect(resJson.code).toBe(2);
+      expect(resJson.err).toBe("");
+      const parsed = JSON.parse(resJson.out);
+      expect(parsed.ok).toBe(false);
+      expect(parsed.error).toContain(wrongHash);
+    });
+
+    it("handles 404 and 503 responses cleanly in both text and --json modes", async () => {
+      const notFound = await run([REAL.proofHash], {
+        verifierUrl: "https://verifier.example",
+        fetchImpl: serving("", 404),
+      });
+      expect(notFound.code).toBe(1);
+      expect(notFound.err).toContain("HTTP 404");
+
+      const unavailable = await run([REAL.proofHash, "--json"], {
+        verifierUrl: "https://verifier.example",
+        fetchImpl: serving("", 503),
+      });
+      expect(unavailable.code).toBe(1);
+      expect(unavailable.err).toBe("");
+      expect(JSON.parse(unavailable.out)).toMatchObject({
+        ok: false,
+        error: expect.stringContaining("HTTP 503"),
+      });
+    });
+
+    it("rejects non-64-hex sha256 arguments with exit 2 before making any HTTP call", async () => {
+      const fetchImpl = serving(JSON.stringify(REAL));
+
+      const shortHex = await run(["abc123"], { existsImpl: () => false, fetchImpl });
+      expect(shortHex.code).toBe(2);
+      expect(shortHex.err).toContain("Invalid sha256");
+
+      const nonHex = await run(["z".repeat(64), "--verifier-url", "https://verifier.example", "--json"], {
+        existsImpl: () => false,
+        fetchImpl,
+      });
+      expect(nonHex.code).toBe(2);
+      expect(JSON.parse(nonHex.out).error).toContain("Invalid sha256");
+
+      expect(fetchImpl).not.toHaveBeenCalled();
+    });
+  });
 });

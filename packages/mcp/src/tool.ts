@@ -9,8 +9,27 @@ export interface KnownPact {
   paymentTx?: string;
 }
 
+/**
+ * Where `pactwright_check_budget` reads the agent's money from. The `Pactwright` runtime has no balance
+ * read, so whoever embeds the server supplies one (an RPC or Horizon reader, or a fake in a test).
+ * Amounts are decimal USDC strings, as everywhere in TypeScript; a read that fails must throw.
+ */
+export interface BudgetReader {
+  /** The agent's Stellar address. */
+  address(): string;
+  /** The USDC balance, or `null` when the account has no USDC trustline. Throws when it cannot be read. */
+  usdcBalance(): Promise<string | null>;
+  /**
+   * What the spending guardrail still allows (`SmartAccountAgent.getRemainingBudget()` is one), or `null`
+   * when the runtime has no cap. Leave it out when there is no guardrail.
+   */
+  remainingBudget?(): Promise<string | null> | string | null;
+}
+
 export interface ToolContext {
   agent?: Pactwright;
+  /** Balance and guardrail source for `pactwright_check_budget`. Without one the tool refuses. */
+  budget?: BudgetReader;
   /** Pacts bought through this server, by lower-case id. Lives as long as the server process. */
   pacts?: Map<string, KnownPact>;
   /** Custom fetch implementation for read-only HTTP inspection tools and tests. */
