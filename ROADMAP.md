@@ -8,8 +8,8 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-20 |
-| Progress | **140 / 146 tasks (96%)** |
+| Last updated | 2026-12-22 |
+| Progress | **141 / 147 tasks (96%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -19,6 +19,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 |---|---|---|---|
 | Foundations (this repo) | 7 | 7 | 100% |
 | Phase 3 — Kit | 57 | 55 | 96% |
+| Phase 4 — Verifier | 62 | 61 | 98% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
 | Phase 9 — v2 | 7 | 7 | 100% |
@@ -162,6 +163,7 @@ Trustworthy, reproducible verdicts for one condition kind.
 - [x] **V-35** Manual `deploy-testnet.yml` workflow that builds, deploys and health-checks either hosted service from `main` (#148, 2026-12-16)
 - [x] **V-55** Partial-delivery amount precision matrix across all registered rules with 1-stroop, fractional and large caps (issue #226, 2026-12-18)
 - [x] **V-56** `security-audit-report` rule unit tests for required sections, commit binding, critical issues and fail-closed inputs (issue #219, 2026-12-18)
+- [x] **V-60** SQLite-backed `SqliteVerdictStore` (`store-sqlite.ts`) on built-in `node:sqlite` with unique `(pact_id, milestone)`, envelope lookup by `sha256`, fail-closed inputs and temp-file durability tests (issue #308, 2026-12-19)
 
 ## Phase 7 — v1
 
@@ -203,6 +205,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-22 | `feat/verifier-sqlite-store` | V-60 (new, `[x]`) | Added `services/verifier/src/store-sqlite.ts` implementing `VerdictStore` with Node's built-in `node:sqlite`, unique `(pact_id, milestone)` enforcement, `sha256` lookups, typed duplicate conflicts and fail-closed validation/corruption handling; covered `:memory:` and temp-file durability in `store-sqlite.test.ts`. Progress 140/146 → 141/147. |
 | 2026-12-19 | `fix/roadmap-341-renumber` | K-40, V-57..V-59 (status unchanged) | Removed a stale pre-rename K-17 line that the #341 merge carried in as K-39, and corrected the #341 log row to name its new tasks V-57..V-59. |
 | 2026-12-18 | `test/issues-284-286-291-294` (#286) | K-59 (new, `[x]`) | `packages/mcp/test/tool-conformance.test.ts` reads `tools/list` over the in-memory transport the way a host does and checks every tool it finds, with no tool names written in the test, so a tool added later is held to the same rules. It asserts all four hints are booleans (`false` passes, omission or a string, number or null fails), exactly those four keys, never read-only and destructive together, a non-empty description, a `pactwright_*` lower-case snake_case name, a JSON object input schema whose properties and required list match the tool's zod schema, and that the published hints equal the source. Negative cases show the guard failing for each omission, including a tool registered after the fact that leaves out `idempotentHint` and `openWorldHint`; every tool with required input refuses empty and wrong-typed arguments without running. It covers `pactwright_check_budget` (K-58). Tests only. Counts 112/118 → 113/119, Phase 3 34/36 → 35/37. |
 | 2026-12-18 | `test/issues-284-286-291-294` (#284) | K-58 (new, `[x]`) | `pactwright_check_budget` lets an agent see what it can afford before `pactwright_buy`. The `Pactwright` runtime has no balance read, so the tool reads through an injected `BudgetReader` (`ToolContext.budget`, `createServer({ budget })`): `address()`, `usdcBalance()` (decimal USDC, or `null` without a USDC trustline) and an optional `remainingBudget()` for a guardrail such as `SmartAccountAgent.getRemainingBudget()`. It answers `usdcBalance`, `guardrailRemaining` (`null` when uncapped), `headroom` (the smaller of the two) and `limitedBy`; a missing trustline answers `trustline: false`, a null balance, headroom `"0"` and the reason, never a zero balance. It fails closed: any failed read throws, a malformed amount is refused, an unexpected argument is refused, and with no reader the tool refuses. States `readOnlyHint`, `idempotentHint` and `openWorldHint` true and `destructiveHint` false. `@pactwright-kit/ai-tools` keeps its five tools: it now lists them explicitly instead of taking every MCP tool, since it has no budget reader to give the sixth. Counts 111/117 → 112/118, Phase 3 33/35 → 34/36. |
