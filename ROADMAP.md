@@ -17,6 +17,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 
 | Section | Tasks | Done | % |
 |---|---|---|---|
+| 2026-12-22 | `docs/env-verifier-vars` | — (V-01, V-07 docs) | kit#160. `.env.example` now lists `NON_DELIVERY_TIMEOUT_SEC` (seconds, default 300) and `PUBNET_CONFIRM_REAL_FUNDS`, says `DATABASE_URL` is used when `VERIFIER_DATABASE_URL` is unset, and names the two host-set variables the verifier config reads (`NODE_ENV`, `VERCEL_PROJECT_PRODUCTION_URL`). `services/verifier/test/env-example-sync.test.ts` fails if `config.ts` reads a variable the file does not list. No task status change; Progress unchanged at 141/147 (96%). |
 | Foundations (this repo) | 7 | 7 | 100% |
 | Phase 3 — Kit | 57 | 55 | 96% |
 | Phase 4 — Verifier | 62 | 61 | 98% |
