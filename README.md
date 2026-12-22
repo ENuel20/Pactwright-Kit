@@ -285,7 +285,7 @@ x402 route into a pact-protected route. Runnable examples:
 
 **Agent and MCP.** `@pactwright-kit/agent` exposes find, buy, await and certificate, plus metered sessions;
 `@pactwright-kit/mcp` exposes the same as `find_sellers`, `buy`, `get_pact`, `dispute`,
-`get_certificate`; `@pactwright-kit/cli` exposes `pactwright verify`, `envelope`, `pact`, `agent-create`,
+`get_certificate`, plus a read-only `check_budget` for the agent's USDC headroom; `@pactwright-kit/cli` exposes `pactwright verify`, `envelope`, `pact`, `agent-create`,
 `agent-topup`, `budget-check`, `demo`, `canary`.
 
 **Agent frameworks.** `@pactwright-kit/ai-tools` gives the same five tools to the Vercel AI SDK
