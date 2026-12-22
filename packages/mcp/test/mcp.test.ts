@@ -76,11 +76,11 @@ describe("Pactwright MCP Server", () => {
     return r.content[0]!;
   }
 
-  it("lists all six pactwright buyer tools", async () => {
+  it("lists all seven pactwright buyer tools", async () => {
     const { client } = await createConnectedClient(mockAgent);
     const result = await client.listTools();
 
-    expect(result.tools).toHaveLength(6);
+    expect(result.tools).toHaveLength(7);
     const names = result.tools.map((t) => t.name);
     expect(names).toContain("pactwright_find_sellers");
     expect(names).toContain("pactwright_preview_offer");
@@ -88,6 +88,7 @@ describe("Pactwright MCP Server", () => {
     expect(names).toContain("pactwright_get_pact");
     expect(names).toContain("pactwright_dispute");
     expect(names).toContain("pactwright_get_certificate");
+    expect(names).toContain("pactwright_check_budget");
   });
 
   // Hosts warn users from these four hints before invoking, and the OpenAI and Anthropic directories
@@ -125,6 +126,12 @@ describe("Pactwright MCP Server", () => {
       openWorldHint: true,
     },
     pactwright_get_certificate: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    pactwright_check_budget: {
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,

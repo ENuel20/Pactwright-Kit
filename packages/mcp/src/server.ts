@@ -15,7 +15,7 @@ import {
   readPactResource,
 } from "./resources/pact-resource.ts";
 import { registerPrompts } from "./prompts/index.ts";
-import type { ToolContext } from "./tool.ts";
+import type { BudgetReader, ToolContext } from "./tool.ts";
 
 export interface ServerOptions {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -23,6 +23,8 @@ export interface ServerOptions {
   agent?: Pactwright;
   fetchImpl?: typeof fetch;
   allowPrivateHosts?: boolean;
+  /** Where `pactwright_check_budget` reads the agent's USDC balance and spending guardrail. */
+  budget?: BudgetReader;
 }
 
 export function createServer(options?: ServerOptions): Server {
@@ -42,6 +44,7 @@ export function createServer(options?: ServerOptions): Server {
 
   const context: ToolContext = {
     agent: options?.agent,
+    budget: options?.budget,
     pacts: new Map(),
     fetchImpl: options?.fetchImpl,
     allowPrivateHosts: options?.allowPrivateHosts,

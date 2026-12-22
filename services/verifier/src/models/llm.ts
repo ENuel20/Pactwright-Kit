@@ -18,7 +18,7 @@ export interface LLMAdapterOptions {
   effort?: string;
   /** Per-request timeout for the provider call. Default 60 s (`VERIFIER_MODEL_TIMEOUT_MS`). */
   timeoutMs?: number;
-  /** Attempts for 429 / 503 responses, with backoff honoring `Retry-After`. Default 4. */
+  /** Total attempts for 429 / 5xx responses, honoring `Retry-After`. Default 3. */
   maxAttempts?: number;
   apiKey?: string;
   baseUrl?: string;
@@ -86,7 +86,7 @@ export class ProviderNeutralLLMAdapter implements ModelAdapter {
     this.modelId = options?.modelId ?? process.env.VERIFIER_MODEL ?? "";
     this.effort = options?.effort ?? (process.env.VERIFIER_EFFORT?.trim() || undefined);
     this.timeoutMs = options?.timeoutMs ?? (Number(process.env.VERIFIER_MODEL_TIMEOUT_MS) || 60_000);
-    this.maxAttempts = options?.maxAttempts ?? 4;
+    this.maxAttempts = options?.maxAttempts ?? 3;
     // An empty value (as CI passes for an unset variable) means "the provider default", not "".
     this.baseUrl = (options?.baseUrl ?? process.env.LLM_BASE_URL)?.trim() || undefined;
     this.apiKey = options?.apiKey ?? process.env.VERIFIER_LLM_API_KEY;
@@ -135,9 +135,10 @@ export class ProviderNeutralLLMAdapter implements ModelAdapter {
 
     // Provider HTTP call (no sampling parameters)
     const url = `${(this.baseUrl ?? "https://api.openai.com/v1").replace(/\/$/, "")}/chat/completions`;
+    const deadline = Date.now() + this.timeoutMs;
     // Busy or rate-limited providers get a few bounded retries; a hung one times out.
-    const init = () => ({
-      signal: AbortSignal.timeout(this.timeoutMs),
+    const init = (remainingMs: number) => ({
+      signal: AbortSignal.timeout(Math.max(1, remainingMs)),
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -153,12 +154,26 @@ export class ProviderNeutralLLMAdapter implements ModelAdapter {
         ...(this.effort ? { reasoning_effort: this.effort } : {}),
       }),
     });
-    let res = await this.fetchImpl(url, init());
-    for (let attempt = 1; attempt < this.maxAttempts && (res.status === 429 || res.status === 503); attempt++) {
-      const retryAfter = Number(res.headers.get("retry-after"));
-      const waitMs = Math.min(30_000, Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 2_000 * 2 ** attempt);
+    let res = await this.fetchImpl(url, init(this.timeoutMs));
+    const retryKind = (status: number) => (status === 429 ? "rate" : status >= 500 && status < 600 ? "server" : null);
+    const retried = new Set<string>();
+    for (let attempt = 1; attempt < this.maxAttempts; attempt++) {
+      const kind = retryKind(res.status);
+      if (!kind || retried.has(kind)) break;
+      retried.add(kind);
+      const retryAfterHeader = res.headers.get("retry-after");
+      const retryAfter = retryAfterHeader === null ? Number.NaN : Number(retryAfterHeader);
+      const waitMs = Math.min(
+        10_000,
+        Number.isFinite(retryAfter) && retryAfter >= 0 ? retryAfter * 1000 : 2_000 * 2 ** (attempt - 1),
+      );
+      const remaining = deadline - Date.now();
+      // A retry is only worth starting if its wait leaves time for the attempt to finish.
+      if (waitMs >= remaining) break;
       await new Promise((r) => setTimeout(r, waitMs));
-      res = await this.fetchImpl(url, init());
+      const left = deadline - Date.now();
+      if (left <= 0) break;
+      res = await this.fetchImpl(url, init(left));
     }
 
     if (!res.ok) {

@@ -376,7 +376,7 @@ USDC trustline at startup. Keys come from KMS (B13).
 - **Anchorer:** **reconciles from the chain first**, then builds a sorted-pair Merkle tree of new leaves (≤ 1000 per batch in the pinned v0.2.0), calls `ReceiptAnchor.anchor_batch(root, count, period_start, period_end)` (v0.2.0 has no shards), stores per-leaf proofs. Certificates are `pending` until anchored.
 
 ### 6.7 MCP server
-`pactwright_find_sellers` · `pactwright_buy` · `pactwright_get_pact` · `pactwright_dispute` · `pactwright_get_certificate`.
+`pactwright_find_sellers` · `pactwright_buy` · `pactwright_get_pact` · `pactwright_dispute` · `pactwright_get_certificate` · `pactwright_check_budget`.
 
 ## 7. Data models
 
