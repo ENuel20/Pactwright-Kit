@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-18 |
+| Last updated | 2026-12-22 |
 | Progress | **113 / 119 tasks (95%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
@@ -177,6 +177,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-22 | dependabot #353 | — | npm minor/patch group: @x402/core and @x402/stellar 2.31.0, @langchain/core 1.5.5, @openai/agents 0.23.2, ai 7.1.7, @hono/node-server 2.1.13, @changesets/cli, eslint, prettier, typescript-eslint, vitest and @types/node updates. Progress unchanged, 113/119. |
 | 2026-12-18 | `fix/issues-287-288-289-295` (#287, #288, #289, #295) | P7-12, P7-13, P9-01, P9-03, K-11, K-15 (status unchanged) | Added fail-closed contract test suites for `gate-vespi` (`packages/adapters/test/gate-vespi-contract.test.ts`, enforcing lower approved amount, expired grant, and invalid input checks) and `wallet-pollar` (`packages/adapters/test/wallet-pollar-contract.test.ts`, enforcing empty/missing signature and public-key mismatch checks), added anti-self-dealing and weighting edge tests for `reputation-bookerbob` and `reputation-weighting` (`packages/adapters/test/reputation-weighting-edges.test.ts`), and added `examples/agent-mcp-client` with offline `InMemoryTransport` tests demonstrating MCP tool discovery, budget checks, safe purchase, and graceful refusal handling. Progress unchanged, 104/111. |
 | 2026-12-18 | `fix/issues-283-285-292-293` (#283, #285, #292, #293) | K-02, K-11, K-13 (status unchanged) | Added structured `PactwrightError` hierarchy with secret-stripping `toJSON()` (`packages/core/src/errors.ts`), `DiscoveryStatic` JSON-file/in-memory catalog adapter validated with `PactwrightExtraSchema` (`packages/adapters/src/discovery-static/index.ts`), `pactwright_preview_offer` read-only 402 preview tool with SSRF guard (`packages/mcp/src/tools/preview-offer.ts`), and MCP prompt templates `safe-purchase`, `verify-receipt`, `triage-dispute` (`packages/mcp/src/prompts/index.ts`), each with unit and negative/fail-closed tests. Progress unchanged, 104/111. |
 | 2026-12-18 | `wave/anchortools23-tech-pactwright` (#351) | K-35..K-38 (status unchanged) | Fixed CodeQL alert js/polynomial-redos in `budget-check.ts` by replacing the trailing-slash regex with a linear loop. |
