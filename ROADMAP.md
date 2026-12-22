@@ -8,8 +8,8 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-20 |
-| Progress | **140 / 146 tasks (96%)** |
+| Last updated | 2026-12-22 |
+| Progress | **141 / 147 tasks (96%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -17,8 +17,10 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 
 | Section | Tasks | Done | % |
 |---|---|---|---|
+| 2026-12-22 | `docs/env-verifier-vars` | — (V-01, V-07 docs) | kit#160. `.env.example` now lists `NON_DELIVERY_TIMEOUT_SEC` (seconds, default 300) and `PUBNET_CONFIRM_REAL_FUNDS`, says `DATABASE_URL` is used when `VERIFIER_DATABASE_URL` is unset, and names the two host-set variables the verifier config reads (`NODE_ENV`, `VERCEL_PROJECT_PRODUCTION_URL`). `services/verifier/test/env-example-sync.test.ts` fails if `config.ts` reads a variable the file does not list. No task status change; Progress unchanged at 141/147 (96%). |
 | Foundations (this repo) | 7 | 7 | 100% |
 | Phase 3 — Kit | 57 | 55 | 96% |
+| Phase 4 — Verifier | 62 | 61 | 98% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
 | Phase 9 — v2 | 7 | 7 | 100% |
@@ -166,6 +168,7 @@ Trustworthy, reproducible verdicts for one condition kind.
 - [x] **V-35** Manual `deploy-testnet.yml` workflow that builds, deploys and health-checks either hosted service from `main` (#148, 2026-12-16)
 - [x] **V-55** Partial-delivery amount precision matrix across all registered rules with 1-stroop, fractional and large caps (issue #226, 2026-12-18)
 - [x] **V-56** `security-audit-report` rule unit tests for required sections, commit binding, critical issues and fail-closed inputs (issue #219, 2026-12-18)
+- [x] **V-60** SQLite-backed `SqliteVerdictStore` (`store-sqlite.ts`) on built-in `node:sqlite` with unique `(pact_id, milestone)`, envelope lookup by `sha256`, fail-closed inputs and temp-file durability tests (issue #308, 2026-12-19)
 
 ## Phase 7 — v1
 
@@ -207,6 +210,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-22 | `feat/verifier-sqlite-store` | V-60 (new, `[x]`) | Added `services/verifier/src/store-sqlite.ts` implementing `VerdictStore` with Node's built-in `node:sqlite`, unique `(pact_id, milestone)` enforcement, `sha256` lookups, typed duplicate conflicts and fail-closed validation/corruption handling; covered `:memory:` and temp-file durability in `store-sqlite.test.ts`. Progress 140/146 → 141/147. |
 | 2026-12-19 | `fix/roadmap-341-renumber` | K-40, V-57..V-59 (status unchanged) | Removed a stale pre-rename K-17 line that the #341 merge carried in as K-39, and corrected the #341 log row to name its new tasks V-57..V-59. |
 | 2026-12-18 | `feat/assigned-issues-249-253` (#249, #250, #252, #253) | K-44..K-47 (new, `[x]`); K-12, K-15, V-14 | Added `pactwright doctor` CLI diagnostic command (`packages/cli/src/commands/doctor.ts`) with `--json` output and distinct HTTP 503 vs DNS reporting (#253); added constant-time HMAC-SHA256 + 300s replay-window verdict webhook verification middleware (`packages/seller/src/hooks/verify-webhook.ts`, #252); added Stellar `ManageData` (`pactwright.delivery_key`) publisher helper (`packages/seller/src/publish-delivery-key.ts`, #250); added `examples/seller-multi-mode` demonstrating M0, M2, and Metered routes side by side (#249). |
 | 2026-12-18 | `test/issues-284-286-291-294` (#286) | K-59 (new, `[x]`) | `packages/mcp/test/tool-conformance.test.ts` reads `tools/list` over the in-memory transport the way a host does and checks every tool it finds, with no tool names written in the test, so a tool added later is held to the same rules. It asserts all four hints are booleans (`false` passes, omission or a string, number or null fails), exactly those four keys, never read-only and destructive together, a non-empty description, a `pactwright_*` lower-case snake_case name, a JSON object input schema whose properties and required list match the tool's zod schema, and that the published hints equal the source. Negative cases show the guard failing for each omission, including a tool registered after the fact that leaves out `idempotentHint` and `openWorldHint`; every tool with required input refuses empty and wrong-typed arguments without running. It covers `pactwright_check_budget` (K-58). Tests only. Counts 112/118 → 113/119, Phase 3 34/36 → 35/37. |
