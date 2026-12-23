@@ -357,7 +357,7 @@ deployment and the container build.
 
 ## Community and maintainers
 
-- Discord: [discord.gg/4WFU6fwPe](https://discord.gg/4WFU6fwPe)
+- Discord: [discord.com/invite/CpgrrhPeC](https://discord.com/invite/CpgrrhPeC)
 - Telegram: [t.me/Pactwright](https://t.me/Pactwright)
 - Documentation hub: [pactwright.github.io/docs](https://pactwright.github.io/docs/)
 - Issues and pull requests: [Pactwright-Kit issues](https://github.com/Pactwright/Pactwright-Kit/issues)
@@ -366,7 +366,7 @@ deployment and the container build.
 
 | Maintainer | Role | Scope |
 |---|---|---|
-| Allison ([@mallison031](https://github.com/mallison031)) | Lead maintainer; reach out on [Telegram](https://t.me/Pactwright) or [Discord](https://discord.gg/4WFU6fwPe) | Everything |
+| Allison ([@mallison031](https://github.com/mallison031)) | Lead maintainer; reach out on [Telegram](https://t.me/Pactwright) or [Discord](https://discord.com/invite/CpgrrhPeC) | Everything |
 | `@Pactwright/maintainers` | Repository owners | Everything not listed below |
 | `@Pactwright/core` | Core team | [`packages/core/src/hashing.ts`](packages/core/src/hashing.ts), [`packages/seller/src/delivery.ts`](packages/seller/src/delivery.ts), [`services/verifier/src/pipeline.ts`](services/verifier/src/pipeline.ts), [`services/verifier/src/sign.ts`](services/verifier/src/sign.ts), [`vendor/`](vendor/); see [`.github/CODEOWNERS`](.github/CODEOWNERS) |
 
