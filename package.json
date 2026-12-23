@@ -13,7 +13,7 @@
     "eval": "pnpm build && node services/verifier/eval/run.ts",
     "lint": "eslint .",
     "format": "prettier --check .",
-    "build": "pnpm -r --filter \"./packages/*\" --filter @pactwright-kit/verifier run build",
+    "build": "pnpm -r --filter \"./vendor/*\" --filter \"./packages/*\" --filter @pactwright-kit/verifier run build",
     "e2e:testnet": "vitest run --config e2e/testnet/vitest.config.ts",
     "e2e:kms": "E2E_FILE=e2e/testnet/kms.e2e.ts vitest run --config e2e/testnet/vitest.config.ts",
     "e2e:hosted-verifier": "E2E_FILE=e2e/testnet/hosted-verifier.e2e.ts vitest run --config e2e/testnet/vitest.config.ts",

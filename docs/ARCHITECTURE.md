@@ -4,8 +4,8 @@
 |---|---|
 | Status | Draft v0.2 — 2026-10-28 (all §16 review proposals of v0.1 accepted) |
 | Scope | All three repos: `pactwright-contracts`, `pactwright-kit`, `pactwright-studio`, plus a new `pact` scheme in `accensa/x402-facilitator-stellar` |
-| Read first | [`PRD.md`](PRD.md) for what and why · [`ARCHITECTURE_ESSENTIALS.md`](ARCHITECTURE_ESSENTIALS.md) for the short version · [`project_structure.md`](project_structure.md) for files · [`ROADMAP.md`](ROADMAP.md) for remaining work |
-| Process | **Every contribution updates [`ROADMAP.md`](ROADMAP.md).** Design changes need an ADR first and must update this file, the essentials and the roadmap in the same PR ([`AGENTS.md`](AGENTS.md)). |
+| Read first | [`PRD.md`](PRD.md) for what and why · [`ARCHITECTURE_ESSENTIALS.md`](ARCHITECTURE_ESSENTIALS.md) for the short version · [`project_structure.md`](project_structure.md) for files · [`ROADMAP.md`](../ROADMAP.md) for remaining work |
+| Process | **Every contribution updates [`ROADMAP.md`](../ROADMAP.md).** Design changes need an ADR first and must update this file, the essentials and the roadmap in the same PR ([`AGENTS.md`](../AGENTS.md)). |
 
 ---
 
@@ -376,7 +376,7 @@ USDC trustline at startup. Keys come from KMS (B13).
 - **Anchorer:** **reconciles from the chain first**, then builds a sorted-pair Merkle tree of new leaves (≤ 1000 per batch in the pinned v0.2.0), calls `ReceiptAnchor.anchor_batch(root, count, period_start, period_end)` (v0.2.0 has no shards), stores per-leaf proofs. Certificates are `pending` until anchored.
 
 ### 6.7 MCP server
-`pactwright_find_sellers` · `pactwright_buy` · `pactwright_get_pact` · `pactwright_dispute` · `pactwright_get_certificate` · `pactwright_check_budget`.
+`pactwright_find_sellers` · `pactwright_preview_offer` · `pactwright_buy` · `pactwright_get_pact` · `pactwright_dispute` · `pactwright_get_certificate` · `pactwright_check_budget`.
 
 ## 7. Data models
 

@@ -284,11 +284,11 @@ x402 route into a pact-protected route. Runnable examples:
 [`examples/metered-minutes`](examples/metered-minutes).
 
 **Agent and MCP.** `@pactwright-kit/agent` exposes find, buy, await and certificate, plus metered sessions;
-`@pactwright-kit/mcp` exposes the same as `find_sellers`, `buy`, `get_pact`, `dispute`,
+`@pactwright-kit/mcp` exposes the same as `find_sellers`, `preview_offer`, `buy`, `get_pact`, `dispute`,
 `get_certificate`, plus a read-only `check_budget` for the agent's USDC headroom; `@pactwright-kit/cli` exposes `pactwright verify`, `envelope`, `pact`, `agent-create`,
 `agent-topup`, `budget-check`, `demo`, `canary`.
 
-**Agent frameworks.** `@pactwright-kit/ai-tools` gives the same five tools to the Vercel AI SDK
+**Agent frameworks.** `@pactwright-kit/ai-tools` gives the same tools (all but `check_budget`) to the Vercel AI SDK
 (`/vercel-ai`), LangChain.js (`/langchain`) and the OpenAI Agents SDK (`/openai-agents`), with an
 `approveSpend` hook before every purchase. See [`packages/ai-tools`](packages/ai-tools).
 

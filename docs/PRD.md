@@ -8,8 +8,8 @@
 | Owners | Accensa + Tollcraft maintainers |
 | Repos | `pactwright/pactwright-contracts` · `pactwright/pactwright-kit` · `pactwright/pactwright-studio` (+ a `pact` scheme contributed to `accensa/x402-facilitator-stellar`) |
 | Network | Stellar (Soroban) — testnet first |
-| Companion docs | [`ARCHITECTURE.md`](ARCHITECTURE.md) · [`ARCHITECTURE_ESSENTIALS.md`](ARCHITECTURE_ESSENTIALS.md) · [`project_structure.md`](project_structure.md) · [`ROADMAP.md`](ROADMAP.md) |
-| Process | **Every contribution updates [`ROADMAP.md`](ROADMAP.md)** (task status, counts, Update log). See [`AGENTS.md`](AGENTS.md) §1. |
+| Companion docs | [`ARCHITECTURE.md`](ARCHITECTURE.md) · [`ARCHITECTURE_ESSENTIALS.md`](ARCHITECTURE_ESSENTIALS.md) · [`project_structure.md`](project_structure.md) · [`ROADMAP.md`](../ROADMAP.md) |
+| Process | **Every contribution updates [`ROADMAP.md`](../ROADMAP.md)** (task status, counts, Update log). See [`AGENTS.md`](../AGENTS.md) §1. |
 
 ---
 

@@ -38,12 +38,17 @@ jobs:
           E2E_FACILITATOR_API_KEY: ${{ secrets.E2E_FACILITATOR_API_KEY }}
         run: |
           test -n "$E2E_VERIFIER_SECRET" || { echo "TESTNET_VERIFIER_SECRET is not set"; exit 1; }
+          touch "$RUNNER_TEMP/e2e-started"
           pnpm e2e:testnet
 
       - name: Summary from the report
         if: always()
         run: |
-          report=$(ls -t e2e/testnet/results/*.json 2>/dev/null | head -1)
+          # Older reports are committed in results/, so take only one this run wrote.
+          report=""
+          if [ -e "$RUNNER_TEMP/e2e-started" ]; then
+            report=$(find e2e/testnet/results -name '*.json' -newer "$RUNNER_TEMP/e2e-started" | head -1)
+          fi
           if [ -z "$report" ]; then echo "No report: the run failed before finishing." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           {
             echo "### Testnet e2e"

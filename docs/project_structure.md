@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Status | Draft v0.2 — 2026-10-28 (matches ARCHITECTURE v0.2) |
-| Companion docs | [`PRD.md`](PRD.md) · [`ARCHITECTURE.md`](ARCHITECTURE.md) · [`ARCHITECTURE_ESSENTIALS.md`](ARCHITECTURE_ESSENTIALS.md) · [`ROADMAP.md`](ROADMAP.md) |
-| Process | **Every contribution updates `ROADMAP.md`** ([`AGENTS.md`](AGENTS.md) §1); enforced by the `roadmap-check` workflow in every repo |
+| Companion docs | [`PRD.md`](PRD.md) · [`ARCHITECTURE.md`](ARCHITECTURE.md) · [`ARCHITECTURE_ESSENTIALS.md`](ARCHITECTURE_ESSENTIALS.md) · [`ROADMAP.md`](../ROADMAP.md) |
+| Process | **Every contribution updates `ROADMAP.md`** ([`AGENTS.md`](../AGENTS.md) §1); enforced by the `roadmap-check` workflow in every repo |
 
 > `(P1)` / `(P2)` mark folders that stay empty until that release. Everything unmarked is MVP.
 

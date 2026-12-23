@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| Last updated | 2026-12-22 |
+| Last updated | 2026-12-23 |
 | Progress | **141 / 147 tasks (96%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
@@ -205,6 +205,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-23 | `chore/repo-audit-fixes` | K-16, K-19, K-27 (status unchanged) | The nightly e2e config aliased the old `@pactwright/` scope, so no workspace package resolved on a clean checkout; it now aliases `@pactwright-kit/`. `pnpm build` builds `vendor/*` first, so it works without `typecheck` before it (the evidence canary builds that way). The e2e job summary reports only a file its own run wrote, not a committed older one. Docs: MCP and ai-tools lists include `preview_offer`; `docs/` links to `ROADMAP.md` and `AGENTS.md` resolve. Progress unchanged. |
 | 2026-12-04 | #201 (Dependabot, actions group) | XC-05 (status unchanged) | The first grouped weekly actions PR: `pnpm/action-setup` 6.1.0 → 6.1.1, `actions/setup-node` 4.2.0 → 7.1.0, `github/codeql-action` `init`, `analyze` and `upload-sarif` 4.39.1 → 4.39.5 together, `actions/upload-artifact` 4.6.1 → 7.0.2 and `ossf/scorecard-action` 2.5.0 → 2.6.0. Checked: no workflow uses `download-artifact`, so the artifact format change has no reader to break. Progress unchanged, 141/147. |
 | 2026-12-22 | dependabot #353 | — | npm minor/patch group: @x402/core and @x402/stellar 2.31.0, @langchain/core 1.5.5, @openai/agents 0.23.2, ai 7.1.7, @hono/node-server 2.1.13, @changesets/cli, eslint, prettier, typescript-eslint, vitest and @types/node updates. Progress unchanged, 141/147. |
 | 2026-12-22 | `docs/env-verifier-vars` | — (V-01, V-07 docs) | kit#160. `.env.example` now lists `NON_DELIVERY_TIMEOUT_SEC` (seconds, default 300) and `PUBNET_CONFIRM_REAL_FUNDS`, says `DATABASE_URL` is used when `VERIFIER_DATABASE_URL` is unset, and names the two host-set variables the verifier config reads (`NODE_ENV`, `VERCEL_PROJECT_PRODUCTION_URL`). `services/verifier/test/env-example-sync.test.ts` fails if `config.ts` reads a variable the file does not list. No task status change; Progress unchanged at 141/147 (96%). |
