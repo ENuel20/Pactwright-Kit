@@ -1,9 +1,9 @@
 # Pactwright — Architecture Essentials (v0.2)
 
-> Quick reference for agents. Critical decisions only. Details: [`ARCHITECTURE.md`](ARCHITECTURE.md) (section numbers in brackets). Scope: [`PRD.md`](PRD.md). Files: [`project_structure.md`](project_structure.md). Work: [`ROADMAP.md`](ROADMAP.md).
+> Quick reference for agents. Critical decisions only. Details: [`ARCHITECTURE.md`](ARCHITECTURE.md) (section numbers in brackets). Scope: [`PRD.md`](PRD.md). Files: [`project_structure.md`](project_structure.md). Work: [`ROADMAP.md`](../ROADMAP.md).
 
 ## 0. Process rule (mandatory)
-- **Every contribution updates `ROADMAP.md`:** task status, progress counts, integration coverage if relevant, and one Update log line. No exceptions. A PR without it fails `roadmap-check`. Details: [`AGENTS.md`](AGENTS.md) §1.
+- **Every contribution updates `ROADMAP.md`:** task status, progress counts, integration coverage if relevant, and one Update log line. No exceptions. A PR without it fails `roadmap-check`. Details: [`AGENTS.md`](../AGENTS.md) §1.
 - Design changes: ADR first, then update these docs + `ROADMAP.md` in the same PR.
 
 ## 1. What it is

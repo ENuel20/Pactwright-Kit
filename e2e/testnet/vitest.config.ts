@@ -11,9 +11,9 @@ export default defineConfig({
     alias: [
       { find: "@pactwright-kit/verifier", replacement: resolve(root, "services/verifier/src/index.ts") },
       { find: "@pactwright-kit/contracts-client/submit", replacement: resolve(root, "packages/contracts-client/src/submit.ts") },
-      { find: /^@pactwright\/(.*)$/, replacement: resolve(root, "packages/$1/src/index.ts") },
       { find: "@pactwright-kit/witness-core", replacement: resolve(root, "vendor/witness-core/src/index.ts") },
       { find: "@pactwright-kit/accensa-sdk", replacement: resolve(root, "vendor/accensa-sdk/src/index.ts") },
+      { find: /^@pactwright-kit\/(.*)$/, replacement: resolve(root, "packages/$1/src/index.ts") },
     ],
   },
   test: {
