@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Last updated | 2026-12-23 |
-| Progress | **141 / 147 tasks (96%)** |
+| Progress | **140 / 147 tasks (95%)** |
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · owner `core`/`wave` · size `T`/`M`/`H`.
 
@@ -18,7 +18,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 | Section | Tasks | Done | % |
 |---|---|---|---|
 | Foundations (this repo) | 7 | 7 | 100% |
-| Phase 3 — Kit | 57 | 55 | 96% |
+| Phase 3 — Kit | 57 | 54 | 95% |
 | Phase 4 — Verifier | 62 | 61 | 98% |
 | Phase 7 — v1 | 12 | 10 | 83% |
 | Phase 8 — v1.1 | 2 | 1 | 50% |
@@ -69,7 +69,7 @@ SDK, MCP and CLI for M0 and M2.
 - [x] **K-28** `@pactwright-kit/testing`: an in-memory network for testing sellers and agents, with the real verifier; the verifier ships as a library — core · M · K-26, K-27 · `feat/testing-kit` (2026-12-03)
 - [x] **K-29** `@pactwright-kit/ai-tools`: the buyer tools for the Vercel AI SDK, LangChain.js and the OpenAI Agents SDK — core · M · K-26, K-28 · `feat/ai-tools` (2026-12-03)
 - [x] **K-30** An exact-refund settlement names its pact, so the facilitator can record it and Studio can show it — core · S · K-06 · ADR-026 (Studio) · `feat/exact-pact-record` (2026-12-03)
-- [x] **K-17** Publish the Kit packages to npm under `@pactwright-kit` with provenance — core · T · K-16 — the scope `@pactwright` belongs to another npm account, so all publishable packages (including the two vendored dependencies, published as `@pactwright-kit/witness-core` and `@pactwright-kit/accensa-sdk`) use the fresh `@pactwright-kit` scope with `publishConfig` public+provenance; `release.yml` publishes via changesets using the `NPM_TOKEN` secret; the scaffolder installs from npm by default and READMEs install from npm.
+- [~] **K-17** Publish the Kit packages to npm under `@pactwright-kit` with provenance — core · T · K-16 — the scope `@pactwright` belongs to another npm account, so all publishable packages (including the two vendored dependencies, published as `@pactwright-kit/witness-core` and `@pactwright-kit/accensa-sdk`) use the fresh `@pactwright-kit` scope with `publishConfig` public+provenance; `release.yml` publishes via changesets using the `NPM_TOKEN` secret; the scaffolder installs from npm by default and READMEs install from npm. · **reopened 2026-12-23**: none of the packages is on npm (registry returns 404) and `release` fails until the `NPM_TOKEN` secret is set
 - [x] **K-31** `@pactwright/cli` README command reference, exit codes and sync test (#273, 2026-12-16)
 - [x] **K-52** `pactwright amounts to-stroops|from-stroops`: exact USDC decimal <-> stroops conversion through `core/amounts.ts` — wave · T · K-04 (#264, 2026-12-18)
 - [x] **K-53** `pactwright config-check <file> --profile seller|verifier|agent`: offline `.env` validation (required keys, StrKeys, URLs, network consistency), values never printed — wave · M · K-04 (#261, 2026-12-18)
@@ -118,26 +118,26 @@ Trustworthy, reproducible verdicts for one condition kind.
 - [x] **V-14** The verifier judges the pact on the chain, not the terms it is sent: condition hash and `pact_id` recomputed, escrow terms read with `get_pact`, delivery key bound to the seller account (ADR-019) — core · H · V-02, V-05 · ADR-019 (#176, 2026-11-08)
 - [x] **V-15** A non-delivery DENY needs an answer from the pact's own seller: no receipt and no trusted seller endpoint → no verdict, the `SELLER_WEBHOOK_URL` fallback removed (ADR-020, FR-V6) — core · H · V-07 · ADR-020 (#177, 2026-11-08)
 - [x] **V-16** Conditions decided without a model: `file.sha256`, `json.schema`, `http.ok` — core · M · V-04 · `feat/model-free-conditions` (2026-12-03) · Claim no more than the delivery receipt proves
-- [x] **K-31** AWS Lambda API Gateway v2 adapter with base64-aware exact-body delivery signing (#237, 2026-12-16)
+- [x] **K-68** AWS Lambda API Gateway v2 adapter with base64-aware exact-body delivery signing (#237, 2026-12-16)
 - [x] **K-32** Structural NestJS guard and delivery interceptor without a NestJS runtime dependency (#236, 2026-12-16)
 - [x] **V-53** `GET /v1/conditions` discovery endpoint derived from the registered rule sets (#225, 2026-12-16)
 - [x] **V-54** Adversarial prompt-injection and malformed-reading test suite across all registered rules (#224, 2026-12-16)
 - [x] **V-58** Anthropic Claude Messages API provider adapter (`models/providers/anthropic.ts`) with pinned model enforcement, explicit effort, structured output, zero sampling params, and refusal mapping (#296, 2026-12-18)
 - [x] **V-59** Outbound SSRF protection guard (`security/ssrf.ts`) with scheme, raw IPv4/IPv6 literal, IPv4-mapped IPv6, DNS resolution, and redirect validation (#304, 2026-12-18)
 - [x] **V-57** Per-IP and per-`pact_id` sliding-window rate limiter middleware (`middleware/rate-limit.ts`) for `POST /v1/verdicts` with bounded memory eviction and `Retry-After` header (#305, 2026-12-18)
-- [x] **K-28** Pluggable delivery-receipt store with bounded LRU memory and file-backed adapters (#241, 2026-12-16)
-- [x] **K-29** Non-delivery challenge webhook handler with bearer/HMAC auth and stored receipt lookup (#240, 2026-12-16)
-- [x] **K-30** Runnable Hono seller example with 402, signed delivery, challenge and settle hook wiring (#238, 2026-12-16)
+- [x] **K-65** Pluggable delivery-receipt store with bounded LRU memory and file-backed adapters (#241, 2026-12-16)
+- [x] **K-66** Non-delivery challenge webhook handler with bearer/HMAC auth and stored receipt lookup (#240, 2026-12-16)
+- [x] **K-67** Runnable Hono seller example with 402, signed delivery, challenge and settle hook wiring (#238, 2026-12-16)
 - [x] **V-52** `document-translation` edge-case tests and fail-closed reading validation (#229, 2026-12-16)
-- [x] **K-23** Koa middleware adapter with structural Context/Next types and exact-body delivery signing (#233, 2026-12-16)
-- [x] **K-24** Runnable Next.js-style Fetch route example with 402 negotiation and signed delivery (#232, 2026-12-16)
+- [x] **K-60** Koa middleware adapter with structural Context/Next types and exact-body delivery signing (#233, 2026-12-16)
+- [x] **K-61** Runnable Next.js-style Fetch route example with 402 negotiation and signed delivery (#232, 2026-12-16)
 - [x] **V-37** `summarization-quality` rule engine with length, language, citation, coverage and redundancy checks (#221, 2026-12-16)
 - [x] **V-38** `security-audit-report` rule engine and 70-case labelled offline eval dataset (#220, 2026-12-16)
-- [x] **K-25** Node.js built-in `http` adapter with buffered exact-body delivery signing (#235, 2026-12-16)
-- [x] **K-26** Cloudflare Workers Fetch handler adapter (#234, 2026-12-16)
+- [x] **K-62** Node.js built-in `http` adapter with buffered exact-body delivery signing (#235, 2026-12-16)
+- [x] **K-63** Cloudflare Workers Fetch handler adapter (#234, 2026-12-16)
 - [x] **V-39** `api-sla-response` rule engine with content-type, payload and latency checks (#223, 2026-12-16)
 - [x] **V-40** `summarization-quality` labelled eval dataset with supporting rule and 78 offline cases (#222, 2026-12-16)
-- [x] **K-27** `withPactwright` Next.js App Router wrapper over Web Request/Response with signed delivery (#231, 2026-12-16)
+- [x] **K-64** `withPactwright` Next.js App Router wrapper over Web Request/Response with signed delivery (#231, 2026-12-16)
 - [x] **V-41** `media-asset-delivery` rule engine with magic-byte format checks and PNG/JPEG/WebP header dimensions (#217, 2026-12-16)
 - [x] **V-42** `media-asset-delivery` 55-case offline eval dataset and accuracy test (#218, 2026-12-16)
 - [x] **V-43** `code-review` edge-case tests for invalid readings, partial coverage, severity claims and minAmount terms (#228, 2026-12-16)
@@ -205,6 +205,7 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 
 | Date | PR / change | Tasks | Summary |
 |---|---|---|---|
+| 2026-12-23 | `fix/roadmap-sync` | K-17 → `[~]`; K-23..K-31 (second use) → K-60..K-68 | Nine IDs were used twice. The tasks of 2026-12-03 (and the CLI README, K-31) keep theirs, because the master, the code and the changelog refer to them. The seller adapters and helpers of 2026-12-16 move: Koa K-60, Next.js example K-61, Node `http` K-62, Cloudflare Workers K-63, `withPactwright` K-64, receipt store K-65, challenge webhook K-66, Hono example K-67, AWS Lambda K-68; their log rows are corrected. K-17 is reopened: no package is on npm. Progress 140/147. |
 | 2026-12-23 | `chore/repo-audit-fixes` | K-16, K-19, K-27 (status unchanged) | The nightly e2e config aliased the old `@pactwright/` scope, so no workspace package resolved on a clean checkout; it now aliases `@pactwright-kit/`. `pnpm build` builds `vendor/*` first, so it works without `typecheck` before it (the evidence canary builds that way). The e2e job summary reports only a file its own run wrote, not a committed older one. Docs: MCP and ai-tools lists include `preview_offer`; `docs/` links to `ROADMAP.md` and `AGENTS.md` resolve. Progress unchanged. |
 | 2026-12-04 | #201 (Dependabot, actions group) | XC-05 (status unchanged) | The first grouped weekly actions PR: `pnpm/action-setup` 6.1.0 → 6.1.1, `actions/setup-node` 4.2.0 → 7.1.0, `github/codeql-action` `init`, `analyze` and `upload-sarif` 4.39.1 → 4.39.5 together, `actions/upload-artifact` 4.6.1 → 7.0.2 and `ossf/scorecard-action` 2.5.0 → 2.6.0. Checked: no workflow uses `download-artifact`, so the artifact format change has no reader to break. Progress unchanged, 141/147. |
 | 2026-12-22 | dependabot #353 | — | npm minor/patch group: @x402/core and @x402/stellar 2.31.0, @langchain/core 1.5.5, @openai/agents 0.23.2, ai 7.1.7, @hono/node-server 2.1.13, @changesets/cli, eslint, prettier, typescript-eslint, vitest and @types/node updates. Progress unchanged, 141/147. |
@@ -236,11 +237,11 @@ Mainnet operation of the pieces this repo runs: the verifier and the end-to-end 
 | 2026-12-17 | `muiz/verifier-cors-coverage-facilitator-sync` | V-01 (status unchanged) | #146: a page can now check a verdict for itself instead of trusting one. `createApp` puts Hono's `cors()` on `GET /health` and `GET /v1/envelopes/*` with `allowMethods: ["GET", "HEAD"]`, so both answer `Access-Control-Allow-Origin: *` on every outcome (200, 400 for a malformed hash, 404 for an unknown one) and answer an `OPTIONS` preflight with 204 and no route. `POST /v1/verdicts` sends no CORS header at all: servers call it, and an open write endpoint would let any page spend the verifier's model budget. 4 new tests, both directions checked: removing the two `app.use` lines reddens the three read tests, widening the middleware to the whole app reddens the write test. Progress unchanged, 67/74. |
 | 2026-12-20 | `fix/pr320-bundles` | V-33, V-34 (status unchanged) | Fork PR #320 landed through a maintainer branch because the PR guard quarantines fork PRs that edit `.github/workflows/`. Fixed the two failing bundle jobs: the verifier filter now uses the renamed `@pactwright-kit/verifier` package (in `ci.yml` and `deploy-testnet.yml`), and `check-bundle.mjs` no longer prepends a duplicate `S` to its throwaway seed (base32 of the 0x90 version byte already starts with `S`; 57 chars failed `StrKey.isValidEd25519SecretSeed`). Both bundle checks pass locally. |
 | 2026-12-16 | `wave/kesh-oss-pactwright` | V-32..V-35 (new, `[x]`) | Model provider failures now retry once per 429 and per 5xx inside the deadline, honouring `Retry-After` up to 10 s; CI builds the verifier Vercel bundle and checks its unconfigured 503, and builds/boots the facilitator bundle against `/healthz`, `/supported` and an unauthenticated `/verify`; a manual `deploy-testnet.yml` builds, deploys and health-checks either service from `main`. |
-| 2026-12-16 | `wave/abrcrmb-pactwright` | K-31..K-32, V-53..V-54 (new, `[x]`) | Added Lambda and NestJS adapters, the conditions discovery endpoint and the adversarial rule test suite. |
-| 2026-12-16 | `wave/abercrombie04-pactwright` | K-28..K-30, V-52 (new, `[x]`) | Added receipt stores, challenge webhook handler, Hono example app and document-translation edge tests. |
-| 2026-12-16 | `wave/simplex001-pactwright` | K-23..K-24, V-37..V-38 (new, `[x]`) | Added the Koa middleware and a runnable Next.js example; added the summarization-quality rule and the security-audit-report rule with a 70-case eval dataset. |
-| 2026-12-16 | `wave/achiever2110-pactwright` | K-25..K-26, V-39..V-40 (new, `[x]`) | Added Node http and Cloudflare Workers seller adapters; added the api-sla-response rule and the summarization-quality eval dataset. |
-| 2026-12-16 | `wave/Ayomikun2005-pactwright` | K-27, V-41..V-43 (new, `[x]`) | Added the Next.js `withPactwright` wrapper, the media-asset-delivery rule and 55-case eval, and code-review edge tests; code-review now validates readings fail-closed. |
+| 2026-12-16 | `wave/abrcrmb-pactwright` | K-68, K-32, V-53..V-54 (new, `[x]`) | Added Lambda and NestJS adapters, the conditions discovery endpoint and the adversarial rule test suite. |
+| 2026-12-16 | `wave/abercrombie04-pactwright` | K-65..K-67, V-52 (new, `[x]`) | Added receipt stores, challenge webhook handler, Hono example app and document-translation edge tests. |
+| 2026-12-16 | `wave/simplex001-pactwright` | K-60..K-61, V-37..V-38 (new, `[x]`) | Added the Koa middleware and a runnable Next.js example; added the summarization-quality rule and the security-audit-report rule with a 70-case eval dataset. |
+| 2026-12-16 | `wave/achiever2110-pactwright` | K-62..K-63, V-39..V-40 (new, `[x]`) | Added Node http and Cloudflare Workers seller adapters; added the api-sla-response rule and the summarization-quality eval dataset. |
+| 2026-12-16 | `wave/Ayomikun2005-pactwright` | K-64, V-41..V-43 (new, `[x]`) | Added the Next.js `withPactwright` wrapper, the media-asset-delivery rule and 55-case eval, and code-review edge tests; code-review now validates readings fail-closed. |
 | 2026-12-16 | `wave/anitahhhh-pactwright` | V-48..V-51 (new, `[x]`) | Added the sql-analytics-result rule and eval, the web-scrape-completeness eval, and the unified eval-summary script with tests. |
 | 2026-12-16 | `wave/ademola-star-pactwright` | V-44..V-47 (new, `[x]`) | Added json-schema-delivery, data-extraction and web-scrape-completeness rules with their eval dataset and tests. |
 | 2026-12-16 | `wave/bolabeatz-pactwright` (#152) | — | Added `pnpm docs:api` using the existing TypeScript compiler API to generate `docs/api/*.md` for the five public package entry points, report exports with no doc comment, and added `docs/API.md` for the docs-site handoff. No new dependency. |
