@@ -4,6 +4,7 @@ import { PASSPHRASES } from "@pactwright-kit/core";
 import { doctor, runDoctor, type DoctorReport } from "../src/commands/doctor.ts";
 
 const VALID_CONTRACT_1 = "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA";
+const TESTNET_USDC_ISSUER = "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5";
 const VALID_ACCOUNT = Keypair.random().publicKey();
 const SECRET_VALUE = Keypair.random().secret();
 
@@ -46,7 +47,7 @@ describe("pactwright doctor (#253)", () => {
         return jsonResponse({
           balances: [
             { asset_type: "native", balance: "100.0" },
-            { asset_type: "credit_alphanum4", asset_code: "USDC", balance: "50.0000000" },
+            { asset_type: "credit_alphanum4", asset_code: "USDC", asset_issuer: TESTNET_USDC_ISSUER, balance: "50.0000000" },
           ],
         });
       }
@@ -70,6 +71,25 @@ describe("pactwright doctor (#253)", () => {
       ["verifier-health", "pass"],
       ["usdc-trustline", "pass"],
     ]);
+  });
+
+  it("fails when the account trusts a USDC from another issuer", async () => {
+    const signals: unknown[] = [];
+    const fetchImpl: typeof fetch = async (input, init) => {
+      signals.push(init?.signal);
+      const url = String(input);
+      if (url === "https://soroban-testnet.stellar.org") return jsonResponse({ result: { status: "healthy" } });
+      if (url.endsWith("/health")) return jsonResponse({ ok: true });
+      return jsonResponse({
+        balances: [{ asset_type: "credit_alphanum4", asset_code: "USDC", asset_issuer: VALID_ACCOUNT, balance: "9.0" }],
+      });
+    };
+    const report = await runDoctor({ env: validEnv(), fetchImpl, account: VALID_ACCOUNT });
+    const check = report.checks.find((c) => c.name === "usdc-trustline")!;
+    expect(check).toMatchObject({ status: "fail", failureKind: "missing_trustline" });
+    expect(check.message).toContain("not the one behind USDC_SAC_ID");
+    expect(signals).toHaveLength(3);
+    for (const signal of signals) expect(signal).toBeInstanceOf(AbortSignal);
   });
 
   it("skips optional trustline check when no account is configured and still passes", async () => {

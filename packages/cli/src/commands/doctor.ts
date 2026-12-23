@@ -3,7 +3,10 @@
  * and optional account USDC trustline readiness in one pass.
  */
 import { loadNetworkConfig, NetworkConfigError } from "@pactwright-kit/core";
-import { StrKey } from "@stellar/stellar-base";
+import { Asset, StrKey } from "@stellar/stellar-base";
+
+/** A diagnostic must not hang on the endpoint it is diagnosing. */
+const REQUEST_TIMEOUT_MS = 10_000;
 
 export type DoctorCheckName =
   | "network-config"
@@ -86,6 +89,7 @@ async function checkSorobanRpc(
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getHealth" }),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
   } catch (err) {
     return {
@@ -185,7 +189,7 @@ async function checkVerifierHealth(
   const healthUrl = `${verifierUrl.replace(/\/$/, "")}/health`;
   let res: Response;
   try {
-    res = await doFetch(healthUrl, { method: "GET" });
+    res = await doFetch(healthUrl, { method: "GET", signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
   } catch (err) {
     return {
       name: "verifier-health",
@@ -246,6 +250,7 @@ async function checkUsdcTrustline(
   network: "testnet" | "pubnet" | undefined,
   horizonUrlOverride: string | undefined,
   doFetch: typeof fetch,
+  configured?: { usdcSacId: string; networkPassphrase: string },
 ): Promise<DoctorCheckResult> {
   if (!account) {
     return {
@@ -283,7 +288,7 @@ async function checkUsdcTrustline(
 
   let res: Response;
   try {
-    res = await doFetch(accountUrl, { method: "GET" });
+    res = await doFetch(accountUrl, { method: "GET", signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
   } catch (err) {
     return {
       name: "usdc-trustline",
@@ -316,9 +321,9 @@ async function checkUsdcTrustline(
     };
   }
 
-  let data: { balances?: Array<{ asset_type?: string; asset_code?: string; balance?: string }> };
+  let data: { balances?: Array<{ asset_type?: string; asset_code?: string; asset_issuer?: string; balance?: string }> };
   try {
-    data = (await res.json()) as { balances?: Array<{ asset_type?: string; asset_code?: string; balance?: string }> };
+    data = (await res.json()) as { balances?: Array<{ asset_type?: string; asset_code?: string; asset_issuer?: string; balance?: string }> };
   } catch {
     return {
       name: "usdc-trustline",
@@ -339,7 +344,18 @@ async function checkUsdcTrustline(
     };
   }
 
-  const usdc = data.balances.find((b) => b.asset_code === "USDC");
+  // Anyone can issue an asset called USDC, so match the issuer through the configured token contract.
+  const named = data.balances.filter((b) => b.asset_code === "USDC");
+  const usdc = configured ? named.find((b) => isConfiguredUsdc(b.asset_issuer, configured)) : named[0];
+  if (!usdc && named.length > 0) {
+    return {
+      name: "usdc-trustline",
+      status: "fail",
+      failureKind: "missing_trustline",
+      message: `Account ${account} trusts an asset named USDC, but not the one behind USDC_SAC_ID`,
+      fix: "Add a trustline to the USDC issuer that matches USDC_SAC_ID.",
+    };
+  }
   if (!usdc) {
     return {
       name: "usdc-trustline",
@@ -354,8 +370,13 @@ async function checkUsdcTrustline(
   return {
     name: "usdc-trustline",
     status: "pass",
-    message: `Account ${account} has a USDC trustline${balanceNote}`,
+    message: `Account ${account} has a USDC trustline${balanceNote}${configured ? "" : " (issuer not checked: network config is incomplete)"}`,
   };
+}
+
+function isConfiguredUsdc(issuer: string | undefined, configured: { usdcSacId: string; networkPassphrase: string }): boolean {
+  if (!issuer || !StrKey.isValidEd25519PublicKey(issuer)) return false;
+  return new Asset("USDC", issuer).contractId(configured.networkPassphrase) === configured.usdcSacId;
 }
 
 /** Runs all doctor checks without side effects and returns a structured report. */
@@ -365,6 +386,7 @@ export async function runDoctor(options?: DoctorCommandOptions): Promise<DoctorR
 
   const checks: DoctorCheckResult[] = [];
   let resolvedNetwork: "testnet" | "pubnet" | undefined;
+  let configured: { usdcSacId: string; networkPassphrase: string } | undefined;
   let resolvedRpcUrl = env.STELLAR_RPC_URL?.trim() || undefined;
 
   // 1. Network config completeness
@@ -372,6 +394,7 @@ export async function runDoctor(options?: DoctorCommandOptions): Promise<DoctorR
     const net = loadNetworkConfig(env);
     resolvedNetwork = net.network;
     resolvedRpcUrl = net.rpcUrl;
+    configured = { usdcSacId: net.usdcSacId, networkPassphrase: net.networkPassphrase };
     checks.push({
       name: "network-config",
       status: "pass",
@@ -408,7 +431,7 @@ export async function runDoctor(options?: DoctorCommandOptions): Promise<DoctorR
     env.AGENT_ADDRESS?.trim() ||
     undefined;
   const horizonUrl = options?.horizonUrl?.trim() || env.STELLAR_HORIZON_URL?.trim() || undefined;
-  checks.push(await checkUsdcTrustline(account, resolvedNetwork, horizonUrl, doFetch));
+  checks.push(await checkUsdcTrustline(account, resolvedNetwork, horizonUrl, doFetch, configured));
 
   const ok = checks.every((c) => c.status !== "fail");
   return { ok, checks };
