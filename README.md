@@ -284,11 +284,11 @@ x402 route into a pact-protected route. Runnable examples:
 [`examples/metered-minutes`](examples/metered-minutes).
 
 **Agent and MCP.** `@pactwright-kit/agent` exposes find, buy, await and certificate, plus metered sessions;
-`@pactwright-kit/mcp` exposes the same as `find_sellers`, `buy`, `get_pact`, `dispute`,
-`get_certificate`; `@pactwright-kit/cli` exposes `pactwright verify`, `envelope`, `pact`, `agent-create`,
+`@pactwright-kit/mcp` exposes the same as `find_sellers`, `preview_offer`, `buy`, `get_pact`, `dispute`,
+`get_certificate`, plus a read-only `check_budget` for the agent's USDC headroom; `@pactwright-kit/cli` exposes `pactwright verify`, `envelope`, `pact`, `agent-create`,
 `agent-topup`, `budget-check`, `demo`, `canary`.
 
-**Agent frameworks.** `@pactwright-kit/ai-tools` gives the same five tools to the Vercel AI SDK
+**Agent frameworks.** `@pactwright-kit/ai-tools` gives the same tools (all but `check_budget`) to the Vercel AI SDK
 (`/vercel-ai`), LangChain.js (`/langchain`) and the OpenAI Agents SDK (`/openai-agents`), with an
 `approveSpend` hook before every purchase. See [`packages/ai-tools`](packages/ai-tools).
 
@@ -357,7 +357,7 @@ deployment and the container build.
 
 ## Community and maintainers
 
-- Discord: [discord.gg/4WFU6fwPe](https://discord.gg/4WFU6fwPe)
+- Discord: [discord.com/invite/CpgrrhPeC](https://discord.com/invite/CpgrrhPeC)
 - Telegram: [t.me/Pactwright](https://t.me/Pactwright)
 - Documentation hub: [pactwright.github.io/docs](https://pactwright.github.io/docs/)
 - Issues and pull requests: [Pactwright-Kit issues](https://github.com/Pactwright/Pactwright-Kit/issues)
@@ -366,7 +366,7 @@ deployment and the container build.
 
 | Maintainer | Role | Scope |
 |---|---|---|
-| Allison ([@mallison031](https://github.com/mallison031)) | Lead maintainer; reach out on [Telegram](https://t.me/Pactwright) or [Discord](https://discord.gg/4WFU6fwPe) | Everything |
+| Allison ([@mallison031](https://github.com/mallison031)) | Lead maintainer; reach out on [Telegram](https://t.me/Pactwright) or [Discord](https://discord.com/invite/CpgrrhPeC) | Everything |
 | `@Pactwright/maintainers` | Repository owners | Everything not listed below |
 | `@Pactwright/core` | Core team | [`packages/core/src/hashing.ts`](packages/core/src/hashing.ts), [`packages/seller/src/delivery.ts`](packages/seller/src/delivery.ts), [`services/verifier/src/pipeline.ts`](services/verifier/src/pipeline.ts), [`services/verifier/src/sign.ts`](services/verifier/src/sign.ts), [`vendor/`](vendor/); see [`.github/CODEOWNERS`](.github/CODEOWNERS) |
 

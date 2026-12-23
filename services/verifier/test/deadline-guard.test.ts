@@ -23,7 +23,7 @@ import { checkTermsAgainstChain, type ChainReader, type OnChainPact } from "../s
 import { clearIssuedAttestations, hasIssuedAttestation } from "../src/sign.ts";
 import { ProviderNeutralLLMAdapter } from "../src/models/llm.ts";
 import type { ModelAdapter, ModelReadOptions, ModelReading } from "../src/models/types.ts";
-import { createApp } from "../src/server.ts";
+import { createApp, verdictDeadlineFor } from "../src/server.ts";
 import { MemoryVerdictStore } from "../src/store.ts";
 
 const translationCondition = {
@@ -125,7 +125,7 @@ async function runWith(
   );
 }
 
-describe("verdict deadline arithmetic (V-61, issue #307)", () => {
+describe("verdict deadline arithmetic (V-74, issue #307)", () => {
   it("turns ledger headroom into seconds at five seconds per ledger", () => {
     expect(SECONDS_PER_LEDGER).toBe(5);
     expect(remainingSeconds(120, 100)).toBe(100);
@@ -298,6 +298,32 @@ describe("runPipeline deadline integration", () => {
     expect(spy.calls).toHaveLength(0);
   });
 
+  it("enforces the on-chain deadline when the terms omit it or claim a later one", async () => {
+    for (const verdictDeadline of [undefined, 10_000]) {
+      const terms = termsFor({ mode: "escrow", verdictDeadline });
+      const spy = spyModel();
+      await expect(
+        runPipeline(
+          { terms, evidence, deliveryReceipt: receiptFor(terms), milestone: "delivery" },
+          { verifierKey, modelAdapter: spy.model, evidenceLoader: async () => evidenceBytes, ledgerSeq: 101, verdictDeadline: 100 },
+        ),
+      ).rejects.toBeInstanceOf(DeadlineExpiredError);
+      expect(spy.calls).toHaveLength(0);
+    }
+  });
+
+  it("still judges a dispute after the verdict deadline", async () => {
+    const terms = termsFor({ verdictDeadline: 100 });
+    const spy = spyModel();
+    const result = await runPipeline(
+      { terms, evidence, deliveryReceipt: receiptFor(terms), milestone: "dispute-1" },
+      { verifierKey, modelAdapter: spy.model, evidenceLoader: async () => evidenceBytes, ledgerSeq: 500 },
+    );
+    expect(result).toMatchObject({ envelope: expect.anything() });
+    expect(spy.calls).toHaveLength(1);
+    expect(spy.calls[0]?.signal).toBeUndefined();
+  });
+
   it("requires the current ledger when the terms carry a deadline", async () => {
     const spy = spyModel();
     await expect(runWith(termsFor(), undefined, spy.model)).rejects.toThrow(
@@ -451,11 +477,16 @@ describe("the on-chain verdict deadline is part of the terms check", () => {
     expect(await checkTermsAgainstChain(terms, "delivery", reader(100))).toEqual([]);
   });
 
-  it("refuses an omitted or inflated deadline, which would bypass the guard", async () => {
+  it("accepts terms without a deadline, as the agent SDK sends them, and takes it from the pact", async () => {
     const { verdictDeadline: _dropped, ...withoutDeadline } = terms;
-    expect(await checkTermsAgainstChain(withoutDeadline as PactTerms, "delivery", reader(100))).toContain(
-      "verdictDeadline is required to check the pact on-chain",
-    );
+    expect(await checkTermsAgainstChain(withoutDeadline as PactTerms, "delivery", reader(100))).toEqual([]);
+    const input = { terms: withoutDeadline as PactTerms, milestone: "delivery" as const };
+    expect(await verdictDeadlineFor(reader(100), input)).toEqual({ verdictDeadline: 100 });
+    expect(await verdictDeadlineFor(reader(100), { ...input, milestone: "dispute-1" })).toEqual({});
+    expect(await verdictDeadlineFor(reader(100), { ...input, terms: { ...terms, mode: "exact-refund" } })).toEqual({});
+  });
+
+  it("refuses an inflated deadline", async () => {
     expect(await checkTermsAgainstChain({ ...terms, verdictDeadline: 101 }, "delivery", reader(100))).toContain(
       "verdictDeadline does not match the pact on-chain",
     );

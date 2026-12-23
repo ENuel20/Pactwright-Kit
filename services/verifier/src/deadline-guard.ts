@@ -1,5 +1,5 @@
 /**
- * Deadline-aware LLM budget guard (ROADMAP V-61, issue #307).
+ * Deadline-aware LLM budget guard (ROADMAP V-74, issue #307).
  *
  * Stellar closes a ledger roughly every five seconds, so a pact with
  * `verdictDeadline` has `(verdictDeadline - currentLedger) * SECONDS_PER_LEDGER` seconds of

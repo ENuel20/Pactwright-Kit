@@ -47,6 +47,8 @@ export interface PipelineOptions {
   fetchImpl?: typeof fetch;
   evidenceLoader?: (item: EvidenceItem) => Promise<Uint8Array>;
   ledgerSeq?: number;
+  /** The pact's `verdict_deadline` read from the chain; wins over the one in the request's terms. */
+  verdictDeadline?: number;
   settledLedger?: number;
   /** Public base URL serving `/v1/envelopes/<sha256>`, used in envelope references. */
   envelopeBaseUrl?: string;
@@ -71,13 +73,15 @@ export async function runPipeline(
 ): Promise<PipelineResult | "no-verdict" | "no-delivery-receipt"> {
   const { terms, evidence, milestone } = input;
   // Fail closed before any chain/network work, signing or LLM call when the pact can no longer
-  // record a verdict on-chain. A deadline in the terms requires the current ledger to check it.
+  // record a verdict on-chain. A deadline requires the current ledger to check it. Only the delivery
+  // verdict is recorded on-chain; disputes are judged after the deadline, inside the refund window.
   let deadlineGuard: DeadlineGuard | undefined;
-  if (terms.verdictDeadline !== undefined) {
+  const verdictDeadline = options?.verdictDeadline ?? terms.verdictDeadline;
+  if (milestone === "delivery" && verdictDeadline !== undefined) {
     if (options?.ledgerSeq === undefined) {
       throw new TypeError("ledgerSeq is required to check verdictDeadline");
     }
-    deadlineGuard = createDeadlineGuard(terms.verdictDeadline, options.ledgerSeq);
+    deadlineGuard = createDeadlineGuard(verdictDeadline, options.ledgerSeq);
     deadlineGuard.assertActive();
   }
   console.info(JSON.stringify({ level: "info", msg: "verdict pipeline start", requestId: input.requestId ?? null, pactId: terms.pactId }));

@@ -253,9 +253,20 @@ export async function buildVerifierApp(config: VerifierConfig): Promise<Hono<Ver
         // NON_DELIVERY_TIMEOUT_SEC is seconds; the client's abort deadline is milliseconds.
         nonDeliveryTimeoutMs: config.nonDeliveryTimeoutSec * 1000,
         ledgerSeq: await currentLedger(config.rpcUrl),
+        ...(await verdictDeadlineFor(chain, input)),
         envelopeBaseUrl: config.publicUrl,
       }),
   });
+}
+
+/** The deadline the contract will enforce on this delivery verdict; only escrow pacts have one on-chain. */
+export async function verdictDeadlineFor(
+  chain: Pick<ChainReader, "getPact">,
+  input: Pick<PipelineInput, "terms" | "milestone">,
+): Promise<{ verdictDeadline?: number }> {
+  if (input.terms.mode !== "escrow" || input.milestone !== "delivery") return {};
+  const verdictDeadline = (await chain.getPact(input.terms.pactId))?.verdictDeadline;
+  return verdictDeadline === undefined ? {} : { verdictDeadline };
 }
 
 /** The seller's challenge endpoint, if it publishes one. A failed read is no endpoint, so no DENY. */
