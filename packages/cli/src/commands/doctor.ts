@@ -394,7 +394,7 @@ export async function runDoctor(options?: DoctorCommandOptions): Promise<DoctorR
     const net = loadNetworkConfig(env);
     resolvedNetwork = net.network;
     resolvedRpcUrl = net.rpcUrl;
-    configured = { usdcSacId: net.usdcSacId, networkPassphrase: net.networkPassphrase };
+    configured = { usdcSacId: net.usdcSac, networkPassphrase: net.passphrase };
     checks.push({
       name: "network-config",
       status: "pass",
