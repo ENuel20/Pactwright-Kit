@@ -4,12 +4,13 @@
 npm install @pactwright-kit/ai-tools
 ```
 
-Pactwright's five buyer tools for the agent framework you already use. They are the same tools the
-MCP server (`@pactwright-kit/mcp`) serves, so they behave the same everywhere:
+Pactwright's six buyer tools for the agent framework you already use. They are the tools the MCP
+server (`@pactwright-kit/mcp`) serves, apart from its `pactwright_check_budget`, so they behave the same everywhere:
 
 | Tool | Does |
 |---|---|
 | `pactwright_find_sellers` | Finds sellers for a query. |
+| `pactwright_preview_offer` | Reads a seller's `402` offer without paying. |
 | `pactwright_buy` | Buys under a frozen condition. **The only tool that spends money.** |
 | `pactwright_get_pact` | Reads a pact: state, amounts, deadlines, and whether `release` would return money now. |
 | `pactwright_dispute` | Asks the verifier for a fresh verdict inside the refund window. |

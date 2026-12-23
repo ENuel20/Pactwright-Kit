@@ -13,7 +13,7 @@
     "eval": "pnpm build && node services/verifier/eval/run.ts",
     "lint": "eslint .",
     "format": "prettier --check .",
-    "build": "pnpm -r --filter \"./packages/*\" --filter @pactwright-kit/verifier run build",
+    "build": "pnpm -r --filter \"./vendor/*\" --filter \"./packages/*\" --filter @pactwright-kit/verifier run build",
     "e2e:testnet": "vitest run --config e2e/testnet/vitest.config.ts",
     "e2e:kms": "E2E_FILE=e2e/testnet/kms.e2e.ts vitest run --config e2e/testnet/vitest.config.ts",
     "e2e:hosted-verifier": "E2E_FILE=e2e/testnet/hosted-verifier.e2e.ts vitest run --config e2e/testnet/vitest.config.ts",
@@ -21,14 +21,14 @@
     "docs:api": "node scripts/generate-api-docs.mjs"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
+    "@changesets/cli": "^3.2.0",
     "@eslint/js": "^10.0.1",
-    "@types/node": "^24.0.0",
-    "@vitest/coverage-v8": "5.0.5",
-    "eslint": "^10.13.0",
-    "prettier": "^3.6.0",
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.46.0",
-    "vitest": "^5.0.5"
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
   }
 }

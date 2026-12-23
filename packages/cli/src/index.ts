@@ -15,6 +15,7 @@ import { demo } from "./commands/demo.ts";
 import { keygen } from "./commands/keygen.ts";
 import { conditionValidate } from "./commands/condition-validate.ts";
 import { verifierHealth } from "./commands/verifier-health.ts";
+import { doctor } from "./commands/doctor.ts";
 import { receiptVerify } from "./commands/receipt-verify.ts";
 import { simulate402 } from "./commands/simulate-402.ts";
 import { hash } from "./commands/hash.ts";
@@ -109,6 +110,16 @@ export {
   type CanaryStage,
 } from "./commands/canary.ts";
 export {
+  doctor,
+  runDoctor,
+  type DoctorCheckName,
+  type DoctorCheckStatus,
+  type DoctorFailureKind,
+  type DoctorCheckResult,
+  type DoctorReport,
+  type DoctorCommandOptions,
+} from "./commands/doctor.ts";
+export {
   demo,
   readOffer,
   checkReceipt,
@@ -201,6 +212,7 @@ const commands: Record<string, (args: string[], options?: CliIo) => Promise<void
   keygen,
   "condition-validate": conditionValidate,
   "verifier-health": verifierHealth,
+  doctor,
   "receipt-verify": receiptVerify,
   "simulate-402": simulate402,
   hash,
@@ -234,6 +246,7 @@ Commands:
   keygen              Generate Stellar Ed25519 keypairs in StrKey and hex formats
   condition-validate  Validate a condition JSON file and print its canonical condition_hash
   verifier-health     Probe a verifier /health endpoint and check its verdict error rate
+  doctor              Check env config, Soroban RPC, verifier health, and USDC trustline
   receipt-verify      Verify a certificate JSON and Merkle proof offline
   simulate-402        Inspect and validate a seller HTTP 402 offer (read-only)
   hash                Compute canonical hashes (nonce, pact-id, condition, delivery)
@@ -242,7 +255,7 @@ Commands:
   deadlines           Convert durations to Stellar ledger deadlines
 
 Options:
-  --json             Print a single JSON object to stdout (pact, verify, deadlines, receipt-verify, simulate-402, hash, envelope, delivery-verify, sellers, meter-inspect)
+  --json             Print a single JSON object to stdout (pact, verify, deadlines, doctor, receipt-verify, simulate-402, hash, envelope, delivery-verify, sellers, meter-inspect)
   --no-color         Disable ANSI color output (also respects NO_COLOR)
   --quiet, -q        Suppress non-error informational output
   --timeout-ms <ms>  Bound HTTP requests to a positive timeout in milliseconds

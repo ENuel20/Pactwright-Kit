@@ -253,3 +253,16 @@ describe("fail-closed behaviour", () => {
     expect(text).not.toContain("sec-1");
   });
 });
+
+describe("sensitive key names", () => {
+  it.each(["x-api-key", "VERIFIER_SECRET_KEY", "ANTHROPIC_API_KEY", "accessToken", "token", "webhook_secret", "privateKey", "Set-Cookie"])(
+    "redacts %s",
+    (key) => {
+      expect(scrub({ [key]: "sensitive-value" })).toEqual({ [key]: "[REDACTED]" });
+    },
+  );
+
+  it.each(["tokenContract", "tokens", "secretary", "pactId", "requestId"])("keeps %s", (key) => {
+    expect(scrub({ [key]: "public" })).toEqual({ [key]: "public" });
+  });
+});

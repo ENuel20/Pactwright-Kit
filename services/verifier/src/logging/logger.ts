@@ -9,10 +9,12 @@ export interface LogContext {
 
 const REDACTED = "[REDACTED]";
 const MAX_DEPTH = 20;
-const SENSITIVE_KEYS = new Set(["authorization", "apikey", "secret", "password"]);
+// Matched against the end of the key, so prefixed names (`x-api-key`, `VERIFIER_SECRET_KEY`,
+// `accessToken`) are covered too.
+const SENSITIVE_KEY = /(authorization|apikey|secret|secretkey|privatekey|password|token|cookie)$/;
 
 function isSensitive(key: string): boolean {
-  return SENSITIVE_KEYS.has(key.toLowerCase().replace(/[-_]/g, ""));
+  return SENSITIVE_KEY.test(key.toLowerCase().replace(/[-_]/g, ""));
 }
 
 export function scrub(value: unknown, ancestors: WeakSet<object> = new WeakSet(), depth = 0): unknown {
