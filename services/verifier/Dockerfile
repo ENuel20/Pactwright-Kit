@@ -17,8 +17,8 @@ COPY services/ ./services/
 COPY vendor/ ./vendor/
 
 RUN corepack enable && pnpm install --frozen-lockfile \
- && pnpm --filter @witness/core run build \
- && pnpm --filter @accensa/sdk run build \
+ && pnpm --filter @pactwright-kit/witness-core run build \
+ && pnpm --filter @pactwright-kit/accensa-sdk run build \
  && pnpm build
 
 EXPOSE 10000

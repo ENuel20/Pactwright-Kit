@@ -1,6 +1,6 @@
 {
-  "name": "@pactwright/testing",
-  "version": "0.1.0",
+  "name": "@pactwright-kit/testing",
+  "version": "0.2.0",
   "type": "module",
   "license": "Apache-2.0",
   "description": "An in-memory Pactwright network for tests: balances, a facilitator, a model of the pact contract, and the real verifier.",
@@ -16,12 +16,12 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@pactwright/adapters": "workspace:*",
-    "@pactwright/agent": "workspace:*",
-    "@pactwright/core": "workspace:*",
-    "@pactwright/seller": "workspace:*",
-    "@pactwright/verifier": "workspace:*",
-    "@x402/core": "2.28.0"
+    "@pactwright-kit/adapters": "workspace:*",
+    "@pactwright-kit/agent": "workspace:*",
+    "@pactwright-kit/core": "workspace:*",
+    "@pactwright-kit/seller": "workspace:*",
+    "@pactwright-kit/verifier": "workspace:*",
+    "@x402/core": "2.31.0"
   },
   "devDependencies": {
     "@types/express": "^5.0.0",
@@ -30,5 +30,9 @@
   },
   "files": [
     "dist"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }

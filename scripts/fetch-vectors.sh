@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pin Pactwright-contracts test vectors into @pactwright/core (ADR-015).
+# Pin Pactwright-contracts test vectors into @pactwright-kit/core (ADR-015).
 # Usage: scripts/fetch-vectors.sh <git ref or commit of Pactwright-contracts>
 # Replaced by downloading release assets once C-18 publishes them.
 set -euo pipefail

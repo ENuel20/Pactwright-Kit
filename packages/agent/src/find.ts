@@ -1,4 +1,4 @@
-import type { RankedListing, SearchQuery } from "@pactwright/adapters";
+import type { RankedListing, SearchQuery } from "@pactwright-kit/adapters";
 import type { PactwrightConfig } from "./client.ts";
 
 /** Discovery → reputation ranking. ROADMAP K-08. */

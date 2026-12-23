@@ -1,12 +1,13 @@
 /** createPactwright(): the buyer-side entry point. ARCHITECTURE §6.1. */
-import type { Certificate, NetworkConfig, PactState } from "@pactwright/core";
-import type { Discovery, Gate, RankedListing, Reputation, SearchQuery, Verifier, Wallet } from "@pactwright/adapters";
+import type { Certificate, NetworkConfig, PactState } from "@pactwright-kit/core";
+import type { Discovery, Gate, RankedListing, Reputation, SearchQuery, Verifier, Wallet } from "@pactwright-kit/adapters";
 import { buy, type BuyOptions, type Pact, type PaymentProvider } from "./buy.ts";
 import { awaitPact, type AwaitOptions } from "./await.ts";
 import { getCertificate } from "./certificate.ts";
 import { find } from "./find.ts";
 import { readPact, rpcPactReader, type PactChainReader, type PactStatus } from "./pact-read.ts";
 import { dispute, type DisputeInput, type DisputeResult } from "./dispute.ts";
+import type { AgentHooks } from "./hooks.ts";
 
 export interface PactwrightConfig {
   network: NetworkConfig;
@@ -22,6 +23,8 @@ export interface PactwrightConfig {
   pactReader?: (pactId: string) => Promise<PactState>;
   /** Reads pacts from the chain for `pact()`. Default: the configured `pact` contract over RPC. */
   chainReader?: PactChainReader;
+  /** Optional lifecycle observability hooks (errors are isolated from settlement). */
+  hooks?: AgentHooks;
   adapters: {
     discovery: Discovery;
     reputation: Reputation;

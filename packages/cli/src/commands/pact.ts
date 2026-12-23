@@ -14,23 +14,39 @@ export async function pact(args: string[], options?: PactCommandOptions): Promis
   const log = options?.log ?? console.log;
   const errorLog = options?.error ?? console.error;
 
-  const pactId = args[0];
-  if (pactId === "--help" || pactId === "-h") {
-    log(`usage: pactwright pact <pact-id>
+  const json = args.includes("--json");
+  const positional = args.filter((a) => a !== "--json");
+
+  if (positional.includes("--help") || positional.includes("-h")) {
+    log(`usage: pactwright pact <pact-id> [--json]
 
 Reads the pact from Studio (GET /api/pacts/<pact-id>).
+
+Options:
+  --json      Print a single JSON object to stdout (and { "error": ... } on failure)
+  --help, -h  Show this help message
 
 Environment:
   STUDIO_URL  Studio base URL (default: ${DEFAULT_STUDIO_URL})`);
     return;
   }
+
+  const pactId = positional[0];
   if (!pactId) {
-    errorLog("usage: pactwright pact <pact-id>");
+    const usage = "usage: pactwright pact <pact-id> [--json]";
+    if (json) {
+      log(JSON.stringify({ error: usage }));
+    } else {
+      errorLog("usage: pactwright pact <pact-id>");
+    }
     process.exitCode = 2;
     return;
   }
 
-  const base = (options?.studioUrl ?? process.env.STUDIO_URL ?? DEFAULT_STUDIO_URL).replace(/\/$/, "");
+  const base = (options?.studioUrl ?? process.env.STUDIO_URL ?? DEFAULT_STUDIO_URL).replace(
+    /\/$/,
+    "",
+  );
   const doFetch = options?.fetchImpl ?? globalThis.fetch;
   const url = `${base}/api/pacts/${pactId}`;
 
@@ -52,10 +68,20 @@ Environment:
   } catch (err) {
     // Inventing a settled timeline here reported today's clock as the pact's history and told the
     // caller the money had moved. A failed read is reported as a failed read.
-    errorLog(`Could not read pact ${pactId} from ${url}: ${err instanceof Error ? err.message : String(err)}`);
-    log(`Pact:     ${pactId}`);
-    log("State:    unknown");
+    const msg = `Could not read pact ${pactId} from ${url}: ${err instanceof Error ? err.message : String(err)}`;
+    if (json) {
+      log(JSON.stringify({ pactId, state: "unknown", error: msg }));
+    } else {
+      errorLog(msg);
+      log(`Pact:     ${pactId}`);
+      log("State:    unknown");
+    }
     process.exitCode = 1;
+    return;
+  }
+
+  if (json) {
+    log(JSON.stringify({ ...data, pactId: data.pactId, state: data.state ?? "unknown" }));
     return;
   }
 

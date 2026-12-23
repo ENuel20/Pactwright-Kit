@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { Keypair } from "@pactwright/core";
+import { Keypair } from "@pactwright-kit/core";
 import {
   signDelivery,
   parseDeliveryHeader,

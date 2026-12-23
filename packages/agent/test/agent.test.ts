@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { Keypair } from "@stellar/stellar-base";
-import { buildTree, type NetworkConfig, type PactTerms } from "@pactwright/core";
+import { buildTree, type NetworkConfig, type PactTerms } from "@pactwright-kit/core";
 import { encodePaymentRequiredHeader, encodePaymentResponseHeader } from "@x402/core/http";
 import {
   DiscoveryBazaar,
@@ -8,7 +8,7 @@ import {
   ReputationIdentity,
   VerifierWitness,
   WalletKeypair,
-} from "@pactwright/adapters";
+} from "@pactwright-kit/adapters";
 import {
   createPactwright,
   createAgentAccount,
@@ -32,6 +32,8 @@ const mockNetwork: NetworkConfig = {
   receiptAnchor: "CABQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGAYDAMBQGTV3",
   facilitatorUrl: "https://facilitator.pactwright.dev",
 };
+
+const STUB_PACT_CONTRACT = "CDUXJJUNYFILEYHE3LITANJEKCDFERNAABOSG75OWATFVM776BCMFEV6";
 
 describe("Pactwright Agent Runtime", () => {
   const buyerWallet = new WalletKeypair();
@@ -114,7 +116,7 @@ describe("Pactwright Agent Runtime", () => {
    * A seller that speaks x402: 402 with its terms until it sees a payment, then the content with
    * a delivery receipt and the settlement in PAYMENT-RESPONSE.
    */
-  function seller(opts: { scheme: "exact" | "pact"; amount: string; condition: Record<string, unknown>; payTo?: string; afterPay?: Response }) {
+  function seller(opts: { scheme: "exact" | "pact"; amount: string; condition: Record<string, unknown>; payTo?: string; afterPay?: Response; pactContract?: string }) {
     const seen: Array<Record<string, string>> = [];
     const required = {
       x402Version: 2,
@@ -127,7 +129,11 @@ describe("Pactwright Agent Runtime", () => {
           amount: opts.amount,
           payTo: opts.payTo ?? VALID_ADDRESS_2,
           maxTimeoutSeconds: 60,
-          extra: { areFeesSponsored: true, pactwright: { condition: opts.condition, deliveryKey: "AB".repeat(32) } },
+          extra: {
+            areFeesSponsored: true,
+            ...(opts.scheme === "pact" ? { pactContract: opts.pactContract ?? STUB_PACT_CONTRACT } : {}),
+            pactwright: { condition: opts.condition, deliveryKey: "AB".repeat(32) },
+          },
         },
       ],
     };
@@ -181,6 +187,16 @@ describe("Pactwright Agent Runtime", () => {
     expect(payments.at(-1)!.requirement.scheme).toBe("pact");
   });
 
+  it("M2: the pact id commits to the pact contract, so another deployment gives another id (ADR-027)", async () => {
+    const condition = { kind: "document.translation", lang: "fr" };
+    const m2Listing = (await pw.find({ query: "translate" })).find((l) => l.mode === "escrow")!;
+    const here = await pw.buy(m2Listing, { condition, idempotencyKey: "idem_bind", fetchImpl: seller({ scheme: "pact", amount: "25000000", condition }).fetchImpl });
+    const other = "CACQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQLC2U";
+    const there = await pw.buy(m2Listing, { condition, idempotencyKey: "idem_bind", fetchImpl: seller({ scheme: "pact", amount: "25000000", condition, pactContract: other }).fetchImpl });
+    expect(here.terms.nonce).toBe(there.terms.nonce);
+    expect(here.terms.pactId).not.toBe(there.terms.pactId);
+  });
+
   it("the same idempotency key gives the same pact id and nonce", async () => {
     const condition = { kind: "document.translation", lang: "es" };
     const listing = (await pw.find({ query: "translate" }))[0]!;
@@ -227,6 +243,28 @@ describe("Pactwright Agent Runtime", () => {
         idempotencyKey: "strict_gate_test",
       }),
     ).rejects.toThrow("Budget approval rejected by gate");
+  });
+
+  it("tells the gate which seller and mode the budget is for", async () => {
+    const approveBudget = vi.fn(async () => ({ approved: false }));
+    const pwSpy = createPactwright({
+      network: mockNetwork,
+      wallet: buyerWallet,
+      verifierUrl: "https://verifier.test",
+      adapters: { discovery, reputation, gate: { approveBudget }, verifier },
+    });
+
+    const listing = (await pwSpy.find({ query: "translate" }))[0]!;
+    await expect(pwSpy.buy(listing, { condition: {}, idempotencyKey: "gate_context" })).rejects.toThrow(
+      "Budget approval rejected by gate",
+    );
+    expect(approveBudget).toHaveBeenCalledWith({
+      agent: buyerWallet.address(),
+      amount: listing.price,
+      asset: "USDC",
+      seller: listing.seller,
+      mode: listing.mode,
+    });
   });
 
   it("throws when the seller refuses an already-served pact (409)", async () => {

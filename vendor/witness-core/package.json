@@ -1,7 +1,6 @@
 {
-  "name": "@witness/core",
+  "name": "@pactwright-kit/witness-core",
   "version": "0.0.1",
-  "private": true,
   "type": "module",
   "license": "Apache-2.0",
   "dependencies": {
@@ -17,5 +16,9 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

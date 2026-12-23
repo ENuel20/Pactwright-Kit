@@ -44,6 +44,7 @@ describe("hashing vs test-vectors", () => {
       cases: Array<{
         name: string;
         input: {
+          contract: string;
           buyer: string;
           seller: string;
           nonce: string;
@@ -55,6 +56,7 @@ describe("hashing vs test-vectors", () => {
     const vector = loadVector<PactIdVector>("pact_id.json");
     for (const c of vector.cases) {
       const result = pactId(
+        c.input.contract,
         c.input.buyer,
         c.input.seller,
         BigInt(c.input.nonce),

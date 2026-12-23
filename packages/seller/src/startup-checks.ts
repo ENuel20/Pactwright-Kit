@@ -1,5 +1,5 @@
 /** Fails fast: USDC trustline present, network config complete, keys loadable. ROADMAP K-06. */
-import { loadNetworkConfig, StellarAddress } from "@pactwright/core";
+import { loadNetworkConfig, StellarAddress } from "@pactwright-kit/core";
 
 export interface StartupCheckOptions {
   env?: NodeJS.ProcessEnv;
@@ -46,7 +46,7 @@ export async function runStartupChecks(options?: StartupCheckOptions): Promise<v
   try {
     res = await doFetch(accountUrl);
   } catch (err) {
-    throw new Error(`Failed to reach Horizon at ${accountUrl} to verify seller account: ${String(err)}`);
+    throw new Error(`Failed to reach Horizon at ${accountUrl} to verify seller account: ${String(err)}`, { cause: err });
   }
 
   if (res.status === 404) {
@@ -68,7 +68,7 @@ export async function runStartupChecks(options?: StartupCheckOptions): Promise<v
   try {
     data = (await res.json()) as AccountResponse;
   } catch (err) {
-    throw new Error(`Failed to parse Horizon account data for ${sellerAddress}: ${String(err)}`);
+    throw new Error(`Failed to parse Horizon account data for ${sellerAddress}: ${String(err)}`, { cause: err });
   }
 
   const hasUsdc = data.balances?.some(

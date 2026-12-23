@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { RankedListing } from "@pactwright/adapters";
+import type { RankedListing } from "@pactwright-kit/adapters";
 import type { ToolDefinition } from "../tool.ts";
 
 const input = z.object({

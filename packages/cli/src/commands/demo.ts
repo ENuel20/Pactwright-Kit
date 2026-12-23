@@ -7,9 +7,9 @@
  */
 import { createHash } from "node:crypto";
 import { Keypair } from "@stellar/stellar-base";
-import { createPactwright, type Pact } from "@pactwright/agent";
-import { GateManual, ReputationIdentity, VerifierWitness, WalletKeypair, DiscoveryBazaar } from "@pactwright/adapters";
-import { deliveryMessage, toStroops, fromStroops } from "@pactwright/core";
+import { createPactwright, type Pact } from "@pactwright-kit/agent";
+import { GateManual, ReputationIdentity, VerifierWitness, WalletKeypair, DiscoveryBazaar } from "@pactwright-kit/adapters";
+import { deliveryMessage, toStroops, fromStroops } from "@pactwright-kit/core";
 import { x402Client, x402HTTPClient } from "@x402/core/client";
 import type { PaymentRequirements } from "@x402/core/types";
 
@@ -97,7 +97,7 @@ export async function readOffer(url: string, fetchImpl: typeof fetch): Promise<D
   try {
     res = await fetchImpl(url, { method: "POST", headers: { "X-Pactwright-Nonce": "0" }, signal: AbortSignal.timeout(20_000) });
   } catch (e) {
-    throw new Error(`could not reach ${url}: ${e instanceof Error ? e.message : String(e)}`);
+    throw new Error(`could not reach ${url}: ${e instanceof Error ? e.message : String(e)}`, { cause: e });
   }
   if (res.status !== 402) {
     const detail = res.status === 503 ? " (the seller says it is not configured)" : "";
@@ -137,7 +137,7 @@ export function checkReceipt(pact: Pact, deliveryKeyHex: string): string | null 
   if (!sha || !sig) return "the delivery receipt is malformed";
   const actual = createHash("sha256").update(pact.body).digest("hex");
   if (sha !== actual) return `the receipt covers a body hashing to ${sha}, but ${actual} arrived`;
-  let ok = false;
+  let ok: boolean;
   try {
     const signer = new Keypair({ type: "ed25519", publicKey: Buffer.from(deliveryKeyHex, "hex") });
     ok = signer.verify(Buffer.from(deliveryMessage(pact.terms.pactId, sha)), Buffer.from(sig, "base64"));

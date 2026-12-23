@@ -164,7 +164,7 @@ export function buildBatch(leaves: string[]): BatchInfo {
 /**
  * Production receipt leaf: SHA-256 of the 32-byte Stellar transaction hash.
  *
- * This is the contract between the anchoring flow, `@accensa/sdk`, and anyone
+ * This is the contract between the anchoring flow, `@pactwright-kit/accensa-sdk`, and anyone
  * verifying a receipt. A third party who knows only the payment's `tx_hash`
  * can recompute the leaf, fetch the proof, and check it against the anchored
  * root — locally via {@link verifyReceipt} or on-chain via `verify_receipt`.

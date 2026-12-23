@@ -1,12 +1,28 @@
 /**
  * Pactwright's buyer tools for agent frameworks (ROADMAP K-29). Each adapter wraps the same definitions
- * the MCP server serves (`@pactwright/mcp`), so a tool behaves the same in Claude Desktop, the Vercel AI
+ * the MCP server serves (`@pactwright-kit/mcp`), so a tool behaves the same in Claude Desktop, the Vercel AI
  * SDK, LangChain.js and the OpenAI Agents SDK, and a fix lands in all of them at once.
  */
-import type { Pactwright } from "@pactwright/agent";
-import { tools as mcpTools, type ToolContext, type ToolDefinition } from "@pactwright/mcp";
+import type { Pactwright } from "@pactwright-kit/agent";
+import { tools as mcpTools, type ToolContext, type ToolDefinition } from "@pactwright-kit/mcp";
 
-export type PactwrightToolName = "pactwright_find_sellers" | "pactwright_buy" | "pactwright_get_pact" | "pactwright_dispute" | "pactwright_get_certificate";
+export type PactwrightToolName =
+  | "pactwright_find_sellers"
+  | "pactwright_preview_offer"
+  | "pactwright_buy"
+  | "pactwright_get_pact"
+  | "pactwright_dispute"
+  | "pactwright_get_certificate";
+
+/** The tools these adapters expose. A tool added to the MCP server needs its context wired here first. */
+const PORTABLE_TOOLS: ReadonlySet<string> = new Set<PactwrightToolName>([
+  "pactwright_find_sellers",
+  "pactwright_preview_offer",
+  "pactwright_buy",
+  "pactwright_get_pact",
+  "pactwright_dispute",
+  "pactwright_get_certificate",
+]);
 
 export interface BuyRequest {
   resourceUrl: string;
@@ -39,10 +55,14 @@ export interface PortableTool {
 }
 
 /** The tools, framework-neutral. Each adapter turns these into its own tool type. */
-export function portableTools(agent: Pactwright, options: PactwrightToolOptions = {}): PortableTool[] {
+export function portableTools(
+  agent: Pactwright,
+  options: PactwrightToolOptions = {},
+): PortableTool[] {
   // One context for every tool, so a pact bought in one call can be read or disputed by id in the next.
   const context: ToolContext = { agent, pacts: new Map() };
   return mcpTools
+    .filter((t) => PORTABLE_TOOLS.has(t.name))
     .filter((t) => !options.only || options.only.includes(t.name as PactwrightToolName))
     .map((t) => ({
       name: t.name as PactwrightToolName,
@@ -52,8 +72,9 @@ export function portableTools(agent: Pactwright, options: PactwrightToolOptions 
       async run(raw: unknown) {
         const args = t.input.parse(raw ?? {});
         if (t.name === "pactwright_buy" && options.approveSpend) {
-          const approved = await options.approveSpend(args as BuyRequest);
-          if (!approved) return { refused: true, reason: "the purchase was not approved; nothing was paid" };
+          const approved = await options.approveSpend(args as unknown as BuyRequest);
+          if (!approved)
+            return { refused: true, reason: "the purchase was not approved; nothing was paid" };
         }
         const handler = t.handler as (input: unknown, ctx: ToolContext) => Promise<unknown>;
         return handler(args, context);

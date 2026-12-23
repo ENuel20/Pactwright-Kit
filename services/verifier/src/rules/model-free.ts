@@ -17,7 +17,7 @@
  *
  * Every decision is all or nothing: ALLOW pays the cap, DENY pays nothing.
  */
-import type { CriterionResult, ReasonCode } from "@witness/core";
+import type { CriterionResult, ReasonCode } from "@pactwright-kit/witness-core";
 import type { RuleDecision } from "./types.ts";
 
 /** The delivered response body, as the receipt and the evidence store give it. */

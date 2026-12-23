@@ -6,8 +6,8 @@
  * delivery receipt signed by the pact's own seller. Terms that disagree with the chain are refused
  * before anything is signed.
  */
-import { conditionHash, pactId as derivePactId, toStroops, type PactTerms } from "@pactwright/core";
-import { Client, Keypair, StrKey, rpc, xdr } from "@pactwright/contracts-client";
+import { conditionHash, pactId as derivePactId, toStroops, type PactTerms } from "@pactwright-kit/core";
+import { Client, Keypair, StrKey, rpc, xdr } from "@pactwright-kit/contracts-client";
 import { CHALLENGE_URL_DATA_NAME, challengeUrlFromDataValue } from "./non-delivery.ts";
 
 /** The Stellar account data entry where a seller publishes a delivery key other than its account key. */
@@ -26,6 +26,10 @@ export interface OnChainPact {
 }
 
 export interface ChainReader {
+  /** The configured `pact` contract; escrow pact ids commit to it (ADR-027). */
+  pactContract: string;
+  /** The token the `pact` contract accepts (its `config.token`); exact-refund pact ids commit to it. Throws when the chain can't be read. */
+  tokenContract(): Promise<string>;
   /** The pact, or null when the contract has no pact with this id. Throws when the chain can't be read. */
   getPact(pactIdHex: string): Promise<OnChainPact | null>;
   /** Hex of the seller's published delivery key, or null when it publishes none. Throws when the chain can't be read. */
@@ -43,14 +47,15 @@ export async function checkTermsAgainstChain(terms: PactTerms, milestone: string
   if (terms.conditionHash.toLowerCase() !== condHash) {
     problems.push("conditionHash is not the hash of condition");
   }
+  const binding = terms.mode === "escrow" ? reader.pactContract : await reader.tokenContract();
   let derived: string | undefined;
   try {
-    derived = derivePactId(terms.buyer, terms.seller, BigInt(terms.nonce), condHash);
+    derived = derivePactId(binding, terms.buyer, terms.seller, BigInt(terms.nonce), condHash);
   } catch {
     problems.push("buyer, seller or nonce can't derive a pact_id");
   }
   if (derived !== undefined && derived !== terms.pactId.toLowerCase()) {
-    problems.push("pactId is not derived from buyer, seller, nonce and the condition");
+    problems.push("pactId is not derived from the contract, buyer, seller, nonce and the condition");
   }
 
   if (terms.mode === "escrow") {
@@ -105,7 +110,17 @@ export function rpcChainReader(options: { rpcUrl: string; networkPassphrase: str
     rpcUrl: options.rpcUrl,
     allowHttp: options.rpcUrl.startsWith("http://"),
   });
+  let token: Promise<string> | undefined;
   return {
+    pactContract: options.pactContractId,
+    tokenContract() {
+      // Read once; a failed read is retried on the next request.
+      token ??= client.get_config().then((tx) => tx.result.unwrap().token).catch((err: unknown) => {
+        token = undefined;
+        throw err;
+      });
+      return token;
+    },
     async getPact(pactIdHex) {
       const tx = await client.get_pact({ pact_id: Buffer.from(pactIdHex, "hex") });
       const result = tx.result;

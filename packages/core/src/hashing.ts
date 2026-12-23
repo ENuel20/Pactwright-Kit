@@ -47,15 +47,29 @@ export function nonceFromIdempotencyKey(idempotencyKey: string): bigint {
   return hash.readBigUInt64BE(0);
 }
 
-/** `sha256(xdr(buyer) ‖ xdr(seller) ‖ nonce_u64_be ‖ conditionHash)` */
-export function pactId(buyer: string, seller: string, nonce: bigint, conditionHash: string): string {
+/**
+ * `sha256(xdr(contract) ‖ xdr(buyer) ‖ xdr(seller) ‖ nonce_u64_be ‖ conditionHash)`
+ *
+ * `contract` binds the id to one deployment on one network (ADR-027, audit finding H-02): the
+ * `pact` contract for escrow (M2), the USDC SAC the payment moves through for exact-refund (M0).
+ * Use {@link pactBindingContract} to pick it.
+ */
+export function pactId(contract: string, buyer: string, seller: string, nonce: bigint, conditionHash: string): string {
+  const contractXdr = new Address(contract).toScVal().toXDR();
   const buyerXdr = new Address(buyer).toScVal().toXDR();
   const sellerXdr = new Address(seller).toScVal().toXDR();
   const nonceBuf = Buffer.alloc(8);
   nonceBuf.writeBigUInt64BE(nonce, 0);
   const condHashBuf = Buffer.from(conditionHash, "hex");
-  const preimage = Buffer.concat([buyerXdr, sellerXdr, nonceBuf, condHashBuf]);
+  const preimage = Buffer.concat([contractXdr, buyerXdr, sellerXdr, nonceBuf, condHashBuf]);
   return createHash("sha256").update(preimage).digest("hex");
+}
+
+/** The contract a pact's id commits to (ADR-027): the `pact` contract for escrow, the token for exact-refund. */
+export function pactBindingContract(mode: "escrow" | "exact-refund", contracts: { pactContract?: string; token: string }): string {
+  if (mode === "exact-refund") return contracts.token;
+  if (!contracts.pactContract) throw new Error("an escrow pact_id needs the pact contract address");
+  return contracts.pactContract;
 }
 
 /** Witness `conditionHash()`: sha256 of canonical JSON. */

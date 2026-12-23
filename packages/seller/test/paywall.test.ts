@@ -7,7 +7,7 @@ import { describe, it, expect, vi, beforeEach, afterAll, beforeAll } from "vites
 import type { AddressInfo } from "node:net";
 import type { Server } from "node:http";
 import express from "express";
-import { conditionHash, Keypair, pactId } from "@pactwright/core";
+import { conditionHash, Keypair, pactId } from "@pactwright-kit/core";
 import { decodePaymentRequiredHeader, decodePaymentResponseHeader, encodePaymentSignatureHeader } from "@x402/core/http";
 import type { FacilitatorClient } from "@x402/core/server";
 import type { PaymentPayload, PaymentRequirements } from "@x402/core/types";
@@ -140,12 +140,12 @@ describe("paying", () => {
     expect(fac.calls.settle[0]!.amount).toBe("2500000");
     expect(decodePaymentResponseHeader(res.headers.get("payment-response")!).transaction).toBe("ab".repeat(32));
 
-    const expectedId = pactId(buyer, seller, 7n, conditionHash(CONDITION));
+    const expectedId = pactId(USDC, buyer, seller, 7n, conditionHash(CONDITION));
     expect(res.headers.get("x-pactwright-pact")).toBe(expectedId);
     const receipt = parseDeliveryHeader(res.headers.get(DELIVERY_HEADER.toLowerCase())!);
     const body = Buffer.from(await res.arrayBuffer());
     const kp = Keypair.fromRawEd25519Seed(Buffer.from(DELIVERY_SEED, "hex"));
-    const { deliveryMessage } = await import("@pactwright/core");
+    const { deliveryMessage } = await import("@pactwright-kit/core");
     expect(kp.verify(Buffer.from(deliveryMessage(expectedId, receipt!.bodySha256)), Buffer.from(receipt!.signature, "base64"))).toBe(true);
     expect(receipt!.bodySha256).toBe((await import("node:crypto")).createHash("sha256").update(body).digest("hex"));
   });
@@ -188,7 +188,7 @@ describe("paying", () => {
 
   it("escrow: serves when the contract's pact id matches", async () => {
     route = escrowRoute;
-    fac = stubFacilitator({ pactId: pactId(buyer, seller, 9n, conditionHash(CONDITION)) });
+    fac = stubFacilitator({ pactId: pactId(PACT, buyer, seller, 9n, conditionHash(CONDITION)) });
     expect((await pay("9", "pact")).status).toBe(200);
   });
 });

@@ -36,7 +36,7 @@
 
 ## 5. Hashing [§4.3] — byte-identical in Rust and TS, tested against `test-vectors/`
 - `nonce = u64_be(sha256(idempotency_key)[0..8])`
-- `pact_id = sha256(xdr(buyer) ‖ xdr(seller) ‖ nonce ‖ condition_hash)`
+- `pact_id = sha256(xdr(contract) ‖ xdr(buyer) ‖ xdr(seller) ‖ nonce ‖ condition_hash)`. `contract` = the `pact` contract (M2) or the USDC SAC (M0); binds every signature to one deployment on one network (ADR-027, audit H-02).
 - Verdict msg `sha256("pactwright-verdict-v1:" ‖ xdr(VerdictAttestation))`
 - Usage msg `sha256("pactwright-usage-v1:" ‖ xdr(UsageVoucher))`
 - Delivery msg `sha256("pactwright-delivery-v1:" ‖ pact_id ‖ sha256(body))`
@@ -85,7 +85,7 @@
 ## 13. Stack [§11]
 - Rust, `soroban-sdk` 28.x, `wasm32v1-none`; Accensa `RefundVault` + `ReceiptAnchor` as pinned WASM.
 - Tollcraft cost-lint Action (PR) + `#[budget_*]` + `cargo budget-report --check` (post-merge), baselines × 1.15.
-- Node 24, TS strict, pnpm, zod 4, Hono (verifier), Express middleware, `@stellar/stellar-sdk`, `@x402/*`, `@accensa/sdk`, MCP SDK.
+- Node 24, TS strict, pnpm, zod 4, Hono (verifier), Express middleware, `@stellar/stellar-sdk`, `@x402/*`, `@pactwright-kit/accensa-sdk`, MCP SDK.
 - Next.js + Postgres; S3-compatible evidence store; verifier LLM provider + model pinned in config.
 
 ## 14. Security [§9]
@@ -97,4 +97,4 @@
 - `NOTICE` credits all seven projects. Witness core vendored (Apache-2.0). Ficha = idea only. **Pollar Studio: SDK + partnership only.**
 
 ## 16. Open questions [PRD §12]
-- Pollar auth-entry signing (add-on only) · BookerBob contract admin (P2) · `@witness/core` packaging · mainnet verifier operators · `RefundVault` refund-only key · default deadline lengths.
+- Pollar auth-entry signing (add-on only) · BookerBob contract admin (P2) · `@pactwright-kit/witness-core` packaging · mainnet verifier operators · `RefundVault` refund-only key · default deadline lengths.

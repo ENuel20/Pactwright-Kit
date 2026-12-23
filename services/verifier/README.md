@@ -6,7 +6,7 @@ Witness-compatible verifier: delivery receipt → evidence hash → model reads 
 ## Testnet deployment (ROADMAP V-10)
 
 Hosted on Vercel at **https://pactwright-verifier.vercel.app** (project `pactwright-verifier`), as one
-Vercel Function built by `pnpm --filter @pactwright/verifier build:vercel`.
+Vercel Function built by `pnpm --filter @pactwright-kit/verifier build:vercel`.
 A verdict it signed has been accepted on-chain by `record_verdict`: see
 [the hosted verifier](../../docs/OVERVIEW.md#the-hosted-verifier) in the Kit overview. Full setup guide:
 [Run a verifier](https://pactwright.github.io/docs/guides/verifier/).
@@ -35,6 +35,8 @@ To deploy your own on Vercel:
    unless `VERIFIER_PUBLIC_URL` is set. Until the configuration is complete, every request
    answers `503` with the names of the missing settings.
 3. Check that `GET <url>/health` returns the expected `verifierHex` and `"store":"postgres"`.
+   It also reports `commit` (from `VERCEL_GIT_COMMIT_SHA` or `GIT_COMMIT`, otherwise `null`),
+   `provider` and `model` from the configuration. No secret or API key is exposed.
 
 The [`Dockerfile`](Dockerfile) runs the same app as a long-lived server for any container host;
 it reads the same variables, plus `VERIFIER_PORT` or the host's `PORT`.
@@ -147,7 +149,7 @@ Stellar ledgers close approximately every 5 seconds.
 - **`settleLedgers` = 720 ledgers (~60 minutes / 3600 seconds)**:
   Provides a 1-hour window for the buyer or seller to settle the pact on-chain before the automatic release/refund grace period takes effect.
 
-Default deadlines in `@pactwright/seller`:
+Default deadlines in `@pactwright-kit/seller`:
 ```ts
 export const DEFAULT_DEADLINES_BY_KIND = {
   "document.translation": { verdictLedgers: 120, settleLedgers: 720 },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { Keypair } from "@witness/core";
-import { conditionHash, pactId, toStroops, type PactTerms } from "@pactwright/core";
+import { Keypair } from "@pactwright-kit/witness-core";
+import { conditionHash, pactId, toStroops, type PactTerms } from "@pactwright-kit/core";
 import {
   checkTermsAgainstChain,
   deliveryKeyFromDataValue,
@@ -16,7 +16,9 @@ const seller = Keypair.random();
 const sellerHotKey = Keypair.random();
 const condition = { kind: "document.translation", lang: "es", minPages: 4, maxUntranslatedSegments: 0 };
 const condHash = conditionHash(condition);
-const id = pactId(buyer.publicKey(), seller.publicKey(), 7n, condHash);
+const PACT = "CDUXJJUNYFILEYHE3LITANJEKCDFERNAABOSG75OWATFVM776BCMFEV6";
+const USDC = "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA";
+const id = pactId(PACT, buyer.publicKey(), seller.publicKey(), 7n, condHash);
 
 /** Terms exactly as the pact was opened, delivery key = the seller's account key. */
 const honest: PactTerms = {
@@ -47,6 +49,10 @@ function reader(pact: OnChainPact | null = onChain, published: string | null = n
   const reads: string[] = [];
   return {
     reads,
+    pactContract: PACT,
+    async tokenContract() {
+      return USDC;
+    },
     async getPact(hex) {
       reads.push(hex);
       return pact;
@@ -82,7 +88,7 @@ describe("checkTermsAgainstChain (ADR-019)", () => {
       "delivery",
       reader(),
     );
-    expect(problems).toContain("pactId is not derived from buyer, seller, nonce and the condition");
+    expect(problems).toContain("pactId is not derived from the contract, buyer, seller, nonce and the condition");
     expect(problems).toContain("condition does not match the pact's condition_hash on-chain");
   });
 
@@ -122,11 +128,23 @@ describe("checkTermsAgainstChain (ADR-019)", () => {
 
   it("reads no pact for an exact-refund payment but still checks the condition, id and key", async () => {
     const r = reader();
-    const m0 = { ...honest, mode: "exact-refund" as const };
+    const m0 = { ...honest, mode: "exact-refund" as const, pactId: pactId(USDC, buyer.publicKey(), seller.publicKey(), 7n, condHash) };
     expect(await checkTermsAgainstChain(m0, "delivery", r)).toEqual([]);
     expect(r.reads).toEqual([]);
     const forged = await checkTermsAgainstChain({ ...m0, deliveryKey: buyer.rawPublicKey().toString("hex") }, "delivery", r);
     expect(forged).toHaveLength(1);
+  });
+
+  it("refuses a pact id derived for another deployment (ADR-027, audit H-02)", async () => {
+    const elsewhere = pactId("CACQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQKBIFAUCQLC2U", buyer.publicKey(), seller.publicKey(), 7n, condHash);
+    const problems = await checkTermsAgainstChain({ ...honest, pactId: elsewhere }, "delivery", reader());
+    expect(problems).toContain("pactId is not derived from the contract, buyer, seller, nonce and the condition");
+  });
+
+  it("refuses an exact-refund id bound to the pact contract instead of the token", async () => {
+    const m0 = { ...honest, mode: "exact-refund" as const };
+    const problems = await checkTermsAgainstChain(m0, "delivery", reader());
+    expect(problems).toContain("pactId is not derived from the contract, buyer, seller, nonce and the condition");
   });
 
   it("parses a published key from 32 raw bytes or 64 hex characters, and nothing else", () => {

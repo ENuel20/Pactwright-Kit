@@ -1,6 +1,6 @@
 /** Smart-account agent wallets with principal true revoke (P9-04, FR-A5). */
 import { Keypair } from "@stellar/stellar-base";
-import { toStroops, fromStroops } from "@pactwright/core";
+import { toStroops, fromStroops } from "@pactwright-kit/core";
 
 export interface SmartAccountPolicy {
   principalAddress: string;

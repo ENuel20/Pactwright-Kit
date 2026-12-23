@@ -1,0 +1,1888 @@
+[
+  {
+    "id": "allow_full_0",
+    "description": "allow full 0",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_1",
+    "description": "allow full 1",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_2",
+    "description": "allow full 2",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_3",
+    "description": "allow full 3",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_4",
+    "description": "allow full 4",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_5",
+    "description": "allow full 5",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_6",
+    "description": "allow full 6",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_7",
+    "description": "allow full 7",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_8",
+    "description": "allow full 8",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_9",
+    "description": "allow full 9",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_10",
+    "description": "allow full 10",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_full_11",
+    "description": "allow full 11",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_trailing_0",
+    "description": "allow trailing 0",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example/p"
+      ],
+      "minTextLength": 10
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example/",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/p/",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_trailing_1",
+    "description": "allow trailing 1",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example/p"
+      ],
+      "minTextLength": 10
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example/",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/p/",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_trailing_2",
+    "description": "allow trailing 2",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example/p"
+      ],
+      "minTextLength": 10
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example/",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/p/",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_trailing_3",
+    "description": "allow trailing 3",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example/p"
+      ],
+      "minTextLength": 10
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example/",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/p/",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_trailing_4",
+    "description": "allow trailing 4",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example/p"
+      ],
+      "minTextLength": 10
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example/",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/p/",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_trailing_5",
+    "description": "allow trailing 5",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example/p"
+      ],
+      "minTextLength": 10
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example/",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/p/",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_trailing_6",
+    "description": "allow trailing 6",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example/p"
+      ],
+      "minTextLength": 10
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example/",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/p/",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_trailing_7",
+    "description": "allow trailing 7",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example/p"
+      ],
+      "minTextLength": 10
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example/",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/p/",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "10000000",
+      "reason": "OK"
+    }
+  },
+  {
+    "id": "allow_partial_missing_0",
+    "description": "allow partial missing 0",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example",
+        "https://c.example"
+      ],
+      "minTextLength": 20
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://c.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "6666666",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_missing_1",
+    "description": "allow partial missing 1",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example",
+        "https://c.example"
+      ],
+      "minTextLength": 20
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://c.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "6666666",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_missing_2",
+    "description": "allow partial missing 2",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example",
+        "https://c.example"
+      ],
+      "minTextLength": 20
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://c.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "6666666",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_missing_3",
+    "description": "allow partial missing 3",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example",
+        "https://c.example"
+      ],
+      "minTextLength": 20
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://c.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "6666666",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_missing_4",
+    "description": "allow partial missing 4",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example",
+        "https://c.example"
+      ],
+      "minTextLength": 20
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://c.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "6666666",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_missing_5",
+    "description": "allow partial missing 5",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example",
+        "https://c.example"
+      ],
+      "minTextLength": 20
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://c.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "6666666",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_missing_6",
+    "description": "allow partial missing 6",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example",
+        "https://c.example"
+      ],
+      "minTextLength": 20
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://c.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "6666666",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_missing_7",
+    "description": "allow partial missing 7",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example",
+        "https://c.example"
+      ],
+      "minTextLength": 20
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://c.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "6666666",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_short_0",
+    "description": "allow partial short 0",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example"
+      ],
+      "minTextLength": 50
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example",
+          "text": "too short"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_short_1",
+    "description": "allow partial short 1",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example"
+      ],
+      "minTextLength": 50
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example",
+          "text": "too short"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_short_2",
+    "description": "allow partial short 2",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example"
+      ],
+      "minTextLength": 50
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example",
+          "text": "too short"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_short_3",
+    "description": "allow partial short 3",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example"
+      ],
+      "minTextLength": 50
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example",
+          "text": "too short"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_short_4",
+    "description": "allow partial short 4",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example"
+      ],
+      "minTextLength": 50
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example",
+          "text": "too short"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_short_5",
+    "description": "allow partial short 5",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example",
+        "https://b.example"
+      ],
+      "minTextLength": 50
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example",
+          "text": "too short"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_blocked_0",
+    "description": "allow partial blocked 0",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "Please complete this CAPTCHA"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_blocked_1",
+    "description": "allow partial blocked 1",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "Please complete this CAPTCHA"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_blocked_2",
+    "description": "allow partial blocked 2",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "Please complete this CAPTCHA"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_blocked_3",
+    "description": "allow partial blocked 3",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "Please complete this CAPTCHA"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_blocked_4",
+    "description": "allow partial blocked 4",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "Please complete this CAPTCHA"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_blocked_5",
+    "description": "allow partial blocked 5",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "Please complete this CAPTCHA"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_flag_0",
+    "description": "allow partial flag 0",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content ",
+          "isBlockedPage": true
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_flag_1",
+    "description": "allow partial flag 1",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content ",
+          "isBlockedPage": true
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_flag_2",
+    "description": "allow partial flag 2",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content ",
+          "isBlockedPage": true
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_flag_3",
+    "description": "allow partial flag 3",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content ",
+          "isBlockedPage": true
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_flag_4",
+    "description": "allow partial flag 4",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content ",
+          "isBlockedPage": true
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_error_0",
+    "description": "allow partial error 0",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content ",
+          "statusCode": 500
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_error_1",
+    "description": "allow partial error 1",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content ",
+          "statusCode": 500
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_error_2",
+    "description": "allow partial error 2",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content ",
+          "statusCode": 500
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_error_3",
+    "description": "allow partial error 3",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content ",
+          "statusCode": 500
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "allow_partial_error_4",
+    "description": "allow partial error 4",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content ",
+          "statusCode": 500
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "ALLOW",
+      "amountStroops": "5000000",
+      "reason": "ITEMS_MISMATCH"
+    }
+  },
+  {
+    "id": "deny_none_0",
+    "description": "deny none 0",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "tiny"
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "tiny"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_none_1",
+    "description": "deny none 1",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "tiny"
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "tiny"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_none_2",
+    "description": "deny none 2",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "tiny"
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "tiny"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_none_3",
+    "description": "deny none 3",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "tiny"
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "tiny"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_none_4",
+    "description": "deny none 4",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://a.example",
+          "text": "tiny"
+        },
+        {
+          "url": "https://b.example/page",
+          "text": "tiny"
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_missing_all_0",
+    "description": "deny missing all 0",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://z.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_missing_all_1",
+    "description": "deny missing all 1",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://z.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_missing_all_2",
+    "description": "deny missing all 2",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://z.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_missing_all_3",
+    "description": "deny missing all 3",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://z.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  },
+  {
+    "id": "deny_missing_all_4",
+    "description": "deny missing all 4",
+    "condition": {
+      "kind": "web-scrape-completeness",
+      "requestedUrls": [
+        "https://a.example/",
+        "https://b.example/page"
+      ],
+      "minTextLength": 50,
+      "detectBlockPages": true
+    },
+    "cap": "1.00",
+    "reading": {
+      "pages": [
+        {
+          "url": "https://z.example",
+          "text": "useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content useful scraped content "
+        }
+      ],
+      "notes": ""
+    },
+    "expected": {
+      "verdict": "DENY",
+      "amountStroops": "0"
+    }
+  }
+]

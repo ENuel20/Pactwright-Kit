@@ -5,7 +5,7 @@
  * so content is never served for a payment that didn't land. The `pact_id` comes from the chain
  * or is derived from the payer the facilitator verified, never taken from the client.
  */
-import { conditionHash, pactId as derivePactId } from "@pactwright/core";
+import { conditionHash, pactBindingContract, pactId as derivePactId } from "@pactwright-kit/core";
 import {
   decodePaymentSignatureHeader,
   encodePaymentRequiredHeader,
@@ -142,7 +142,11 @@ export async function processPayment<Req>(
     return paymentRequired(pr, verified.invalidReason ?? "payment rejected");
   }
   const condition = (requirement.extra.pactwright as { condition: Record<string, unknown> }).condition;
-  const expectedId = derivePactId(verified.payer, cfg.sellerAddress, nonce, conditionHash(condition));
+  const binding = pactBindingContract(requirement.scheme === "pact" ? "escrow" : "exact-refund", {
+    pactContract: cfg.pactContractId,
+    token: requirement.asset,
+  });
+  const expectedId = derivePactId(binding, verified.payer, cfg.sellerAddress, nonce, conditionHash(condition));
   if (isServed(expectedId)) {
     return { kind: "respond", status: 409, headers: {}, body: { error: `pact ${expectedId} was already served` } };
   }

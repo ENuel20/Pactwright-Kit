@@ -1,5 +1,5 @@
 /** Top up an agent's budget. ROADMAP K-12. */
-import { topUp, type TopUpOptions } from "@pactwright/agent";
+import { topUp, type TopUpOptions } from "@pactwright-kit/agent";
 
 export interface AgentTopupCommandOptions extends TopUpOptions {
   log?: (msg: string) => void;
@@ -10,8 +10,6 @@ export async function agentTopup(args: string[], options?: AgentTopupCommandOpti
   const log = options?.log ?? console.log;
   const errorLog = options?.error ?? console.error;
 
-  let agent = "";
-  let amount = "";
   let funderSecret = process.env.FUNDER_SECRET;
 
   const positional: string[] = [];
@@ -24,8 +22,8 @@ export async function agentTopup(args: string[], options?: AgentTopupCommandOpti
     }
   }
 
-  agent = positional[0] ?? "";
-  amount = positional[1] ?? "";
+  const agent = positional[0] ?? "";
+  const amount = positional[1] ?? "";
   if (positional[2] && !funderSecret) {
     funderSecret = positional[2];
   }

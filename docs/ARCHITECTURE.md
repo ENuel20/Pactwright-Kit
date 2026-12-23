@@ -41,12 +41,12 @@ construction (ADR-002 here, superseded).
 flowchart LR
   subgraph Agent side
     A[AI agent]
-    MCP[@pactwright/mcp]
-    AG[@pactwright/agent]
+    MCP[@pactwright-kit/mcp]
+    AG[@pactwright-kit/agent]
   end
   subgraph Seller side
     API[Seller x402 endpoint]
-    MW[@pactwright/seller]
+    MW[@pactwright-kit/seller]
   end
   subgraph Pactwright services
     VER[Verifier<br/>Witness verdict-v1]
@@ -175,7 +175,7 @@ pub struct Config {
 | Value | Definition |
 |---|---|
 | `nonce` | `u64_be(sha256(idempotency_key)[0..8])`; the agent derives `idempotency_key` from its request, so retries reuse the same pact |
-| `pact_id` | `sha256(xdr(buyer) ‖ xdr(seller) ‖ nonce ‖ condition_hash)`; same formula for M0 (off-chain) and M2 (computed in `open`) |
+| `pact_id` | `sha256(xdr(contract) ‖ xdr(buyer) ‖ xdr(seller) ‖ nonce ‖ condition_hash)`; same formula for M0 (off-chain, `contract` = the USDC SAC the payment moves through) and M2 (computed in `open`, `contract` = the `pact` contract itself). The contract address is derived from the network ID, so an id, and every signature over it, is valid on one deployment of one network only (ADR-027, audit finding H-02) |
 | `condition_hash` | Witness `conditionHash()`: sha256 of canonical JSON |
 | `envelope_hash` | sha256 of the canonical verdict-v1 envelope (`verdict-v1 sha256=<hex> uri=<uri>`) |
 | Verdict message | `sha256("pactwright-verdict-v1:" ‖ xdr(VerdictAttestation))`, ed25519 |
@@ -323,7 +323,7 @@ amount, and ignores buyer = seller and accounts funded by the seller.
 
 ## 6. Off-chain components
 
-### 6.1 `@pactwright/agent`
+### 6.1 `@pactwright-kit/agent`
 ```ts
 const pw = createPactwright({ network, wallet, facilitatorUrl, verifierUrl, adapters });
 const sellers = await pw.find({ query, maxPrice });
@@ -338,7 +338,7 @@ Metering runs as a background loop in the SDK, not through MCP tool calls.
 - The principal funds the agent with the approved budget. **Balance = ceiling.** Budgets are topped up in small amounts, so "revoke" is "stop topping up"; true revoke needs smart accounts (P2).
 - Add-ons: `gate-vespi` approves the budget once (no per-pact approvals); `wallet-pollar` funds it from a seedless wallet.
 
-### 6.3 `@pactwright/seller`
+### 6.3 `@pactwright-kit/seller`
 ```ts
 app.get("/translate", pact({
   mode: "exact-refund",                      // or "escrow"
@@ -376,13 +376,13 @@ USDC trustline at startup. Keys come from KMS (B13).
 - **Anchorer:** **reconciles from the chain first**, then builds a sorted-pair Merkle tree of new leaves (≤ 1000 per batch in the pinned v0.2.0), calls `ReceiptAnchor.anchor_batch(root, count, period_start, period_end)` (v0.2.0 has no shards), stores per-leaf proofs. Certificates are `pending` until anchored.
 
 ### 6.7 MCP server
-`pactwright_find_sellers` · `pactwright_buy` · `pactwright_get_pact` · `pactwright_dispute` · `pactwright_get_certificate`.
+`pactwright_find_sellers` · `pactwright_buy` · `pactwright_get_pact` · `pactwright_dispute` · `pactwright_get_certificate` · `pactwright_check_budget`.
 
 ## 7. Data models
 
 ### 7.1 On-chain — §4.2, §4.8.
 
-### 7.2 TypeScript (`@pactwright/core`, zod)
+### 7.2 TypeScript (`@pactwright-kit/core`, zod)
 ```ts
 export const ModeSchema = z.enum(["exact-refund", "escrow"]);
 export const PactStateSchema = z.enum(["funded", "paid", "allowed", "denied", "settled", "released", "refunded"]);
@@ -532,7 +532,7 @@ interface Gate       { approveBudget(r: BudgetRequest): Promise<BudgetResult> } 
 interface Wallet     { address(): string; signAuthEntry(e: AuthEntry): Promise<AuthEntry> } // MVP: keypair · add-on: Pollar (principal funding)
 interface Verifier   { requestVerdict(i: VerdictInput): Promise<VerdictOutput>; verifyEnvelope(ref: string): Promise<boolean> } // Witness-compatible, first-party
 ```
-Settlement and metering are part of `@pactwright/agent`, not adapters.
+Settlement and metering are part of `@pactwright-kit/agent`, not adapters.
 
 ## 9. Security model
 
@@ -569,7 +569,7 @@ Settlement and metering are part of `@pactwright/agent`, not adapters.
 | Runtime | Node.js 24, TypeScript strict, pnpm workspaces, `zod` 4 |
 | Stellar | `@stellar/stellar-sdk`; Stellar RPC; a history source for backfill |
 | x402 | `@x402/core`, `@x402/stellar`; Accensa facilitator with the `pact` scheme |
-| Accensa SDK | `@accensa/sdk` (`verifyReceipt`, `createSettleHook`) |
+| Accensa SDK | `@pactwright-kit/accensa-sdk` (`verifyReceipt`, `createSettleHook`) |
 | HTTP | Hono (verifier); Express middleware (P0), Hono middleware (P1) |
 | MCP | `@modelcontextprotocol/sdk` |
 | Models | A configurable LLM behind one adapter: provider + model pinned in config, explicit effort where supported, structured output, no sampling parameters; provider, model ID + effort recorded in each envelope |

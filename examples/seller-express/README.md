@@ -1,6 +1,6 @@
 # seller-express example
 
-Smallest working protected seller endpoint using Express and `@pactwright/seller` (ROADMAP K-15).
+Smallest working protected seller endpoint using Express and `@pactwright-kit/seller` (ROADMAP K-15).
 
 Protects a `/translate` route with HTTP 402, verifies `X-PAYMENT` and `X-Pactwright-Pact` headers, and automatically signs the `X-Pactwright-Delivery` receipt over the response body.
 
@@ -25,7 +25,7 @@ PACT_CONTRACT_ID=CDUXJJUNMFEV6...        # Deployed testnet pact contract
 ## Running the Seller
 
 ```bash
-pnpm --filter @pactwright/example-seller-express run start
+pnpm --filter @pactwright-kit/example-seller-express run start
 ```
 
 Or directly:

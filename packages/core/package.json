@@ -1,6 +1,6 @@
 {
-  "name": "@pactwright/core",
-  "version": "0.1.0",
+  "name": "@pactwright-kit/core",
+  "version": "0.2.0",
   "type": "module",
   "license": "Apache-2.0",
   "exports": {
@@ -20,5 +20,9 @@
   },
   "files": [
     "dist"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }

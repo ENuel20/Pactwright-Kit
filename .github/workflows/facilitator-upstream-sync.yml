@@ -1,0 +1,103 @@
+name: facilitator-upstream-sync
+# The hosted facilitator is Accensa's code, fetched at one pinned commit by
+# `deploy/facilitator/build.mjs` (ROADMAP L-08). A pin nobody watches only gets looked at once it has
+# broken something, so weekly this asks upstream what its `main` is and, if it moved, opens one PR that
+# carries the pin forward with the commits between them listed. Issue #149.
+# No secrets: `GITHUB_TOKEN` reads a public repository and opens a pull request in this one.
+on:
+  schedule:
+    # Monday 05:30 UTC, after the nightly testnet e2e has had its run.
+    - cron: "30 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: facilitator-upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Read-only by default; this job writes a branch and a pull request, and nothing else.
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      UPSTREAM_REPO: accensa/x402-facilitator-stellar
+      PIN_FILE: deploy/facilitator/build.mjs
+      BRANCH_PREFIX: chore/facilitator-pin-
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Open a pin bump when upstream main moved
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          pinned=$(sed -n 's/^const REF = process\.env\.FACILITATOR_REF ?? "\([0-9a-f]\{40\}\)".*/\1/p' "$PIN_FILE")
+          if [ -z "$pinned" ]; then
+            echo "::error::could not read the pinned commit from $PIN_FILE; the watcher and the pin have drifted apart"
+            exit 1
+          fi
+
+          head=$(gh api "repos/$UPSTREAM_REPO/commits/main" --jq .sha)
+          if [ "${#head}" -ne 40 ] || [ -n "${head//[0-9a-f]/}" ]; then
+            echo "::error::upstream answered with something that is not a commit sha: $head"
+            exit 1
+          fi
+          echo "pinned $pinned · upstream main $head"
+
+          if [ "$pinned" = "$head" ]; then
+            echo "The pin is current; nothing to open."
+            exit 0
+          fi
+
+          # One open bump is enough for a reviewer to act on; a second one is noise.
+          open=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json headRefName \
+            --jq "[.[] | select(.headRefName | startswith(\"$BRANCH_PREFIX\"))] | length")
+          if [ "$open" != "0" ]; then
+            echo "A bump PR is already open; leaving it to be reviewed instead of opening another."
+            exit 0
+          fi
+
+          base=$(gh repo view "$GITHUB_REPOSITORY" --json defaultBranchRef --jq .defaultBranchRef.name)
+          compare=$(gh api "repos/$UPSTREAM_REPO/compare/$pinned...$head")
+          status=$(printf '%s' "$compare" | jq -r .status)
+          total=$(printf '%s' "$compare" | jq -r .total_commits)
+          short_head=$(printf '%s' "$head" | cut -c1-7)
+          short_pinned=$(printf '%s' "$pinned" | cut -c1-7)
+
+          branch="${BRANCH_PREFIX}${short_head}"
+          body=$(mktemp)
+          {
+            echo "\`$UPSTREAM_REPO\` \`main\` moved from \`$short_pinned\` to \`$short_head\` — \`$status\`, $total commits."
+            echo
+            echo "This bumps the pin in \`$PIN_FILE\`. Merging changes nothing that is deployed — the"
+            echo "facilitator is bundled from this commit on the next deploy of \`deploy/facilitator\`, so"
+            echo "read the list below first, and re-run \`pnpm e2e:testnet\` if any commit touches the"
+            echo "\`pact\` scheme or the payment routes."
+            echo
+            if [ "$total" -gt 50 ]; then echo "_Showing the 50 newest of $total commits._"; echo; fi
+            echo "| Commit | Subject |"
+            echo "| --- | --- |"
+            # Subjects arrive from another repository: one inert line each, newest 50 only.
+            printf '%s' "$compare" | jq -r '
+              .commits[-50:][] | "| `" + (.sha[0:7]) + "` | " +
+              ((.commit.message | split("\n")[0] | gsub("[`|\r\t]"; " ") | .[0:200])) + " |"'
+          } > "$body"
+
+          sed -i "s/$pinned/$head/" "$PIN_FILE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add "$PIN_FILE"
+          git commit -m "chore(deploy): track accensa/x402-facilitator-stellar $short_head" \
+            -m "$total commits since $short_pinned (\`$status\`). Opened by the weekly upstream watcher (run $GITHUB_RUN_ID)."
+          git push -u origin "$branch"
+
+          gh pr create --repo "$GITHUB_REPOSITORY" --base "$base" --head "$branch" \
+            --title "chore(deploy): track accensa/x402-facilitator-stellar $short_head" --body-file "$body"

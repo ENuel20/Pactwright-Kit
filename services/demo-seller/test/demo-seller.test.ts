@@ -9,8 +9,8 @@ import { Keypair } from "@stellar/stellar-base";
 import { encodePaymentSignatureHeader } from "@x402/core/http";
 import type { FacilitatorClient } from "@x402/core/server";
 import type { PaymentPayload } from "@x402/core/types";
-import { conditionHash } from "@pactwright/core";
-import { clearTerminalPacts, DELIVERY_HEADER, MemoryDeliveryLedger, parseDeliveryHeader } from "@pactwright/seller";
+import { conditionHash } from "@pactwright-kit/core";
+import { clearTerminalPacts, DELIVERY_HEADER, MemoryDeliveryLedger, parseDeliveryHeader } from "@pactwright-kit/seller";
 import { jsonSchema } from "../../verifier/src/rules/model-free.ts";
 import { CHALLENGE_PATH, createDemoSeller, DEMO_CONDITION, DEMO_PATH } from "../src/app.ts";
 

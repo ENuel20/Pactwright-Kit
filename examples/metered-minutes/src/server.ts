@@ -1,5 +1,5 @@
 import express, { type Request, type Response } from "express";
-import { createMeterHook, type MeterHook } from "@pactwright/seller";
+import { createMeterHook, type MeterHook } from "@pactwright-kit/seller";
 
 export interface ServerInstance {
   app: express.Express;

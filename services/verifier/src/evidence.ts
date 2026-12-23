@@ -5,7 +5,7 @@
  * request can't make the verifier fetch arbitrary URLs. The pipeline then checks each blob's
  * sha256 against the evidence item before the model reads it.
  */
-import type { EvidenceItem } from "@witness/core";
+import type { EvidenceItem } from "@pactwright-kit/witness-core";
 
 export const DEFAULT_MAX_EVIDENCE_BYTES = 10 * 1024 * 1024;
 

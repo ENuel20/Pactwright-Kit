@@ -2,8 +2,8 @@
  * Buy over x402 (ROADMAP K-08, K-09): request → 402 → check the seller's terms → pay → retry →
  * response body + delivery receipt + the settled payment's transaction.
  */
-import { conditionHash, nonceFromIdempotencyKey, pactId, toStroops, type PactTerms } from "@pactwright/core";
-import type { RankedListing } from "@pactwright/adapters";
+import { conditionHash, nonceFromIdempotencyKey, pactBindingContract, pactId, toStroops, type PactTerms } from "@pactwright-kit/core";
+import type { RankedListing } from "@pactwright-kit/adapters";
 import { x402Client, x402HTTPClient } from "@x402/core/client";
 import type { PaymentRequired, PaymentRequirements } from "@x402/core/types";
 import type { PactwrightConfig } from "./client.ts";
@@ -61,6 +61,8 @@ export async function buy(config: PactwrightConfig, listing: RankedListing, opti
     agent: config.wallet.address(),
     amount: listing.price,
     asset: "USDC",
+    seller: listing.seller,
+    mode: listing.mode,
   });
   if (!gateRes.approved) throw new Error("Budget approval rejected by gate");
 
@@ -68,7 +70,6 @@ export async function buy(config: PactwrightConfig, listing: RankedListing, opti
   const nonce = nonceFromIdempotencyKey(options.idempotencyKey);
   const buyer = config.wallet.address();
   const seller = listing.seller;
-  const pId = pactId(buyer, seller, nonce, condHash);
   const doFetch = options.fetchImpl ?? config.fetchImpl ?? globalThis.fetch;
   const send = (extra: Record<string, string>) =>
     doFetch(listing.resourceUrl, {
@@ -100,6 +101,19 @@ export async function buy(config: PactwrightConfig, listing: RankedListing, opti
   if (!sellerCondition || conditionHash(sellerCondition) !== condHash) {
     throw new Error("402 names a different condition than the buyer froze");
   }
+  // The id commits to the pact contract (M2) or the token (M0), so it is only valid on one
+  // deployment of one network (ADR-027).
+  const offeredPact = typeof requirement.extra.pactContract === "string" ? requirement.extra.pactContract : undefined;
+  if (listing.mode === "escrow" && config.network.pactContract && offeredPact !== config.network.pactContract) {
+    throw new Error("402 names a different pact contract than the configured one");
+  }
+  const pId = pactId(
+    pactBindingContract(listing.mode, { pactContract: offeredPact, token: requirement.asset }),
+    buyer,
+    seller,
+    nonce,
+    condHash,
+  );
 
   const payment = config.payment ?? x402Payment({ wallet: config.wallet, rpcUrl: config.network.rpcUrl });
   const { headers } = await payment.pay({

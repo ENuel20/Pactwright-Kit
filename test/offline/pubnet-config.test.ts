@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { Keypair, PASSPHRASES, loadNetworkConfig } from "@pactwright/core";
+import { Keypair, PASSPHRASES, loadNetworkConfig } from "@pactwright-kit/core";
 
 describe("Pubnet configuration, offline", () => {
   const pubnetEnv = {

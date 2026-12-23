@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { Keypair, conditionHash, type PactTerms } from "@pactwright/core";
+import { Keypair, conditionHash, type PactTerms } from "@pactwright-kit/core";
 import { runPipeline } from "../src/pipeline.ts";
 import { clearIssuedAttestations } from "../src/sign.ts";
 

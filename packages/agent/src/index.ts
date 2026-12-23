@@ -12,6 +12,27 @@ export {
   type TopUpOptions,
 } from "./accounts.ts";
 export { deriveNonce } from "./idempotency.ts";
+export {
+  IdempotencyStoreError,
+  MemoryIdempotencyStore,
+  FileIdempotencyStore,
+  type IdempotencyStore,
+  type IdempotencySetOptions,
+  type IdempotencyStoreOptions,
+} from "./idempotency-store.ts";
+export {
+  withRetry,
+  isRetryableError,
+  isRetryableStatus,
+  parseRetryAfter,
+  computeBackoffDelay,
+  RetryConfigError,
+  RetryDeadlineError,
+  type RetryOptions,
+  type RetryContext,
+  type RetryAttemptInfo,
+  type RetryOperation,
+} from "./retry.ts";
 export { getCertificate, type CertificateOptions } from "./certificate.ts";
 export { find } from "./find.ts";
 export {
@@ -25,3 +46,39 @@ export {
   type SmartAccountPolicy,
   type SpendAuthorization,
 } from "./smart-account.ts";
+export {
+  emitAgentHook,
+  type AgentHookName,
+  type AgentHookPayloads,
+  type AgentHookErrorEvent,
+  type AgentHooks,
+  type EmitHookResult,
+  type OfferEvent,
+  type FundedEvent,
+  type DeliveredEvent,
+  type VerdictEvent,
+  type SettledEvent,
+} from "./hooks.ts";
+export {
+  BudgetGuard,
+  BudgetExceededError,
+  DEFAULT_WINDOW_MS,
+  type BudgetDecision,
+  type BudgetDenialCode,
+  type BudgetGuardConfig,
+  type SpendCheckInput,
+} from "./budget-guard.ts";
+export {
+  buyDryRun,
+  type BuyDryRunOptions,
+  type BuyDryRunResult,
+  type DryRunDeadlines,
+} from "./dry-run.ts";
+export {
+  reclaimExpiredPact,
+  checkReleaseEligibility,
+  type ReclaimCondition,
+  type ReclaimOptions,
+  type ReclaimResult,
+  type ReleaseEligibility,
+} from "./reclaim.ts";

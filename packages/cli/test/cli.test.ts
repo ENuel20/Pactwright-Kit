@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { Keypair } from "@stellar/stellar-base";
-import { signEnvelope, type UnsignedEnvelope } from "@witness/core";
+import { signEnvelope, type UnsignedEnvelope } from "@pactwright-kit/witness-core";
 import { verify, pact, agentCreate, agentTopup } from "../src/index.ts";
 
 describe("Pactwright CLI Commands", () => {
@@ -256,7 +256,7 @@ describe("Pactwright CLI Commands", () => {
 
     it("prints version with --version", () => {
       const out = execFileSync(process.execPath, [cliBin, "--version"], { encoding: "utf8" });
-      expect(out.trim()).toBe("0.1.0");
+      expect(out.trim()).toBe("0.2.0");
     });
 
     it("prints usage error and exits 2 on unknown command", () => {
@@ -266,7 +266,7 @@ describe("Pactwright CLI Commands", () => {
       } catch (err: unknown) {
         const error = err as { status?: number; stderr?: Buffer | string };
         expect(error.status).toBe(2);
-        expect(error.stderr?.toString()).toContain("usage: pactwright <verify|envelope|pact|agent-create|agent-topup|demo|canary>");
+        expect(error.stderr?.toString()).toContain("usage: pactwright <verify|envelope|delivery-verify|sellers|meter-inspect|pact|agent-create|agent-topup|budget-check|demo|amounts|dispute|pact-watch|config-check|keygen|condition-validate|verifier-health|receipt-verify|simulate-402|hash|completions|canary|deadlines>");
       }
     });
   });

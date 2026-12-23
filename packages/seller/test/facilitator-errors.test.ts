@@ -107,7 +107,7 @@ it("classifies by status and body, not by message", () => {
 
 describe("ADR-026: an exact-refund settlement names its pact", () => {
   it("sends the pact id, nonce and condition hash to settle, and verifies against the route's own terms", async () => {
-    const { conditionHash, pactId } = await import("@pactwright/core");
+    const { conditionHash, pactId } = await import("@pactwright-kit/core");
     const verify = vi.fn(ok.verify);
     const settle = vi.fn(ok.settle);
     const app = new Hono();
@@ -117,7 +117,7 @@ describe("ADR-026: an exact-refund settlement names its pact", () => {
     expect(res.status).toBe(200);
     const sent = (settle.mock.calls[0] as unknown as [unknown, { extra: { pactwright: Record<string, unknown> } }])[1];
     const condHash = conditionHash({ kind: "http.ok" });
-    expect(sent.extra.pactwright).toMatchObject({ nonce: "42", conditionHash: condHash, pactId: pactId(buyer, seller, 42n, condHash), resourceUrl: "http://localhost/r" });
+    expect(sent.extra.pactwright).toMatchObject({ nonce: "42", conditionHash: condHash, pactId: pactId(USDC, buyer, seller, 42n, condHash), resourceUrl: "http://localhost/r" });
     expect(res.headers.get("x-pactwright-pact")).toBe(sent.extra.pactwright.pactId);
     // Verification is against the 402's own requirement, without the added fields.
     expect((verify.mock.calls[0] as unknown as [unknown, { extra: { pactwright: Record<string, unknown> } }])[1].extra.pactwright.pactId).toBeUndefined();

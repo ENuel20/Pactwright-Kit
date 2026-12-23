@@ -1,5 +1,5 @@
 /** Verifier configuration. Startup fails, listing every problem, if anything is missing. ROADMAP V-01. */
-import { Keypair } from "@witness/core";
+import { Keypair } from "@pactwright-kit/witness-core";
 
 export interface VerifierConfig {
   /** LLM provider used by models/llm.ts. Recorded in every envelope. */
@@ -28,6 +28,8 @@ export interface VerifierConfig {
   databaseUrl?: string;
   /** Seconds a seller has to answer a non-delivery challenge. */
   nonDeliveryTimeoutSec: number;
+  /** Days raw evidence is retained (EVIDENCE_RETENTION_DAYS, default 30). */
+  evidenceRetentionDays: number;
   port: number;
 }
 
@@ -66,6 +68,9 @@ export function loadVerifierConfig(env: NodeJS.ProcessEnv): VerifierConfig {
 
   const provider = required("VERIFIER_PROVIDER");
   const model = required("VERIFIER_MODEL");
+  if (model && (model.toLowerCase() === "latest" || /(^|[-_.:/])latest$/i.test(model))) {
+    problems.push("VERIFIER_MODEL must be a pinned model version, not a floating latest alias");
+  }
   const effort = env.VERIFIER_EFFORT?.trim() || undefined;
   const llmApiKey = required("VERIFIER_LLM_API_KEY");
   const llmBaseUrl = env.LLM_BASE_URL?.trim() || undefined;
@@ -80,6 +85,12 @@ export function loadVerifierConfig(env: NodeJS.ProcessEnv): VerifierConfig {
   const pactContractId = required("PACT_CONTRACT_ID");
   if (pactContractId && !/^C[A-Z2-7]{55}$/.test(pactContractId)) problems.push("PACT_CONTRACT_ID is not a contract address (C…)");
   const networkPassphrase = required("STELLAR_NETWORK_PASSPHRASE");
+  if (
+    (env.STELLAR_NETWORK?.trim() === "pubnet" || networkPassphrase === "Public Global Stellar Network ; September 2015") &&
+    env.PUBNET_CONFIRM_REAL_FUNDS !== "true"
+  ) {
+    problems.push('PUBNET_CONFIRM_REAL_FUNDS must be "true" when running on pubnet');
+  }
   // VERIFIER_PUBLIC_URL wins; otherwise Vercel's production hostname (VERCEL_PROJECT_PRODUCTION_URL,
   // no scheme).
   const vercelHost = env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
@@ -95,6 +106,7 @@ export function loadVerifierConfig(env: NodeJS.ProcessEnv): VerifierConfig {
     problems.push("DATABASE_URL is not set (production keeps envelopes in Postgres so they survive restarts)");
   }
   const nonDeliveryTimeoutSec = positiveInt(env.NON_DELIVERY_TIMEOUT_SEC, 300, "NON_DELIVERY_TIMEOUT_SEC", problems);
+  const evidenceRetentionDays = positiveInt(env.EVIDENCE_RETENTION_DAYS, 30, "EVIDENCE_RETENTION_DAYS", problems);
   // Container hosts inject PORT; VERIFIER_PORT wins when both are set.
   const portVar = env.VERIFIER_PORT?.trim() ? "VERIFIER_PORT" : "PORT";
   const port = positiveInt(env[portVar], 8787, portVar, problems);
@@ -124,6 +136,7 @@ export function loadVerifierConfig(env: NodeJS.ProcessEnv): VerifierConfig {
     publicUrl,
     ...(databaseUrl ? { databaseUrl } : {}),
     nonDeliveryTimeoutSec,
+    evidenceRetentionDays,
     port,
   };
 }

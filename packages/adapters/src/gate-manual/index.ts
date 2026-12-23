@@ -1,5 +1,5 @@
 /** Principal funds the agent from the CLI (MVP). ROADMAP K-13. */
-import { toStroops } from "@pactwright/core";
+import { toStroops } from "@pactwright-kit/core";
 import type { Gate, BudgetRequest, BudgetResult } from "../types.ts";
 
 export interface GateManualOptions {

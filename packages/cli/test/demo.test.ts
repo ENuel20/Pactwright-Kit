@@ -8,7 +8,7 @@ import { Keypair } from "@stellar/stellar-base";
 import { encodePaymentSignatureHeader } from "@x402/core/http";
 import type { FacilitatorClient } from "@x402/core/server";
 import type { PaymentPayload } from "@x402/core/types";
-import { clearTerminalPacts } from "@pactwright/seller";
+import { clearTerminalPacts } from "@pactwright-kit/seller";
 import { createDemoSeller } from "../../../services/demo-seller/src/app.ts";
 import { demo } from "../src/commands/demo.ts";
 

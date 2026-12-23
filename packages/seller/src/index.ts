@@ -1,5 +1,13 @@
 export { pact, isPactTerminal, markPactTerminal, clearTerminalPacts } from "./express.ts";
 export { pactHono } from "./hono.ts";
+export { withPactwright, type NextRouteHandler } from "./nextjs.ts";
+export { createNodeHttpPactwrightHandler, type NodeHttpRouteHandler } from "./node-http.ts";
+export { createWorkerPactwrightHandler, type WorkerRouteHandler } from "./worker.ts";
+export { createKoaPactwrightMiddleware, type KoaContextLike, type KoaNext, type KoaRequestLike } from "./koa.ts";
+export { MemoryReceiptStore, FileReceiptStore, type DeliveryReceiptStore, type StoredDeliveryReceipt, type MemoryReceiptStoreOptions, type FileReceiptStoreOptions } from "./receipt-store.ts";
+export { createChallengeWebhookHandler, type ChallengeWebhookOptions } from "./hooks/challenge-webhook.ts";
+export { createLambdaPactwrightHandler, type LambdaHttpEvent, type LambdaHttpResult, type LambdaRouteHandler } from "./lambda.ts";
+export { PactwrightGuard, PactwrightDeliveryInterceptor, PactwrightHttpException, nestResultBytes, type PactwrightGuardOptions, type NestExecutionContextLike, type NestRequestLike, type NestResponseLike, type NestCallHandlerLike } from "./nestjs.ts";
 export {
   answerChallenge,
   challengeHandler,
@@ -16,6 +24,18 @@ export { resolveSellerConfig, SellerConfigError, DEFAULT_DEADLINES, DEFAULT_DEAD
 export { processPayment, facilitatorFor, PAYMENT_HEADERS, NONCE_HEADER, type PaywallOutcome, type PaywallRequest } from "./paywall.ts";
 export { buildPaymentRequired, type PaymentRequired } from "./payment-required.ts";
 export { DELIVERY_HEADER, signDelivery, parseDeliveryHeader } from "./delivery.ts";
+export {
+  verifyOutgoingDeliveryReceipt,
+  verifyDeliveryReceipt,
+  type DeliveryReceiptFailureReason,
+  type VerifyOutgoingDeliveryReceiptInput,
+  type VerifyOutgoingDeliveryReceiptResult,
+} from "./verify-delivery.ts";
+export {
+  buildBazaarListing,
+  type BazaarListingOptions,
+  type BazaarListingEntry,
+} from "./bazaar-listing.ts";
 export { runStartupChecks, type StartupCheckOptions } from "./startup-checks.ts";
 export {
   createSettleHook,
@@ -65,3 +85,50 @@ export {
   type StoredMeterVoucher,
   type CloseMeterResult,
 } from "./hooks/meter.ts";
+export {
+  MemoryMeterVoucherStore,
+  FileMeterVoucherStore,
+  MeterVoucherStoreError,
+  assertValidMeterVoucher,
+  type MeterVoucherStore,
+  type MeterCapTerms,
+  type MeterVoucherErrorCode,
+} from "./hooks/meter-store.ts";
+export {
+  createRoutePricingTable,
+  RouteTableError,
+  ROUTE_HTTP_METHODS,
+  type RouteHttpMethod,
+  type RoutePricingEntry,
+  type ResolvedRoutePricing,
+  type RoutePricingMatch,
+  type RoutePricingTable,
+} from "./route-table.ts";
+export {
+  checkKmsSigner,
+  assertKmsSignerHealthy,
+  validateKmsPublicKey,
+  DEFAULT_KMS_HEALTH_TIMEOUT_MS,
+  type KmsHealthFailureCode,
+  type KmsKeyValidationResult,
+  type KmsHealthCheckOptions,
+  type KmsHealthResult,
+} from "./kms-health.ts";
+export {
+  IdempotencyCache,
+  IdempotencyCacheError,
+  createIdempotencyCache,
+  type TerminalPactState,
+  type CachedPaidResponse,
+  type IdempotencyCacheOptions,
+  type IdempotencyExecutionResult,
+} from "./idempotency-cache.ts";
+export {
+  checkVaultFloat,
+  createVaultMonitor,
+  VaultMonitorError,
+  type LowFloatAlert,
+  type VaultMonitorCheckResult,
+  type VaultMonitorOptions,
+  type VaultMonitor,
+} from "./hooks/vault-monitor.ts";

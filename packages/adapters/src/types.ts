@@ -1,5 +1,5 @@
 /** Adapter interfaces. ARCHITECTURE.md §8.6. */
-import type { Mode, PactTerms, Verdict } from "@pactwright/core";
+import type { Mode, PactTerms, Verdict } from "@pactwright-kit/core";
 export type { Mode, PactTerms, Verdict };
 
 export interface SearchQuery {
@@ -30,6 +30,10 @@ export interface BudgetRequest {
   amount: string;
   asset: "USDC";
   expiresAt?: string;
+  /** The listing's seller, when the caller knows it. A gate with a seller rule cannot approve without it. */
+  seller?: string;
+  /** The listing's mode, when the caller knows it. A gate with a mode rule cannot approve without it. */
+  mode?: Mode;
 }
 
 export interface BudgetResult {

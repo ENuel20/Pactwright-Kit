@@ -4,13 +4,13 @@ import {
   verdictMessage,
   type PactTerms,
   type VerdictAttestation,
-} from "@pactwright/core";
+} from "@pactwright-kit/core";
 import {
   computeProofHash,
   signEnvelope,
   type Keypair,
   type UnsignedEnvelope,
-} from "@witness/core";
+} from "@pactwright-kit/witness-core";
 import type { EvidenceItem, VerdictEnvelope } from "./types.ts";
 import type { RuleDecision } from "./rules/types.ts";
 import { withoutTrailingSlashes } from "./config.ts";

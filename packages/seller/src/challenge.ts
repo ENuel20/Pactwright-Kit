@@ -92,7 +92,7 @@ export function challengeHandler(ledger: DeliveryLedger = defaultDeliveryLedger)
 /** Hono handler for the seller's challenge endpoint. */
 export function challengeHandlerHono(ledger: DeliveryLedger = defaultDeliveryLedger): Handler {
   return async (c: Context) => {
-    let body: unknown = null;
+    let body: unknown;
     try {
       body = await c.req.json();
     } catch {

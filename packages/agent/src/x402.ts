@@ -15,8 +15,8 @@ import { x402Client, x402HTTPClient } from "@x402/core/client";
 import type { PaymentRequired, PaymentRequirements, SchemeNetworkClient } from "@x402/core/types";
 import { ExactStellarScheme } from "@x402/stellar/exact/client";
 import { findDefaultAsset, type ClientStellarSigner } from "@x402/stellar";
-import { conditionHash } from "@pactwright/core";
-import type { Wallet } from "@pactwright/adapters";
+import { conditionHash } from "@pactwright-kit/core";
+import type { Wallet } from "@pactwright-kit/adapters";
 import type { PaymentProvider } from "./buy.ts";
 
 const DEFAULT_RPC = { "stellar:testnet": "https://soroban-testnet.stellar.org" } as Record<string, string>;

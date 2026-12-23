@@ -5,7 +5,7 @@
  */
 import express, { type Request, type Response } from "express";
 import type { FacilitatorClient } from "@x402/core/server";
-import { pact, runStartupChecks, resolveSellerConfig, type SellerConfig } from "@pactwright/seller";
+import { pact, runStartupChecks, resolveSellerConfig, type SellerConfig } from "@pactwright-kit/seller";
 
 export function createApp(
   overrides?: Partial<SellerConfig>,

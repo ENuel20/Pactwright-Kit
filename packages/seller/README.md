@@ -1,8 +1,12 @@
-# @pactwright/seller
+# @pactwright-kit/seller
+
+```bash
+npm install @pactwright-kit/seller
+```
 
 Protect an x402 endpoint with one middleware call. ARCHITECTURE §6.3.
 
-Planned dependency: `@accensa/sdk` (`createSettleHook`) — not yet on npm (ROADMAP F-14).
+Planned dependency: `@pactwright-kit/accensa-sdk` (`createSettleHook`) — not yet on npm (ROADMAP F-14).
 
 ## When the facilitator fails
 
@@ -21,7 +25,7 @@ When a buyer asks for a verdict without a delivery receipt, the verifier asks yo
 
 ```ts
 import express from "express";
-import { pact, challengeHandler } from "@pactwright/seller";
+import { pact, challengeHandler } from "@pactwright-kit/seller";
 
 app.get("/translate", pact(route), handler);
 app.post("/pactwright/challenge", express.json(), challengeHandler());
