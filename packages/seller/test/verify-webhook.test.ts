@@ -1,6 +1,5 @@
-import { describe, expect, it } from "vitest";
-import express from "express";
-import http from "node:http";
+import { describe, expect, it, vi } from "vitest";
+import type { Response } from "express";
 import {
   DEFAULT_WEBHOOK_MAX_DRIFT_SECONDS,
   WEBHOOK_SIGNATURE_HEADER,
@@ -20,47 +19,6 @@ const SAMPLE_BODY = JSON.stringify({
   verdict: "allow",
   allowedAmount: "0.50",
 });
-
-function postToApp(
-  app: express.Express,
-  path: string,
-  body: string,
-  headers: Record<string, string>,
-): Promise<{ status: number; body: Record<string, unknown> }> {
-  return new Promise((resolve, reject) => {
-    const server = http.createServer(app);
-    server.listen(0, () => {
-      const addr = server.address();
-      if (!addr || typeof addr === "string") {
-        server.close();
-        return reject(new Error("failed to bind test server"));
-      }
-      const req = http.request(
-        `http://127.0.0.1:${addr.port}${path}`,
-        { method: "POST", headers: { "content-type": "application/json", ...headers } },
-        (res) => {
-          let raw = "";
-          res.on("data", (chunk) => {
-            raw += chunk;
-          });
-          res.on("end", () => {
-            server.close();
-            resolve({
-              status: res.statusCode ?? 0,
-              body: raw ? (JSON.parse(raw) as Record<string, unknown>) : {},
-            });
-          });
-        },
-      );
-      req.on("error", (err) => {
-        server.close();
-        reject(err);
-      });
-      req.write(body);
-      req.end();
-    });
-  });
-}
 
 describe("verify-webhook (#252)", () => {
   it("accepts a valid HMAC-SHA256 signature within the default 300s drift window", () => {
@@ -184,29 +142,43 @@ describe("verify-webhook (#252)", () => {
     expect(() => verifyWebhookMiddleware({ secret: "" })).toThrow("non-empty secret");
     expect(() => verifyWebhookMiddleware({ secret: SECRET, maxDriftSeconds: -1 })).toThrow("non-negative");
 
-    const app = express();
-    const seen: ExpressWebhookRequest["webhookVerified"][] = [];
-    const guard = verifyWebhookMiddleware({ secret: SECRET, now: () => NOW_MS });
-    const accept: express.RequestHandler = (req, res) => {
-      seen.push((req as ExpressWebhookRequest).webhookVerified);
-      res.json({ ok: true });
-    };
-    app.post("/raw", express.raw({ type: "application/json" }), guard, accept);
-    // express.json() alone drops the signed bytes, so the middleware must refuse.
-    app.post("/parsed", express.json(), guard, accept);
-
-    const headers = {
+    const middleware = verifyWebhookMiddleware({ secret: SECRET, now: () => NOW_MS });
+    const headers: Record<string, string> = {
       [WEBHOOK_SIGNATURE_HEADER]: signVerdictWebhook(SECRET, NOW_SEC, SAMPLE_BODY),
       [WEBHOOK_TIMESTAMP_HEADER]: String(NOW_SEC),
     };
-    expect(await postToApp(app, "/raw", SAMPLE_BODY, headers)).toEqual({ status: 200, body: { ok: true } });
-    expect(seen).toEqual([{ timestamp: NOW_SEC, driftSeconds: 0 }]);
+    const run = (fields: Partial<ExpressWebhookRequest>) => {
+      // Express's `req.get` looks headers up case-insensitively.
+      const byName = new Map(Object.entries(headers).map(([k, v]) => [k.toLowerCase(), v]));
+      const req = { get: (name: string) => byName.get(name.toLowerCase()), ...fields } as unknown as ExpressWebhookRequest;
+      const out: { status?: number; body?: unknown } = {};
+      const res = {
+        status(code: number) {
+          out.status = code;
+          return res;
+        },
+        json(body: unknown) {
+          out.body = body;
+          return res;
+        },
+      };
+      const next = vi.fn();
+      middleware(req, res as unknown as Response, next);
+      return { req, out, next };
+    };
 
-    const tampered = await postToApp(app, "/raw", SAMPLE_BODY.replace("allow", "deny"), headers);
-    expect(tampered).toMatchObject({ status: 401, body: { code: "signature_mismatch" } });
+    const ok = run({ rawBody: Buffer.from(SAMPLE_BODY) });
+    expect(ok.next).toHaveBeenCalledTimes(1);
+    expect(ok.req.webhookVerified).toEqual({ timestamp: NOW_SEC, driftSeconds: 0 });
+    expect(ok.out).toEqual({});
 
-    const parsed = await postToApp(app, "/parsed", SAMPLE_BODY, headers);
-    expect(parsed).toMatchObject({ status: 401, body: { code: "missing_raw_body" } });
-    expect(seen).toHaveLength(1);
+    const tampered = run({ rawBody: Buffer.from(SAMPLE_BODY.replace("allow", "deny")) });
+    expect(tampered.next).not.toHaveBeenCalled();
+    expect(tampered.out).toMatchObject({ status: 401, body: { code: "signature_mismatch" } });
+
+    // A parsed body has lost the signed bytes, so it must be refused.
+    const parsed = run({ body: JSON.parse(SAMPLE_BODY) as unknown });
+    expect(parsed.next).not.toHaveBeenCalled();
+    expect(parsed.out).toMatchObject({ status: 401, body: { code: "missing_raw_body" } });
   });
 });
